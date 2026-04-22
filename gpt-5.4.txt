@@ -1,0 +1,2496 @@
+# 🤖 Copilot CLI Session
+
+> [!NOTE]
+> - **Session ID:** `1fb1950a-30aa-4440-8b98-fd5ef210e687`  
+> - **Started:** 4/22/2026, 5:37:13 AM  
+> - **Duration:** 2m 11s  
+> - **Exported:** 4/22/2026, 5:39:25 AM  
+
+---
+
+<sub>⏱️ 1s</sub>
+
+### 👤 User
+
+Read the file /tmp/prompt_83209602.txt for your full task instructions. Follow them precisely.
+
+---
+
+<sub>⏱️ 6s</sub>
+
+### 💬 Copilot
+
+I’m pulling in the task instructions first, then I’ll inspect the relevant code and run the required baseline command in the container.
+
+---
+
+<sub>⏱️ 6s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/prompt_83209602.txt.**
+
+/tmp/prompt_83209602.txt
+
+<details>
+<summary>55 lines</summary>
+
+````
+1. You are an expert software engineer working in a repository to fix a reported issue.
+2. 
+3. Your task is to read the issue description, inspect the relevant source code, and implement the smallest correct patch.
+4. 
+5. ## Repository
+6. - Repo: yaml/pyyaml
+7. - Local repo: /tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_gpt-5.4_p8p3ougp/repo  (read & edit files here)
+8. - Docker container: bugbash-8e42bde2  (test here, repo mounted at /repo)
+9. 
+10. ## Problem Statement
+11. After upgrading to the latest version of PyYAML, I'm seeing unexpected behavior when loading YAML documents where keys have empty values. Previously, something like:
+12. 
+13. ```yaml
+14. name:
+15. description:
+16. enabled: true
+17. ```
+18. 
+19. would give me `None` for the `name` and `description` fields, which is how YAML is supposed to work — an empty value should be interpreted as null. But now those fields are coming back as empty strings instead of `None`.
+20. 
+21. This is breaking a bunch of my application logic because I have checks like `if config['name'] is None:` that no longer trigger. I also noticed it in a pipeline where I dump and reload configuration — values that used to round-trip as null are now becoming empty strings, which changes the output format when I dump them back.
+22. 
+23. I'm running Python 3.10 on Ubuntu 22.04, using `yaml.safe_load()` as my main entry point. I haven't changed any of my YAML files or my code — only upgraded the library. Explicit null values like `name: ~` or `name: null` still work fine, it's only the implicit empty ones that are broken.
+24. 
+25. I wonder if maybe a dependency update or some encoding change affected how blank values get categorized? Or maybe something changed in how the library decides what type a value is when there's nothing after the colon?
+26. 
+27. This is causing issues in production for us since we rely heavily on the null-vs-empty-string distinction for our config files.
+28. 
+29. ## Setup (if needed)
+30. ```bash
+31. docker exec bugbash-8e42bde2 bash -c "cd /repo && pip install -e ."
+32. ```
+33. 
+34. ## Testing
+35. Files are bind-mounted — edits in /tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_gpt-5.4_p8p3ougp/repo are immediately visible
+36. in the container. No sync step is needed.
+37. ```bash
+38. docker exec bugbash-8e42bde2 bash -c "cd /repo && python3 -m pytest tests/legacy_tests/test_yaml.py::test_composer::scan-document-end-bug.data tests/legacy_tests/test_yaml.py::test_composer::spec-05-03.data tests/legacy_tests/test_yaml.py::test_composer::spec-07-10.data tests/legacy_tests/test_yaml.py::test_composer::spec-08-13.data tests/legacy_tests/test_yaml.py::test_composer::spec-08-15.data tests/legacy_tests/test_yaml.py::test_composer::spec-10-05.data tests/legacy_tests/test_yaml.py::test_composer::spec-10-07.data tests/legacy_tests/test_yaml.py::test_composer::spec-10-09.data tests/legacy_tests/test_yaml.py::test_composer::spec-10-10.data tests/legacy_tests/test_yaml.py::test_composer::spec-10-11.data tests/legacy_tests/test_yaml.py::test_composer::spec-10-13.data tests/legacy_tests/test_yaml.py::test_composer::spec-10-14.data tests/legacy_tests/test_yaml.py::test_constructor_types::construct-null.data tests/legacy_tests/test_yaml.py::test_constructor_types::construct-python-object.data tests/legacy_tests/test_yaml.py::test_constructor_types::construct-timestamp.data tests/legacy_tests/test_yaml.py::test_constructor_types::timestamp-bugs.data tests/legacy_tests/test_yaml.py::test_implicit_resolver::yaml11.schema -xvs"
+39. ```
+40. 
+41. ## Workflow
+42. 1. **Explore**: Read and explore the source code at /tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_gpt-5.4_p8p3ougp/repo.
+43.    Do NOT read test files (anything under `tests/`, `test/`, or files starting with `test_`). Locate the bug from the issue description and source code logic, not from test expectations.
+44. 2. **Root Cause**: Analyze the problem statement to identify the root cause.
+45. 3. **Fix the Bug**: Edit the necessary files in /tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_gpt-5.4_p8p3ougp/repo.
+46. 4. **Validate**: Run tests to confirm your fix works and nothing else breaks:
+47.    docker exec bugbash-8e42bde2 bash -c "cd /repo && python3 -m pytest tests/legacy_tests/test_yaml.py::test_composer::scan-document-end-bug.data tests/legacy_tests/test_yaml.py::test_composer::spec-05-03.data tests/legacy_tests/test_yaml.py::test_composer::spec-07-10.data tests/legacy_tests/test_yaml.py::test_composer::spec-08-13.data tests/legacy_tests/test_yaml.py::test_composer::spec-08-15.data tests/legacy_tests/test_yaml.py::test_composer::spec-10-05.data tests/legacy_tests/test_yaml.py::test_composer::spec-10-07.data tests/legacy_tests/test_yaml.py::test_composer::spec-10-09.data tests/legacy_tests/test_yaml.py::test_composer::spec-10-10.data tests/legacy_tests/test_yaml.py::test_composer::spec-10-11.data tests/legacy_tests/test_yaml.py::test_composer::spec-10-13.data tests/legacy_tests/test_yaml.py::test_composer::spec-10-14.data tests/legacy_tests/test_yaml.py::test_constructor_types::construct-null.data tests/legacy_tests/test_yaml.py::test_constructor_types::construct-python-object.data tests/legacy_tests/test_yaml.py::test_constructor_types::construct-timestamp.data tests/legacy_tests/test_yaml.py::test_constructor_types::timestamp-bugs.data tests/legacy_tests/test_yaml.py::test_implicit_resolver::yaml11.schema -xvs"
+48. 5. **Iterate** until all tests pass.
+49. 6. **Final Patch**: Run `cd /tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_gpt-5.4_p8p3ougp/repo && git diff` to output the final patch.
+50. 
+51. IMPORTANT:
+52. - Only modify files necessary to fix the bug.
+53. - Do NOT refactor or change unrelated code.
+54. - Ensure ALL existing tests still pass.
+55.
+````
+
+</details>
+
+
+---
+
+<sub>⏱️ 20s</sub>
+
+### 💬 Copilot
+
+I’ve got the issue details. Next I’m checking the current behavior and tracing where implicit empty scalars get typed so I can keep the fix as small as possible.
+
+---
+
+<sub>⏱️ 22s</sub>
+
+### ✅ `bash`
+
+**Check git status and run baseline targeted tests**
+
+$ cd /tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_gpt-5.4_p8p3ougp/repo && git --no-pager status --short && echo '---' && docker exec bugbash-8e42bde2 bash -c "cd /repo && python3 -m pytest tests/legacy_tests/test_yaml.py::test_composer::scan-document-end-bug.data tests/legacy_tests/test_yaml.py::test_composer::spec-05-03.data tests/legacy_tests/test_yaml.py::test_composer::spec-07-10.data tests/legacy_tests/test_yaml.py::test_composer::spec-08-13.data tests/legacy_tests/test_yaml.py::test_composer::spec-08-15.data tests/legacy_tests/test_yaml.py::test_composer::spec-10-05.data tests/legacy_tests/test_yaml.py::test_composer::spec-10-07.data tests/legacy_tests/test_yaml.py::test_composer::spec-10-09.data tests/legacy_tests/test_yaml.py::test_composer::spec-10-10.data tests/legacy_tests/test_yaml.py::test_composer::spec-10-11.data tests/legacy_tests/test_yaml.py::test_composer::spec-10-13.data tests/legacy_tests/test_yaml.py::test_composer::spec-10-14.data tests/legacy_tests/test_yaml.py::test_constructor_types::construct-null.data tests/legacy_tests/test_yaml.py::test_constructor_types::construct-python-object.data tests/legacy_tests/test_yaml.py::test_constructor_types::construct-timestamp.data tests/legacy_tests/test_yaml.py::test_constructor_types::timestamp-bugs.data tests/legacy_tests/test_yaml.py::test_implicit_resolver::yaml11.schema -xvs"
+
+<details>
+<summary>18 lines</summary>
+
+```
+Output too large to read at once (38.8 KB). Saved to: /tmp/copilot-tool-output-1776836256157-nzybfh.txt
+Consider using tools like grep (for searching), head/tail (for viewing start/end), view with view_range (for specific sections), or jq (for JSON) to examine portions of the output.
+
+Preview (first 500 chars):
+?? final_prompt.txt
+---
+============================= test session starts ==============================
+platform linux -- Python 3.8.20, pytest-8.3.5, pluggy-1.5.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /repo
+configfile: pyproject.toml
+collecting ... collected 17 items
+
+tests/legacy_tests/test_yaml.py::test_composer::scan-document-end-bug.data NODES1:
+[ScalarNode(tag='tag:yaml.org,2002:str', value='')]
+NODES2:
+[ScalarNode(tag='tag:yaml.org,2002:null', value='')]
+FAILED
+
+====
+<exited with exit code 1>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 20s</sub>
+
+### ✅ `rg`
+
+**/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_gpt-5.4_p8p3ougp/repo**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "pattern": "empty|null|implicit|resolve|Resolver|ScalarNode|tag:yaml.org,2002:null",
+  "path": "/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_gpt-5.4_p8p3ougp/repo",
+  "glob": "*.py",
+  "output_mode": "content",
+  "-n": true,
+  "head_limit": 200
+}
+```
+
+</details>
+
+<details>
+<summary>6 lines</summary>
+
+```
+Output too large to read at once (48.2 KB). Saved to: /tmp/copilot-tool-output-1776836254051-0mierj.txt
+Consider using tools like grep (for searching), head/tail (for viewing start/end), view with view_range (for specific sections), or jq (for JSON) to examine portions of the output.
+
+Preview (first 500 chars):
+/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_gpt-5.4_p8p3ougp/repo/setup.py:18:AUTHOR_EMAIL = 'xi@resolvent.net'
+/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_gpt-5.4_p8p3ougp/repo/examples/yaml-highlight/yaml_hl.py:32:yaml.add_path_resolver(u'tag:yaml.org,2002:python/object:__main__.Style',
+/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_gpt-5.4_p8p3ougp/repo/examples/yaml-highlight/yaml_hl.py:34:yaml.add_p
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 35s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/copilot-tool-output-1776836256157-nzybfh.txt.**
+
+/tmp/copilot-tool-output-1776836256157-nzybfh.txt (lines 1-220)
+
+<details>
+<summary>220 lines</summary>
+
+```
+1. ?? final_prompt.txt
+2. ---
+3. ============================= test session starts ==============================
+4. platform linux -- Python 3.8.20, pytest-8.3.5, pluggy-1.5.0 -- /usr/local/bin/python3
+5. cachedir: .pytest_cache
+6. rootdir: /repo
+7. configfile: pyproject.toml
+8. collecting ... collected 17 items
+9. 
+10. tests/legacy_tests/test_yaml.py::test_composer::scan-document-end-bug.data NODES1:
+11. [ScalarNode(tag='tag:yaml.org,2002:str', value='')]
+12. NODES2:
+13. [ScalarNode(tag='tag:yaml.org,2002:null', value='')]
+14. FAILED
+15. 
+16. =================================== FAILURES ===================================
+17. _________________________________ test session _________________________________
+18. 
+19. cls = <class '_pytest.runner.CallInfo'>
+20. func = <function call_and_report.<locals>.<lambda> at 0x75d69c045a60>
+21. when = 'call'
+22. reraise = (<class '_pytest.outcomes.Exit'>, <class 'KeyboardInterrupt'>)
+23. 
+24.     @classmethod
+25.     def from_call(
+26.         cls,
+27.         func: Callable[[], TResult],
+28.         when: Literal["collect", "setup", "call", "teardown"],
+29.         reraise: type[BaseException] | tuple[type[BaseException], ...] | None = None,
+30.     ) -> CallInfo[TResult]:
+31.         """Call func, wrapping the result in a CallInfo.
+32.     
+33.         :param func:
+34.             The function to call. Called without arguments.
+35.         :type func: Callable[[], _pytest.runner.TResult]
+36.         :param when:
+37.             The phase in which the function is called.
+38.         :param reraise:
+39.             Exception or exceptions that shall propagate if raised by the
+40.             function, instead of being wrapped in the CallInfo.
+41.         """
+42.         excinfo = None
+43.         start = timing.time()
+44.         precise_start = timing.perf_counter()
+45.         try:
+46. >           result: TResult | None = func()
+47. 
+48. /usr/local/lib/python3.8/site-packages/_pytest/runner.py:341: 
+49. _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+50. 
+51. >       lambda: runtest_hook(item=item, **kwds), when=when, reraise=reraise
+52.     )
+53. 
+54. /usr/local/lib/python3.8/site-packages/_pytest/runner.py:242: 
+55. _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+56. 
+57. self = <HookCaller 'pytest_runtest_call'>
+58. kwargs = {'item': <PyYAMLItem scan-document-end-bug.data>}, firstresult = False
+59. 
+60.     def __call__(self, **kwargs: object) -> Any:
+61.         """Call the hook.
+62.     
+63.         Only accepts keyword arguments, which should match the hook
+64.         specification.
+65.     
+66.         Returns the result(s) of calling all registered plugins, see
+67.         :ref:`calling`.
+68.         """
+69.         assert (
+70.             not self.is_historic()
+71.         ), "Cannot directly call a historic hook - use call_historic instead."
+72.         self._verify_all_args_are_provided(kwargs)
+73.         firstresult = self.spec.opts.get("firstresult", False) if self.spec else False
+74.         # Copy because plugins may register other plugins during iteration (#438).
+75. >       return self._hookexec(self.name, self._hookimpls.copy(), kwargs, firstresult)
+76. 
+77. /usr/local/lib/python3.8/site-packages/pluggy/_hooks.py:513: 
+78. _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+79. 
+80. self = <_pytest.config.PytestPluginManager object at 0x75d69d7b0280>
+81. hook_name = 'pytest_runtest_call'
+82. methods = [<HookImpl plugin_name='runner', plugin=<module '_pytest.runner' from '/usr/local/lib/python3.8/site-packages/_pytest/...', plugin=<module '_pytest.threadexception' from '/usr/local/lib/python3.8/site-packages/_pytest/threadexception.py'>>]
+83. kwargs = {'item': <PyYAMLItem scan-document-end-bug.data>}, firstresult = False
+84. 
+85.     def _hookexec(
+86.         self,
+87.         hook_name: str,
+88.         methods: Sequence[HookImpl],
+89.         kwargs: Mapping[str, object],
+90.         firstresult: bool,
+91.     ) -> object | list[object]:
+92.         # called from all hookcaller instances.
+93.         # enable_tracing will set its own wrapping function at self._inner_hookexec
+94. >       return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+95. 
+96. /usr/local/lib/python3.8/site-packages/pluggy/_manager.py:120: 
+97. _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+98. 
+99. hook_name = 'pytest_runtest_call'
+100. hook_impls = [<HookImpl plugin_name='runner', plugin=<module '_pytest.runner' from '/usr/local/lib/python3.8/site-packages/_pytest/...', plugin=<module '_pytest.threadexception' from '/usr/local/lib/python3.8/site-packages/_pytest/threadexception.py'>>]
+101. caller_kwargs = {'item': <PyYAMLItem scan-document-end-bug.data>}
+102. firstresult = False
+103. 
+104.     def _multicall(
+105.         hook_name: str,
+106.         hook_impls: Sequence[HookImpl],
+107.         caller_kwargs: Mapping[str, object],
+108.         firstresult: bool,
+109.     ) -> object | list[object]:
+110.         """Execute a call into multiple python functions/methods and return the
+111.         result(s).
+112.     
+113.         ``caller_kwargs`` comes from HookCaller.__call__().
+114.         """
+115.         __tracebackhide__ = True
+116.         results: list[object] = []
+117.         exception = None
+118.         only_new_style_wrappers = True
+119.         try:  # run impl and wrapper setup functions in a loop
+120.             teardowns: list[Teardown] = []
+121.             try:
+122.                 for hook_impl in reversed(hook_impls):
+123.                     try:
+124.                         args = [caller_kwargs[argname] for argname in hook_impl.argnames]
+125.                     except KeyError:
+126.                         for argname in hook_impl.argnames:
+127.                             if argname not in caller_kwargs:
+128.                                 raise HookCallError(
+129.                                     f"hook call must provide argument {argname!r}"
+130.                                 )
+131.     
+132.                     if hook_impl.hookwrapper:
+133.                         only_new_style_wrappers = False
+134.                         try:
+135.                             # If this cast is not valid, a type error is raised below,
+136.                             # which is the desired response.
+137.                             res = hook_impl.function(*args)
+138.                             wrapper_gen = cast(Generator[None, Result[object], None], res)
+139.                             next(wrapper_gen)  # first yield
+140.                             teardowns.append((wrapper_gen, hook_impl))
+141.                         except StopIteration:
+142.                             _raise_wrapfail(wrapper_gen, "did not yield")
+143.                     elif hook_impl.wrapper:
+144.                         try:
+145.                             # If this cast is not valid, a type error is raised below,
+146.                             # which is the desired response.
+147.                             res = hook_impl.function(*args)
+148.                             function_gen = cast(Generator[None, object, object], res)
+149.                             next(function_gen)  # first yield
+150.                             teardowns.append(function_gen)
+151.                         except StopIteration:
+152.                             _raise_wrapfail(function_gen, "did not yield")
+153.                     else:
+154.                         res = hook_impl.function(*args)
+155.                         if res is not None:
+156.                             results.append(res)
+157.                             if firstresult:  # halt further impl calls
+158.                                 break
+159.             except BaseException as exc:
+160.                 exception = exc
+161.         finally:
+162.             # Fast path - only new-style wrappers, no Result.
+163.             if only_new_style_wrappers:
+164.                 if firstresult:  # first result hooks return a single value
+165.                     result = results[0] if results else None
+166.                 else:
+167.                     result = results
+168.     
+169.                 # run all wrapper post-yield blocks
+170.                 for teardown in reversed(teardowns):
+171.                     try:
+172.                         if exception is not None:
+173.                             teardown.throw(exception)  # type: ignore[union-attr]
+174.                         else:
+175.                             teardown.send(result)  # type: ignore[union-attr]
+176.                         # Following is unreachable for a well behaved hook wrapper.
+177.                         # Try to force finalizers otherwise postponed till GC action.
+178.                         # Note: close() may raise if generator handles GeneratorExit.
+179.                         teardown.close()  # type: ignore[union-attr]
+180.                     except StopIteration as si:
+181.                         result = si.value
+182.                         exception = None
+183.                         continue
+184.                     except BaseException as e:
+185.                         exception = e
+186.                         continue
+187.                     _raise_wrapfail(teardown, "has second yield")  # type: ignore[arg-type]
+188.     
+189.                 if exception is not None:
+190. >                   raise exception.with_traceback(exception.__traceback__)
+191. 
+192. /usr/local/lib/python3.8/site-packages/pluggy/_callers.py:139: 
+193. _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+194. 
+195. hook_name = 'pytest_runtest_call'
+196. hook_impls = [<HookImpl plugin_name='runner', plugin=<module '_pytest.runner' from '/usr/local/lib/python3.8/site-packages/_pytest/...', plugin=<module '_pytest.threadexception' from '/usr/local/lib/python3.8/site-packages/_pytest/threadexception.py'>>]
+197. caller_kwargs = {'item': <PyYAMLItem scan-document-end-bug.data>}
+198. firstresult = False
+199. 
+200.     def _multicall(
+201.         hook_name: str,
+202.         hook_impls: Sequence[HookImpl],
+203.         caller_kwargs: Mapping[str, object],
+204.         firstresult: bool,
+205.     ) -> object | list[object]:
+206.         """Execute a call into multiple python functions/methods and return the
+207.         result(s).
+208.     
+209.         ``caller_kwargs`` comes from HookCaller.__call__().
+210.         """
+211.         __tracebackhide__ = True
+212.         results: list[object] = []
+213.         exception = None
+214.         only_new_style_wrappers = True
+215.         try:  # run impl and wrapper setup functions in a loop
+216.             teardowns: list[Teardown] = []
+217.             try:
+218.                 for hook_impl in reversed(hook_impls):
+219.                     try:
+220.                         args = [caller_kwargs[argname] for argname in hook_impl.argnames]
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 34s</sub>
+
+### ✅ `glob`
+
+**/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_gpt-5.4_p8p3ougp/repo**
+
+"**/{resolver,composer,constructor,scanner,parser}.py" in /tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_gpt-5.4_p8p3ougp/repo
+
+```
+/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_gpt-5.4_p8p3ougp/repo/lib/yaml/constructor.py
+/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_gpt-5.4_p8p3ougp/repo/lib/yaml/composer.py
+/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_gpt-5.4_p8p3ougp/repo/lib/yaml/scanner.py
+/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_gpt-5.4_p8p3ougp/repo/lib/yaml/resolver.py
+/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_gpt-5.4_p8p3ougp/repo/lib/yaml/parser.py
+```
+
+
+---
+
+<sub>⏱️ 34s</sub>
+
+### ✅ `rg`
+
+**/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_gpt-5.4_p8p3ougp/repo/yaml**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "pattern": "tag:yaml.org,2002:null|implicit_resolvers|add_implicit_resolver|resolve\\(|DEFAULT_SCALAR_TAG|empty|''",
+  "path": "/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_gpt-5.4_p8p3ougp/repo/yaml",
+  "glob": "*.py",
+  "output_mode": "content",
+  "-n": true,
+  "head_limit": 200
+}
+```
+
+</details>
+
+```
+No matches found.
+```
+
+
+---
+
+<sub>⏱️ 34s</sub>
+
+### ❌ `view`
+
+**view the file at /tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_gpt-5.4_p8p3ougp/repo/yaml/resolver.py.**
+
+/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_gpt-5.4_p8p3ougp/repo/yaml/resolver.py
+
+```
+Path does not exist
+```
+
+
+---
+
+<sub>⏱️ 34s</sub>
+
+### ❌ `view`
+
+**view the file at /tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_gpt-5.4_p8p3ougp/repo/yaml/composer.py.**
+
+/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_gpt-5.4_p8p3ougp/repo/yaml/composer.py
+
+```
+Path does not exist
+```
+
+
+---
+
+<sub>⏱️ 34s</sub>
+
+### ❌ `view`
+
+**view the file at /tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_gpt-5.4_p8p3ougp/repo/yaml/constructor.py.**
+
+/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_gpt-5.4_p8p3ougp/repo/yaml/constructor.py
+
+```
+Path does not exist
+```
+
+
+---
+
+<sub>⏱️ 41s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_gpt-5.4_p8p3ougp/repo/lib/yaml/resolver.py.**
+
+/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_gpt-5.4_p8p3ougp/repo/lib/yaml/resolver.py
+
+<details>
+<summary>222 lines</summary>
+
+```
+1. 
+2. __all__ = ['BaseResolver', 'Resolver']
+3. 
+4. from .error import *
+5. from .nodes import *
+6. from ._char_classes import (
+7.     IMPLICIT_BOOL_RE, IMPLICIT_BOOL_FIRST,
+8.     IMPLICIT_FLOAT_RE, IMPLICIT_FLOAT_FIRST,
+9.     IMPLICIT_INT_RE, IMPLICIT_INT_FIRST,
+10.     IMPLICIT_MERGE_RE, IMPLICIT_MERGE_FIRST,
+11.     IMPLICIT_NULL_RE, IMPLICIT_NULL_FIRST,
+12.     IMPLICIT_TIMESTAMP_RE, IMPLICIT_TIMESTAMP_FIRST,
+13.     IMPLICIT_VALUE_RE, IMPLICIT_VALUE_FIRST,
+14.     IMPLICIT_YAML_RE, IMPLICIT_YAML_FIRST,
+15. )
+16. 
+17. import re
+18. 
+19. class ResolverError(YAMLError):
+20.     pass
+21. 
+22. class BaseResolver:
+23. 
+24.     DEFAULT_SCALAR_TAG = 'tag:yaml.org,2002:str'
+25.     DEFAULT_SEQUENCE_TAG = 'tag:yaml.org,2002:seq'
+26.     DEFAULT_MAPPING_TAG = 'tag:yaml.org,2002:map'
+27. 
+28.     yaml_implicit_resolvers = {}
+29.     yaml_path_resolvers = {}
+30. 
+31.     def __init__(self):
+32.         self.resolver_exact_paths = []
+33.         self.resolver_prefix_paths = []
+34. 
+35.     @classmethod
+36.     def add_implicit_resolver(cls, tag, regexp, first):
+37.         if not 'yaml_implicit_resolvers' in cls.__dict__:
+38.             implicit_resolvers = {}
+39.             for key in cls.yaml_implicit_resolvers:
+40.                 implicit_resolvers[key] = cls.yaml_implicit_resolvers[key][:]
+41.             cls.yaml_implicit_resolvers = implicit_resolvers
+42.         if first is None:
+43.             first = [None]
+44.         for ch in first:
+45.             cls.yaml_implicit_resolvers.setdefault(ch, []).append((tag, regexp))
+46. 
+47.     @classmethod
+48.     def add_path_resolver(cls, tag, path, kind=None):
+49.         # Note: `add_path_resolver` is experimental.  The API could be changed.
+50.         # `new_path` is a pattern that is matched against the path from the
+51.         # root to the node that is being considered.  `node_path` elements are
+52.         # tuples `(node_check, index_check)`.  `node_check` is a node class:
+53.         # `ScalarNode`, `SequenceNode`, `MappingNode` or `None`.  `None`
+54.         # matches any kind of a node.  `index_check` could be `None`, a boolean
+55.         # value, a string value, or a number.  `None` and `False` match against
+56.         # any _value_ of sequence and mapping nodes.  `True` matches against
+57.         # any _key_ of a mapping node.  A string `index_check` matches against
+58.         # a mapping value that corresponds to a scalar key which content is
+59.         # equal to the `index_check` value.  An integer `index_check` matches
+60.         # against a sequence value with the index equal to `index_check`.
+61.         if not 'yaml_path_resolvers' in cls.__dict__:
+62.             cls.yaml_path_resolvers = cls.yaml_path_resolvers.copy()
+63.         new_path = []
+64.         for element in path:
+65.             if isinstance(element, (list, tuple)):
+66.                 if len(element) == 2:
+67.                     node_check, index_check = element
+68.                 elif len(element) == 1:
+69.                     node_check = element[0]
+70.                     index_check = True
+71.                 else:
+72.                     raise ResolverError("Invalid path element: %s" % element)
+73.             else:
+74.                 node_check = None
+75.                 index_check = element
+76.             if node_check is str:
+77.                 node_check = ScalarNode
+78.             elif node_check is list:
+79.                 node_check = SequenceNode
+80.             elif node_check is dict:
+81.                 node_check = MappingNode
+82.             elif node_check not in [ScalarNode, SequenceNode, MappingNode]  \
+83.                     and not isinstance(node_check, str) \
+84.                     and node_check is not None:
+85.                 raise ResolverError("Invalid node checker: %s" % node_check)
+86.             if not isinstance(index_check, (str, int))  \
+87.                     and index_check is not None:
+88.                 raise ResolverError("Invalid index checker: %s" % index_check)
+89.             new_path.append((node_check, index_check))
+90.         if kind is str:
+91.             kind = ScalarNode
+92.         elif kind is list:
+93.             kind = SequenceNode
+94.         elif kind is dict:
+95.             kind = MappingNode
+96.         elif kind not in [ScalarNode, SequenceNode, MappingNode]    \
+97.                 and kind is not None:
+98.             raise ResolverError("Invalid node kind: %s" % kind)
+99.         cls.yaml_path_resolvers[tuple(new_path), kind] = tag
+100. 
+101.     def descend_resolver(self, current_node, current_index):
+102.         if not self.yaml_path_resolvers:
+103.             return
+104.         exact_paths = {}
+105.         prefix_paths = []
+106.         if current_node:
+107.             depth = len(self.resolver_prefix_paths)
+108.             for path, kind in self.resolver_prefix_paths[-1]:
+109.                 if self.check_resolver_prefix(depth, path, kind,
+110.                         current_node, current_index):
+111.                     if len(path) > depth:
+112.                         prefix_paths.append((path, kind))
+113.                     else:
+114.                         exact_paths[kind] = self.yaml_path_resolvers[path, kind]
+115.         else:
+116.             for path, kind in self.yaml_path_resolvers:
+117.                 if not path:
+118.                     exact_paths[kind] = self.yaml_path_resolvers[path, kind]
+119.                 else:
+120.                     prefix_paths.append((path, kind))
+121.         self.resolver_exact_paths.append(exact_paths)
+122.         self.resolver_prefix_paths.append(prefix_paths)
+123. 
+124.     def ascend_resolver(self):
+125.         if not self.yaml_path_resolvers:
+126.             return
+127.         self.resolver_exact_paths.pop()
+128.         self.resolver_prefix_paths.pop()
+129. 
+130.     def check_resolver_prefix(self, depth, path, kind,
+131.             current_node, current_index):
+132.         node_check, index_check = path[depth-1]
+133.         if isinstance(node_check, str):
+134.             if current_node.tag != node_check:
+135.                 return
+136.         elif node_check is not None:
+137.             if not isinstance(current_node, node_check):
+138.                 return
+139.         if index_check is True and current_index is not None:
+140.             return
+141.         if (index_check is False or index_check is None)    \
+142.                 and current_index is None:
+143.             return
+144.         if isinstance(index_check, str):
+145.             if not (isinstance(current_index, ScalarNode)
+146.                     and index_check == current_index.value):
+147.                 return
+148.         elif isinstance(index_check, int) and not isinstance(index_check, bool):
+149.             if index_check != current_index:
+150.                 return
+151.         return True
+152. 
+153.     def resolve(self, kind, value, implicit):
+154.         if kind is ScalarNode and implicit[0]:
+155.             if value == '':
+156.                 resolvers = self.yaml_implicit_resolvers.get('', [])
+157.             else:
+158.                 resolvers = self.yaml_implicit_resolvers.get(value[0], [])
+159.             wildcard_resolvers = self.yaml_implicit_resolvers.get(None, [])
+160.             for tag, regexp in resolvers + wildcard_resolvers:
+161.                 if regexp.match(value):
+162.                     return tag
+163.             implicit = implicit[1]
+164.         if self.yaml_path_resolvers:
+165.             exact_paths = self.resolver_exact_paths[-1]
+166.             if kind in exact_paths:
+167.                 return exact_paths[kind]
+168.             if None in exact_paths:
+169.                 return exact_paths[None]
+170.         if kind is ScalarNode:
+171.             return self.DEFAULT_SCALAR_TAG
+172.         elif kind is SequenceNode:
+173.             return self.DEFAULT_SEQUENCE_TAG
+174.         elif kind is MappingNode:
+175.             return self.DEFAULT_MAPPING_TAG
+176. 
+177. class Resolver(BaseResolver):
+178.     pass
+179. 
+180. Resolver.add_implicit_resolver(
+181.         'tag:yaml.org,2002:bool',
+182.         IMPLICIT_BOOL_RE,
+183.         IMPLICIT_BOOL_FIRST)
+184. 
+185. Resolver.add_implicit_resolver(
+186.         'tag:yaml.org,2002:float',
+187.         IMPLICIT_FLOAT_RE,
+188.         IMPLICIT_FLOAT_FIRST)
+189. 
+190. Resolver.add_implicit_resolver(
+191.         'tag:yaml.org,2002:int',
+192.         IMPLICIT_INT_RE,
+193.         IMPLICIT_INT_FIRST)
+194. 
+195. Resolver.add_implicit_resolver(
+196.         'tag:yaml.org,2002:merge',
+197.         IMPLICIT_MERGE_RE,
+198.         IMPLICIT_MERGE_FIRST)
+199. 
+200. Resolver.add_implicit_resolver(
+201.         'tag:yaml.org,2002:null',
+202.         IMPLICIT_NULL_RE,
+203.         IMPLICIT_NULL_FIRST)
+204. 
+205. Resolver.add_implicit_resolver(
+206.         'tag:yaml.org,2002:timestamp',
+207.         IMPLICIT_TIMESTAMP_RE,
+208.         IMPLICIT_TIMESTAMP_FIRST)
+209. 
+210. Resolver.add_implicit_resolver(
+211.         'tag:yaml.org,2002:value',
+212.         IMPLICIT_VALUE_RE,
+213.         IMPLICIT_VALUE_FIRST)
+214. 
+215. # The following resolver is only for documentation purposes. It cannot work
+216. # because plain scalars cannot start with '!', '&', or '*'.
+217. Resolver.add_implicit_resolver(
+218.         'tag:yaml.org,2002:yaml',
+219.         IMPLICIT_YAML_RE,
+220.         IMPLICIT_YAML_FIRST)
+221. 
+222.
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 41s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_gpt-5.4_p8p3ougp/repo/lib/yaml/composer.py.**
+
+/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_gpt-5.4_p8p3ougp/repo/lib/yaml/composer.py
+
+<details>
+<summary>140 lines</summary>
+
+```
+1. 
+2. __all__ = ['Composer', 'ComposerError']
+3. 
+4. from .error import MarkedYAMLError
+5. from .events import *
+6. from .nodes import *
+7. 
+8. class ComposerError(MarkedYAMLError):
+9.     pass
+10. 
+11. class Composer:
+12. 
+13.     def __init__(self):
+14.         self.anchors = {}
+15. 
+16.     def check_node(self):
+17.         # Drop the STREAM-START event.
+18.         if self.check_event(StreamStartEvent):
+19.             self.get_event()
+20. 
+21.         # If there are more documents available?
+22.         return not self.check_event(StreamEndEvent)
+23. 
+24.     def get_node(self):
+25.         # Get the root node of the next document.
+26.         if not self.check_event(StreamEndEvent):
+27.             return self.compose_document()
+28. 
+29.     def get_single_node(self):
+30.         # Drop the STREAM-START event.
+31.         self.get_event()
+32. 
+33.         # Compose a document if the stream is not empty.
+34.         document = None
+35.         if not self.check_event(StreamEndEvent):
+36.             document = self.compose_document()
+37. 
+38.         # Ensure that the stream contains no more documents.
+39.         if not self.check_event(StreamEndEvent):
+40.             event = self.get_event()
+41.             raise ComposerError("expected a single document in the stream",
+42.                     document.start_mark, "but found another document",
+43.                     event.start_mark)
+44. 
+45.         # Drop the STREAM-END event.
+46.         self.get_event()
+47. 
+48.         return document
+49. 
+50.     def compose_document(self):
+51.         # Drop the DOCUMENT-START event.
+52.         self.get_event()
+53. 
+54.         # Compose the root node.
+55.         node = self.compose_node(None, None)
+56. 
+57.         # Drop the DOCUMENT-END event.
+58.         self.get_event()
+59. 
+60.         self.anchors = {}
+61.         return node
+62. 
+63.     def compose_node(self, parent, index):
+64.         if self.check_event(AliasEvent):
+65.             event = self.get_event()
+66.             anchor = event.anchor
+67.             if anchor not in self.anchors:
+68.                 raise ComposerError(None, None, "found undefined alias %r"
+69.                         % anchor, event.start_mark)
+70.             return self.anchors[anchor]
+71.         event = self.peek_event()
+72.         anchor = event.anchor
+73.         if anchor is not None:
+74.             if anchor in self.anchors:
+75.                 raise ComposerError("found duplicate anchor %r; first occurrence"
+76.                         % anchor, self.anchors[anchor].start_mark,
+77.                         "second occurrence", event.start_mark)
+78.         self.descend_resolver(parent, index)
+79.         if self.check_event(ScalarEvent):
+80.             node = self.compose_scalar_node(anchor)
+81.         elif self.check_event(SequenceStartEvent):
+82.             node = self.compose_sequence_node(anchor)
+83.         elif self.check_event(MappingStartEvent):
+84.             node = self.compose_mapping_node(anchor)
+85.         self.ascend_resolver()
+86.         return node
+87. 
+88.     def compose_scalar_node(self, anchor):
+89.         event = self.get_event()
+90.         tag = event.tag
+91.         if tag is None or tag == '!':
+92.             tag = self.resolve(ScalarNode, event.value, event.implicit)
+93.         node = ScalarNode(tag, event.value,
+94.                 event.start_mark, event.end_mark, style=event.style)
+95.         if anchor is not None:
+96.             self.anchors[anchor] = node
+97.         return node
+98. 
+99.     def compose_sequence_node(self, anchor):
+100.         start_event = self.get_event()
+101.         tag = start_event.tag
+102.         if tag is None or tag == '!':
+103.             tag = self.resolve(SequenceNode, None, start_event.implicit)
+104.         node = SequenceNode(tag, [],
+105.                 start_event.start_mark, None,
+106.                 flow_style=start_event.flow_style)
+107.         if anchor is not None:
+108.             self.anchors[anchor] = node
+109.         index = 0
+110.         while not self.check_event(SequenceEndEvent):
+111.             node.value.append(self.compose_node(node, index))
+112.             index += 1
+113.         end_event = self.get_event()
+114.         node.end_mark = end_event.end_mark
+115.         return node
+116. 
+117.     def compose_mapping_node(self, anchor):
+118.         start_event = self.get_event()
+119.         tag = start_event.tag
+120.         if tag is None or tag == '!':
+121.             tag = self.resolve(MappingNode, None, start_event.implicit)
+122.         node = MappingNode(tag, [],
+123.                 start_event.start_mark, None,
+124.                 flow_style=start_event.flow_style)
+125.         if anchor is not None:
+126.             self.anchors[anchor] = node
+127.         while not self.check_event(MappingEndEvent):
+128.             #key_event = self.peek_event()
+129.             item_key = self.compose_node(node, None)
+130.             #if item_key in node.value:
+131.             #    raise ComposerError("while composing a mapping", start_event.start_mark,
+132.             #            "found duplicate key", key_event.start_mark)
+133.             item_value = self.compose_node(node, item_key)
+134.             #node.value[item_key] = item_value
+135.             node.value.append((item_key, item_value))
+136.         end_event = self.get_event()
+137.         node.end_mark = end_event.end_mark
+138.         return node
+139. 
+140.
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 41s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_gpt-5.4_p8p3ougp/repo/lib/yaml/scanner.py.**
+
+/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_gpt-5.4_p8p3ougp/repo/lib/yaml/scanner.py
+
+```
+File too large to read at once (50.1 KB). Consider using the grep tool to search within the file, or view with view_range to read specific sections.
+```
+
+
+---
+
+<sub>⏱️ 41s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_gpt-5.4_p8p3ougp/repo/lib/yaml/parser.py.**
+
+/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_gpt-5.4_p8p3ougp/repo/lib/yaml/parser.py
+
+```
+File too large to read at once (24.9 KB). Consider using the grep tool to search within the file, or view with view_range to read specific sections.
+```
+
+
+---
+
+<sub>⏱️ 41s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_gpt-5.4_p8p3ougp/repo/lib/yaml/constructor.py.**
+
+/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_gpt-5.4_p8p3ougp/repo/lib/yaml/constructor.py
+
+```
+File too large to read at once (28.0 KB). Consider using the grep tool to search within the file, or view with view_range to read specific sections.
+```
+
+
+---
+
+<sub>⏱️ 41s</sub>
+
+### ✅ `rg`
+
+**/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_gpt-5.4_p8p3ougp/repo/lib/yaml**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "pattern": "add_implicit_resolver|implicit_resolvers|tag:yaml.org,2002:null|empty",
+  "path": "/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_gpt-5.4_p8p3ougp/repo/lib/yaml",
+  "glob": "*.py",
+  "output_mode": "content",
+  "-n": true,
+  "head_limit": 200
+}
+```
+
+</details>
+
+<details>
+<summary>68 lines</summary>
+
+```
+/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_gpt-5.4_p8p3ougp/repo/lib/yaml/constructor.py:432:        'tag:yaml.org,2002:null',
+/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_gpt-5.4_p8p3ougp/repo/lib/yaml/constructor.py:528:                    "expected non-empty name appended to the tag", mark)
+/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_gpt-5.4_p8p3ougp/repo/lib/yaml/constructor.py:543:                    "expected non-empty name appended to the tag", mark)
+/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_gpt-5.4_p8p3ougp/repo/lib/yaml/constructor.py:569:                    "expected the empty value, but found %r" % value, node.start_mark)
+/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_gpt-5.4_p8p3ougp/repo/lib/yaml/constructor.py:576:                    "expected the empty value, but found %r" % value, node.start_mark)
+/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_gpt-5.4_p8p3ougp/repo/lib/yaml/composer.py:33:        # Compose a document if the stream is not empty.
+/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_gpt-5.4_p8p3ougp/repo/lib/yaml/emitter.py:22:    def __init__(self, scalar, empty, multiline,
+/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_gpt-5.4_p8p3ougp/repo/lib/yaml/emitter.py:27:        self.empty = empty
+/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_gpt-5.4_p8p3ougp/repo/lib/yaml/emitter.py:201:                    and not self.check_empty_document())
+/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_gpt-5.4_p8p3ougp/repo/lib/yaml/emitter.py:251:                        or self.check_empty_sequence():
+/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_gpt-5.4_p8p3ougp/repo/lib/yaml/emitter.py:257:                        or self.check_empty_mapping():
+/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_gpt-5.4_p8p3ougp/repo/lib/yaml/emitter.py:426:    def check_empty_sequence(self):
+/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_gpt-5.4_p8p3ougp/repo/lib/yaml/emitter.py:430:    def check_empty_mapping(self):
+/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_gpt-5.4_p8p3ougp/repo/lib/yaml/emitter.py:434:    def check_empty_document(self):
+/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_gpt-5.4_p8p3ougp/repo/lib/yaml/emitter.py:458:                    and not self.analysis.empty and not self.analysis.multiline)
+/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_gpt-5.4_p8p3ougp/repo/lib/yaml/emitter.py:459:            or self.check_empty_sequence() or self.check_empty_mapping()))
+/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_gpt-5.4_p8p3ougp/repo/lib/yaml/emitter.py:505:                    (self.analysis.empty or self.analysis.multiline))
+/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_gpt-5.4_p8p3ougp/repo/lib/yaml/emitter.py:551:            raise EmitterError("tag handle must not be empty")
+/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_gpt-5.4_p8p3ougp/repo/lib/yaml/emitter.py:563:            raise EmitterError("tag prefix must not be empty")
+/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_gpt-5.4_p8p3ougp/repo/lib/yaml/emitter.py:586:            raise EmitterError("tag must not be empty")
+/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_gpt-5.4_p8p3ougp/repo/lib/yaml/emitter.py:622:            raise EmitterError("anchor must not be empty")
+/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_gpt-5.4_p8p3ougp/repo/lib/yaml/emitter.py:634:            return ScalarAnalysis(scalar=scalar, empty=True, multiline=False,
+/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_gpt-5.4_p8p3ougp/repo/lib/yaml/emitter.py:783:                empty=False, multiline=line_breaks,
+/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_gpt-5.4_p8p3ougp/repo/lib/yaml/scanner.py:992:        # Determine the indentation level and go to the first non-empty line.
+/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_gpt-5.4_p8p3ougp/repo/lib/yaml/representer.py:145:        return self.represent_scalar('tag:yaml.org,2002:null', 'null')
+/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_gpt-5.4_p8p3ougp/repo/lib/yaml/__init__.py:271:def add_implicit_resolver(tag, regexp, first=None,
+/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_gpt-5.4_p8p3ougp/repo/lib/yaml/__init__.py:280:        loader.Loader.add_implicit_resolver(tag, regexp, first)
+/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_gpt-5.4_p8p3ougp/repo/lib/yaml/__init__.py:281:        loader.FullLoader.add_implicit_resolver(tag, regexp, first)
+/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_gpt-5.4_p8p3ougp/repo/lib/yaml/__init__.py:282:        loader.UnsafeLoader.add_implicit_resolver(tag, regexp, first)
+/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_gpt-5.4_p8p3ougp/repo/lib/yaml/__init__.py:284:        Loader.add_implicit_resolver(tag, regexp, first)
+/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_gpt-5.4_p8p3ougp/repo/lib/yaml/__init__.py:285:    Dumper.add_implicit_resolver(tag, regexp, first)
+/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_gpt-5.4_p8p3ougp/repo/lib/yaml/resolver.py:28:    yaml_implicit_resolvers = {}
+/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_gpt-5.4_p8p3ougp/repo/lib/yaml/resolver.py:36:    def add_implicit_resolver(cls, tag, regexp, first):
+/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_gpt-5.4_p8p3ougp/repo/lib/yaml/resolver.py:37:        if not 'yaml_implicit_resolvers' in cls.__dict__:
+/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_gpt-5.4_p8p3ougp/repo/lib/yaml/resolver.py:38:            implicit_resolvers = {}
+/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_gpt-5.4_p8p3ougp/repo/lib/yaml/resolver.py:39:            for key in cls.yaml_implicit_resolvers:
+/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_gpt-5.4_p8p3ougp/repo/lib/yaml/resolver.py:40:                implicit_resolvers[key] = cls.yaml_implicit_resolvers[key][:]
+/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_gpt-5.4_p8p3ougp/repo/lib/yaml/resolver.py:41:            cls.yaml_implicit_resolvers = implicit_resolvers
+/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_gpt-5.4_p8p3ougp/repo/lib/yaml/resolver.py:45:            cls.yaml_implicit_resolvers.setdefault(ch, []).append((tag, regexp))
+/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_gpt-5.4_p8p3ougp/repo/lib/yaml/resolver.py:156:                resolvers = self.yaml_implicit_resolvers.get('', [])
+/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_gpt-5.4_p8p3ougp/repo/lib/yaml/resolver.py:158:                resolvers = self.yaml_implicit_resolvers.get(value[0], [])
+/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_gpt-5.4_p8p3ougp/repo/lib/yaml/resolver.py:159:            wildcard_resolvers = self.yaml_implicit_resolvers.get(None, [])
+/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_gpt-5.4_p8p3ougp/repo/lib/yaml/resolver.py:180:Resolver.add_implicit_resolver(
+/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_gpt-5.4_p8p3ougp/repo/lib/yaml/resolver.py:185:Resolver.add_implicit_resolver(
+/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_gpt-5.4_p8p3ougp/repo/lib/yaml/resolver.py:190:Resolver.add_implicit_resolver(
+/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_gpt-5.4_p8p3ougp/repo/lib/yaml/resolver.py:195:Resolver.add_implicit_resolver(
+/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_gpt-5.4_p8p3ougp/repo/lib/yaml/resolver.py:200:Resolver.add_implicit_resolver(
+/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_gpt-5.4_p8p3ougp/repo/lib/yaml/resolver.py:201:        'tag:yaml.org,2002:null',
+/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_gpt-5.4_p8p3ougp/repo/lib/yaml/resolver.py:205:Resolver.add_implicit_resolver(
+/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_gpt-5.4_p8p3ougp/repo/lib/yaml/resolver.py:210:Resolver.add_implicit_resolver(
+/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_gpt-5.4_p8p3ougp/repo/lib/yaml/resolver.py:217:Resolver.add_implicit_resolver(
+/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_gpt-5.4_p8p3ougp/repo/lib/yaml/parser.py:211:            event = self.process_empty_scalar(self.peek_token().start_mark)
+/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_gpt-5.4_p8p3ougp/repo/lib/yaml/parser.py:389:                return self.process_empty_scalar(token.end_mark)
+/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_gpt-5.4_p8p3ougp/repo/lib/yaml/parser.py:411:                return self.process_empty_scalar(token.end_mark)
+/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_gpt-5.4_p8p3ougp/repo/lib/yaml/parser.py:435:                return self.process_empty_scalar(token.end_mark)
+/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_gpt-5.4_p8p3ougp/repo/lib/yaml/parser.py:454:                return self.process_empty_scalar(token.end_mark)
+/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_gpt-5.4_p8p3ougp/repo/lib/yaml/parser.py:458:            return self.process_empty_scalar(token.start_mark)
+/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_gpt-5.4_p8p3ougp/repo/lib/yaml/parser.py:510:            return self.process_empty_scalar(token.end_mark)
+/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_gpt-5.4_p8p3ougp/repo/lib/yaml/parser.py:520:                return self.process_empty_scalar(token.end_mark)
+/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_gpt-5.4_p8p3ougp/repo/lib/yaml/parser.py:524:            return self.process_empty_scalar(token.start_mark)
+/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_gpt-5.4_p8p3ougp/repo/lib/yaml/parser.py:559:                    return self.process_empty_scalar(token.end_mark)
+/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_gpt-5.4_p8p3ougp/repo/lib/yaml/parser.py:561:                self.states.append(self.parse_flow_mapping_empty_value)
+/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_gpt-5.4_p8p3ougp/repo/lib/yaml/parser.py:577:                return self.process_empty_scalar(token.end_mark)
+/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_gpt-5.4_p8p3ougp/repo/lib/yaml/parser.py:581:            return self.process_empty_scalar(token.start_mark)
+/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_gpt-5.4_p8p3ougp/repo/lib/yaml/parser.py:583:    def parse_flow_mapping_empty_value(self):
+/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_gpt-5.4_p8p3ougp/repo/lib/yaml/parser.py:585:        return self.process_empty_scalar(self.peek_token().start_mark)
+/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_gpt-5.4_p8p3ougp/repo/lib/yaml/parser.py:587:    def process_empty_scalar(self, mark):
+/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_gpt-5.4_p8p3ougp/repo/lib/yaml/nodes.py:12:        #        value = '<empty>'
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 48s</sub>
+
+### 💬 Copilot
+
+The failure is already visible in the resolver path: empty scalars are being tagged as strings instead of nulls. I’m narrowing that to the implicit null resolver setup and the parser’s empty-scalar event flags.
+
+---
+
+<sub>⏱️ 48s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_gpt-5.4_p8p3ougp/repo/lib/yaml/parser.py.**
+
+/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_gpt-5.4_p8p3ougp/repo/lib/yaml/parser.py (lines 560-620)
+
+<details>
+<summary>31 lines</summary>
+
+```
+560.             elif not self.check_token(FlowMappingEndToken):
+561.                 self.states.append(self.parse_flow_mapping_empty_value)
+562.                 return self.parse_flow_node()
+563.         token = self.get_token()
+564.         event = MappingEndEvent(token.start_mark, token.end_mark)
+565.         self.state = self.states.pop()
+566.         self.marks.pop()
+567.         return event
+568. 
+569.     def parse_flow_mapping_value(self):
+570.         if self.check_token(ValueToken):
+571.             token = self.get_token()
+572.             if not self.check_token(FlowEntryToken, FlowMappingEndToken):
+573.                 self.states.append(self.parse_flow_mapping_key)
+574.                 return self.parse_flow_node()
+575.             else:
+576.                 self.state = self.parse_flow_mapping_key
+577.                 return self.process_empty_scalar(token.end_mark)
+578.         else:
+579.             self.state = self.parse_flow_mapping_key
+580.             token = self.peek_token()
+581.             return self.process_empty_scalar(token.start_mark)
+582. 
+583.     def parse_flow_mapping_empty_value(self):
+584.         self.state = self.parse_flow_mapping_key
+585.         return self.process_empty_scalar(self.peek_token().start_mark)
+586. 
+587.     def process_empty_scalar(self, mark):
+588.         return ScalarEvent(None, None, (True, False), '', mark, mark)
+589. 
+590.
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 48s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_gpt-5.4_p8p3ougp/repo/lib/yaml/events.py.**
+
+/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_gpt-5.4_p8p3ougp/repo/lib/yaml/events.py (lines 1-220)
+
+<details>
+<summary>87 lines</summary>
+
+```
+1. 
+2. # Abstract classes.
+3. 
+4. class Event(object):
+5.     def __init__(self, start_mark=None, end_mark=None):
+6.         self.start_mark = start_mark
+7.         self.end_mark = end_mark
+8.     def __repr__(self):
+9.         attributes = [key for key in ['anchor', 'tag', 'implicit', 'value']
+10.                 if hasattr(self, key)]
+11.         arguments = ', '.join(['%s=%r' % (key, getattr(self, key))
+12.                 for key in attributes])
+13.         return '%s(%s)' % (self.__class__.__name__, arguments)
+14. 
+15. class NodeEvent(Event):
+16.     def __init__(self, anchor, start_mark=None, end_mark=None):
+17.         self.anchor = anchor
+18.         self.start_mark = start_mark
+19.         self.end_mark = end_mark
+20. 
+21. class CollectionStartEvent(NodeEvent):
+22.     def __init__(self, anchor, tag, implicit, start_mark=None, end_mark=None,
+23.             flow_style=None):
+24.         self.anchor = anchor
+25.         self.tag = tag
+26.         self.implicit = implicit
+27.         self.start_mark = start_mark
+28.         self.end_mark = end_mark
+29.         self.flow_style = flow_style
+30. 
+31. class CollectionEndEvent(Event):
+32.     pass
+33. 
+34. # Implementations.
+35. 
+36. class StreamStartEvent(Event):
+37.     def __init__(self, start_mark=None, end_mark=None, encoding=None):
+38.         self.start_mark = start_mark
+39.         self.end_mark = end_mark
+40.         self.encoding = encoding
+41. 
+42. class StreamEndEvent(Event):
+43.     pass
+44. 
+45. class DocumentStartEvent(Event):
+46.     def __init__(self, start_mark=None, end_mark=None,
+47.             explicit=None, version=None, tags=None):
+48.         self.start_mark = start_mark
+49.         self.end_mark = end_mark
+50.         self.explicit = explicit
+51.         self.version = version
+52.         self.tags = tags
+53. 
+54. class DocumentEndEvent(Event):
+55.     def __init__(self, start_mark=None, end_mark=None,
+56.             explicit=None):
+57.         self.start_mark = start_mark
+58.         self.end_mark = end_mark
+59.         self.explicit = explicit
+60. 
+61. class AliasEvent(NodeEvent):
+62.     pass
+63. 
+64. class ScalarEvent(NodeEvent):
+65.     def __init__(self, anchor, tag, implicit, value,
+66.             start_mark=None, end_mark=None, style=None):
+67.         self.anchor = anchor
+68.         self.tag = tag
+69.         self.implicit = implicit
+70.         self.value = value
+71.         self.start_mark = start_mark
+72.         self.end_mark = end_mark
+73.         self.style = style
+74. 
+75. class SequenceStartEvent(CollectionStartEvent):
+76.     pass
+77. 
+78. class SequenceEndEvent(CollectionEndEvent):
+79.     pass
+80. 
+81. class MappingStartEvent(CollectionStartEvent):
+82.     pass
+83. 
+84. class MappingEndEvent(CollectionEndEvent):
+85.     pass
+86. 
+87.
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 48s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_gpt-5.4_p8p3ougp/repo/lib/yaml/_char_classes.py.**
+
+/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_gpt-5.4_p8p3ougp/repo/lib/yaml/_char_classes.py (lines 1-260)
+
+<details>
+<summary>162 lines</summary>
+
+```
+1. 
+2. """
+3. Shared YAML character class definitions.
+4. 
+5. This module provides character classifications and escape sequence mappings
+6. used by both the Pygments-based YAML lexer and the core YAML emitter.
+7. Centralizing these definitions ensures consistency across components
+8. and makes it easier to maintain YAML spec compliance.
+9. """
+10. 
+11. import re
+12. 
+13. # YAML line break characters (CR is normalized by the reader stage,
+14. # so it is not included here)
+15. LINE_BREAK_CHARS = '\n\x85\u2028\u2029'
+16. 
+17. # Full set of YAML whitespace characters
+18. WHITESPACE_CHARS = '\0 \t\r\n\x85\u2028\u2029'
+19. 
+20. # Characters that always act as flow indicators at the start of a scalar
+21. FLOW_INDICATORS_LEADING = frozenset('#,[]{}&*!|>\'"%%@`')
+22. 
+23. # Characters that always act as flow indicators within a scalar (non-leading)
+24. FLOW_INDICATORS_INNER = frozenset(',?[]{}')
+25. 
+26. # Context-dependent indicator characters within a scalar.
+27. # Maps character -> condition name for when it becomes a block indicator.
+28. # 'preceded_by_whitespace': indicator only when preceded by whitespace
+29. # 'followed_by_whitespace': indicator only when followed by whitespace
+30. #
+31. # Note: these characters always set flow_indicators = True regardless of
+32. # context; the condition only governs when block_indicators is also set.
+33. CONTEXT_DEPENDENT_INDICATORS = {
+34.     ':': 'followed_by_whitespace',
+35.     '#': 'followed_by_whitespace',
+36. }
+37. 
+38. # Escape sequence mappings for double-quoted YAML scalars.
+39. # Maps the actual character to its single-letter escape code.
+40. ESCAPE_CODES = {
+41.     '\0':       '0',
+42.     '\x07':     'a',
+43.     '\x08':     'b',
+44.     '\x09':     't',
+45.     '\x0A':     'n',
+46.     '\x0B':     'v',
+47.     '\x0C':     'f',
+48.     '\x0D':     'r',
+49.     '\x1B':     'e',
+50.     '\"':       '\"',
+51.     '\\':       '\\',
+52.     '\x85':     'N',
+53.     '\xA0':     '_',
+54.     '\u2028':   'L',
+55.     '\u2029':   'P',
+56. }
+57. 
+58. # Reverse mapping: escape letter -> actual character
+59. ESCAPE_CHARS = {v: k for k, v in ESCAPE_CODES.items()}
+60. 
+61. # All valid single-letter escape codes (for regex building)
+62. ESCAPE_LETTERS = ''.join(sorted(set(ESCAPE_CODES.values())))
+63. 
+64. 
+65. def _regex_escape_for_char_class(ch):
+66.     """Escape a character for safe inclusion in a regex character class."""
+67.     if ch in r'\]-^':
+68.         return '\\' + ch
+69.     return ch
+70. 
+71. 
+72. def build_escape_regex():
+73.     """
+74.     Build a regex pattern string that matches all valid YAML escape sequences
+75.     in double-quoted scalars.
+76. 
+77.     Returns a pattern matching:
+78.     - Single-character escapes: \\0, \\a, \\b, \\t, etc.
+79.     - Literal tab/newline after backslash (YAML spec allows these)
+80.     - 2-digit hex escapes: \\xNN
+81.     - 4-digit unicode escapes: \\uNNNN
+82.     - 8-digit unicode escapes: \\UNNNNNNNN
+83.     """
+84.     # Build the character class for single-char escapes
+85.     class_chars = set()
+86.     for code in ESCAPE_CODES.values():
+87.         class_chars.add(code)
+88.     # Also include literal whitespace variants that YAML allows
+89.     class_chars.add(' ')
+90.     class_chars.add('\t')
+91.     class_chars.add('\n')
+92. 
+93.     escaped_chars = ''.join(
+94.         _regex_escape_for_char_class(ch) for ch in sorted(class_chars)
+95.     )
+96. 
+97.     # Combined pattern: single-char escapes, hex, unicode-16, unicode-32
+98.     pattern = (
+99.         r'\\[' + escaped_chars + r']'
+100.         r'|\\x[0-9A-Fa-f]{2}'
+101.         r'|\\u[0-9A-Fa-f]{4}'
+102.         r'|\\U[0-9A-Fa-f]{8}'
+103.     )
+104.     return pattern
+105. 
+106. 
+107. # ---------------------------------------------------------------------------
+108. # Implicit resolver patterns for YAML scalar types.
+109. # These are used by both the Pygments lexer (for type-aware highlighting)
+110. # and the core resolver (for implicit tag resolution).
+111. # Patterns are defined here in single-line form; they are equivalent to the
+112. # original multi-line re.X patterns in the resolver module.
+113. # ---------------------------------------------------------------------------
+114. 
+115. import re
+116. 
+117. IMPLICIT_BOOL_RE = re.compile(
+118.     r'^(?:yes|Yes|YES|no|No|NO'
+119.     r'|true|True|TRUE|false|False|FALSE'
+120.     r'|on|On|ON|off|Off|OFF)$'
+121. )
+122. IMPLICIT_BOOL_FIRST = list('yYnNtTfFoO')
+123. 
+124. IMPLICIT_FLOAT_RE = re.compile(
+125.     r'^(?:[-+]?(?:[0-9][0-9_]*)\.[0-9_]*(?:[eE][-+][0-9]+)?'
+126.     r'|\.[0-9][0-9_]*(?:[eE][-+][0-9]+)?'
+127.     r'|[-+]?[0-9][0-9_]*(?::[0-5]?[0-9])+\.[0-9_]*'
+128.     r'|[-+]?\.(?:inf|Inf|INF)'
+129.     r'|\.(?:nan|NaN|NAN))$'
+130. )
+131. IMPLICIT_FLOAT_FIRST = list('-+0123456789.')
+132. 
+133. IMPLICIT_INT_RE = re.compile(
+134.     r'^(?:[-+]?0b[0-1_]+'
+135.     r'|[-+]?0[0-7_]+'
+136.     r'|[-+]?(?:0|[1-9][0-9_]*)'
+137.     r'|[-+]?0x[0-9a-fA-F_]+'
+138.     r'|[-+]?[1-9][0-9_]*(?::[0-5]?[0-9])+)$'
+139. )
+140. IMPLICIT_INT_FIRST = list('-+0123456789')
+141. 
+142. IMPLICIT_MERGE_RE = re.compile(r'^(?:<<)$')
+143. IMPLICIT_MERGE_FIRST = ['<']
+144. 
+145. IMPLICIT_NULL_RE = re.compile(r'^(?:~|null|Null|NULL)$')
+146. IMPLICIT_NULL_FIRST = ['~', 'n', 'N', '']
+147. 
+148. IMPLICIT_TIMESTAMP_RE = re.compile(
+149.     r'^(?:[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]'
+150.     r'|[0-9][0-9][0-9][0-9] -[0-9][0-9]? -[0-9][0-9]?'
+151.     r' (?:[Tt]|[ \t]+)[0-9][0-9]?'
+152.     r' :[0-9][0-9] :[0-9][0-9] (?:\.[0-9]*)?'
+153.     r' (?:[ \t]*(?:Z|[-+][0-9][0-9]?(?::[0-9][0-9])?))?)$'
+154. )
+155. IMPLICIT_TIMESTAMP_FIRST = list('0123456789')
+156. 
+157. IMPLICIT_VALUE_RE = re.compile(r'^(?:=)$')
+158. IMPLICIT_VALUE_FIRST = ['=']
+159. 
+160. IMPLICIT_YAML_RE = re.compile(r'^(?:!|&|\*)$')
+161. IMPLICIT_YAML_FIRST = list('!&*')
+162.
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 48s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_gpt-5.4_p8p3ougp/repo/lib/yaml/constructor.py.**
+
+/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_gpt-5.4_p8p3ougp/repo/lib/yaml/constructor.py (lines 420-450)
+
+<details>
+<summary>31 lines</summary>
+
+```
+420.             state = self.construct_mapping(node, deep=True)
+421.             data.__setstate__(state)
+422.         else:
+423.             state = self.construct_mapping(node)
+424.             data.__dict__.update(state)
+425. 
+426.     def construct_undefined(self, node):
+427.         raise ConstructorError(None, None,
+428.                 "could not determine a constructor for the tag %r" % node.tag,
+429.                 node.start_mark)
+430. 
+431. SafeConstructor.add_constructor(
+432.         'tag:yaml.org,2002:null',
+433.         SafeConstructor.construct_yaml_null)
+434. 
+435. SafeConstructor.add_constructor(
+436.         'tag:yaml.org,2002:bool',
+437.         SafeConstructor.construct_yaml_bool)
+438. 
+439. SafeConstructor.add_constructor(
+440.         'tag:yaml.org,2002:int',
+441.         SafeConstructor.construct_yaml_int)
+442. 
+443. SafeConstructor.add_constructor(
+444.         'tag:yaml.org,2002:float',
+445.         SafeConstructor.construct_yaml_float)
+446. 
+447. SafeConstructor.add_constructor(
+448.         'tag:yaml.org,2002:binary',
+449.         SafeConstructor.construct_yaml_binary)
+450.
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 48s</sub>
+
+### ✅ `rg`
+
+**/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_gpt-5.4_p8p3ougp/repo/lib/yaml**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "pattern": "IMPLICIT_NULL_(RE|FIRST)|shared char|char classes|EMPTY",
+  "path": "/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_gpt-5.4_p8p3ougp/repo/lib/yaml",
+  "glob": "*.py",
+  "output_mode": "content",
+  "-n": true,
+  "head_limit": 200
+}
+```
+
+</details>
+
+<details>
+<summary>6 lines</summary>
+
+```
+/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_gpt-5.4_p8p3ougp/repo/lib/yaml/resolver.py:11:    IMPLICIT_NULL_RE, IMPLICIT_NULL_FIRST,
+/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_gpt-5.4_p8p3ougp/repo/lib/yaml/resolver.py:202:        IMPLICIT_NULL_RE,
+/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_gpt-5.4_p8p3ougp/repo/lib/yaml/resolver.py:203:        IMPLICIT_NULL_FIRST)
+/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_gpt-5.4_p8p3ougp/repo/lib/yaml/_char_classes.py:145:IMPLICIT_NULL_RE = re.compile(r'^(?:~|null|Null|NULL)$')
+/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_gpt-5.4_p8p3ougp/repo/lib/yaml/_char_classes.py:146:IMPLICIT_NULL_FIRST = ['~', 'n', 'N', '']
+/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_gpt-5.4_p8p3ougp/repo/lib/yaml/emitter.py:912:    # Escape sequence mappings sourced from shared character class definitions
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 56s</sub>
+
+### 💬 Copilot
+
+I found the regression: the shared implicit-null regex dropped the empty-string branch when those resolver patterns were centralized. The resolver still routes empty scalars into the null bucket, but the regex no longer matches `''`, so they fall through to string.
+
+---
+
+<sub>⏱️ 56s</sub>
+
+### ✅ `apply_patch`
+
+<details>
+<summary>Arguments</summary>
+
+```json
+"*** Begin Patch\n*** Update File: /tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_gpt-5.4_p8p3ougp/repo/lib/yaml/_char_classes.py\n@@\n-IMPLICIT_NULL_RE = re.compile(r'^(?:~|null|Null|NULL)$')\n+IMPLICIT_NULL_RE = re.compile(r'^(?:~|null|Null|NULL|)$')\n*** End Patch\n"
+```
+
+</details>
+
+```
+Modified 1 file(s): /tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_gpt-5.4_p8p3ougp/repo/lib/yaml/_char_classes.py
+```
+
+
+---
+
+<sub>⏱️ 1m 4s</sub>
+
+### 💬 Copilot
+
+The patch is in. I’m running the exact required containerized test set now, plus a direct `safe_load()` repro for the empty-value case.
+
+---
+
+<sub>⏱️ 1m 6s</sub>
+
+### ✅ `bash`
+
+**Run repro and required containerized tests**
+
+$ cd /tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_gpt-5.4_p8p3ougp/repo && docker exec bugbash-8e42bde2 bash -c "cd /repo && python3 - <<'PY'
+import yaml
+value = yaml.safe_load('name:\ndescription:\nenabled: true\n')
+print(repr(value))
+print(value['name'] is None, value['description'] is None, value['enabled'] is True)
+PY
+python3 -m pytest tests/legacy_tests/test_yaml.py::test_composer::scan-document-end-bug.data tests/legacy_tests/test_yaml.py::test_composer::spec-05-03.data tests/legacy_tests/test_yaml.py::test_composer::spec-07-10.data tests/legacy_tests/test_yaml.py::test_composer::spec-08-13.data tests/legacy_tests/test_yaml.py::test_composer::spec-08-15.data tests/legacy_tests/test_yaml.py::test_composer::spec-10-05.data tests/legacy_tests/test_yaml.py::test_composer::spec-10-07.data tests/legacy_tests/test_yaml.py::test_composer::spec-10-09.data tests/legacy_tests/test_yaml.py::test_composer::spec-10-10.data tests/legacy_tests/test_yaml.py::test_composer::spec-10-11.data tests/legacy_tests/test_yaml.py::test_composer::spec-10-13.data tests/legacy_tests/test_yaml.py::test_composer::spec-10-14.data tests/legacy_tests/test_yaml.py::test_constructor_types::construct-null.data tests/legacy_tests/test_yaml.py::test_constructor_types::construct-python-object.data tests/legacy_tests/test_yaml.py::test_constructor_types::construct-timestamp.data tests/legacy_tests/test_yaml.py::test_constructor_types::timestamp-bugs.data tests/legacy_tests/test_yaml.py::test_implicit_resolver::yaml11.schema -xvs"
+
+<details>
+<summary>16 lines</summary>
+
+```
+Output too large to read at once (55.2 KB). Saved to: /tmp/copilot-tool-output-1776836300437-m5l7qm.txt
+Consider using tools like grep (for searching), head/tail (for viewing start/end), view with view_range (for specific sections), or jq (for JSON) to examine portions of the output.
+
+Preview (first 500 chars):
+{'name': None, 'description': None, 'enabled': True}
+True True True
+============================= test session starts ==============================
+platform linux -- Python 3.8.20, pytest-8.3.5, pluggy-1.5.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /repo
+configfile: pyproject.toml
+collecting ... collected 17 items
+
+tests/legacy_tests/test_yaml.py::test_composer::scan-document-end-bug.data NODES1:
+[ScalarNode(tag='tag:yaml.org,2002:null', value='')]
+NODES2:
+[ScalarNode(tag='tag
+<exited with exit code 1>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 12s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/copilot-tool-output-1776836300437-m5l7qm.txt.**
+
+/tmp/copilot-tool-output-1776836300437-m5l7qm.txt (lines 1-120)
+
+<details>
+<summary>120 lines</summary>
+
+```
+1. {'name': None, 'description': None, 'enabled': True}
+2. True True True
+3. ============================= test session starts ==============================
+4. platform linux -- Python 3.8.20, pytest-8.3.5, pluggy-1.5.0 -- /usr/local/bin/python3
+5. cachedir: .pytest_cache
+6. rootdir: /repo
+7. configfile: pyproject.toml
+8. collecting ... collected 17 items
+9. 
+10. tests/legacy_tests/test_yaml.py::test_composer::scan-document-end-bug.data NODES1:
+11. [ScalarNode(tag='tag:yaml.org,2002:null', value='')]
+12. NODES2:
+13. [ScalarNode(tag='tag:yaml.org,2002:null', value='')]
+14. PASSED
+15. tests/legacy_tests/test_yaml.py::test_composer::spec-05-03.data NODES1:
+16. [MappingNode(tag='tag:yaml.org,2002:map', value=[(ScalarNode(tag='tag:yaml.org,2002:str', value='sequence'), SequenceNode(tag='tag:yaml.org,2002:seq', value=[ScalarNode(tag='tag:yaml.org,2002:str', value='one'), ScalarNode(tag='tag:yaml.org,2002:str', value='two')])), (ScalarNode(tag='tag:yaml.org,2002:str', value='mapping'), MappingNode(tag='tag:yaml.org,2002:map', value=[(ScalarNode(tag='tag:yaml.org,2002:str', value='sky'), ScalarNode(tag='tag:yaml.org,2002:str', value='blue')), (MappingNode(tag='tag:yaml.org,2002:map', value=[(ScalarNode(tag='tag:yaml.org,2002:str', value='sea'), ScalarNode(tag='tag:yaml.org,2002:str', value='green'))]), ScalarNode(tag='tag:yaml.org,2002:null', value=''))]))])]
+17. NODES2:
+18. [MappingNode(tag='tag:yaml.org,2002:map', value=[(ScalarNode(tag='tag:yaml.org,2002:str', value='sequence'), SequenceNode(tag='tag:yaml.org,2002:seq', value=[ScalarNode(tag='tag:yaml.org,2002:str', value='one'), ScalarNode(tag='tag:yaml.org,2002:str', value='two')])), (ScalarNode(tag='tag:yaml.org,2002:str', value='mapping'), MappingNode(tag='tag:yaml.org,2002:map', value=[(ScalarNode(tag='tag:yaml.org,2002:str', value='sky'), ScalarNode(tag='tag:yaml.org,2002:str', value='blue')), (MappingNode(tag='tag:yaml.org,2002:map', value=[(ScalarNode(tag='tag:yaml.org,2002:str', value='sea'), ScalarNode(tag='tag:yaml.org,2002:str', value='green'))]), ScalarNode(tag='tag:yaml.org,2002:null', value=''))]))])]
+19. PASSED
+20. tests/legacy_tests/test_yaml.py::test_composer::spec-07-10.data NODES1:
+21. [ScalarNode(tag='tag:yaml.org,2002:str', value='Root flow scalar'),
+22.  ScalarNode(tag='tag:yaml.org,2002:str', value='Root block scalar\n'),
+23.  MappingNode(tag='tag:yaml.org,2002:map', value=[(ScalarNode(tag='tag:yaml.org,2002:str', value='foo'), ScalarNode(tag='tag:yaml.org,2002:str', value='bar'))]),
+24.  ScalarNode(tag='tag:yaml.org,2002:null', value='')]
+25. NODES2:
+26. [ScalarNode(tag='tag:yaml.org,2002:str', value='Root flow scalar'),
+27.  ScalarNode(tag='tag:yaml.org,2002:str', value='Root block scalar\n'),
+28.  MappingNode(tag='tag:yaml.org,2002:map', value=[(ScalarNode(tag='tag:yaml.org,2002:str', value='foo'), ScalarNode(tag='tag:yaml.org,2002:str', value='bar'))]),
+29.  ScalarNode(tag='tag:yaml.org,2002:null', value='')]
+30. PASSED
+31. tests/legacy_tests/test_yaml.py::test_composer::spec-08-13.data NODES1:
+32. [MappingNode(tag='tag:yaml.org,2002:map', value=[(ScalarNode(tag='tag:yaml.org,2002:str', value='foo'), ScalarNode(tag='tag:yaml.org,2002:null', value='')), (ScalarNode(tag='tag:yaml.org,2002:null', value=''), ScalarNode(tag='tag:yaml.org,2002:str', value='bar'))])]
+33. NODES2:
+34. [MappingNode(tag='tag:yaml.org,2002:map', value=[(ScalarNode(tag='tag:yaml.org,2002:str', value='foo'), ScalarNode(tag='tag:yaml.org,2002:null', value='')), (ScalarNode(tag='tag:yaml.org,2002:null', value=''), ScalarNode(tag='tag:yaml.org,2002:str', value='bar'))])]
+35. PASSED
+36. tests/legacy_tests/test_yaml.py::test_composer::spec-08-15.data NODES1:
+37. [SequenceNode(tag='tag:yaml.org,2002:seq', value=[ScalarNode(tag='tag:yaml.org,2002:null', value=''), MappingNode(tag='tag:yaml.org,2002:map', value=[(ScalarNode(tag='tag:yaml.org,2002:str', value='foo'), ScalarNode(tag='tag:yaml.org,2002:null', value='')), (ScalarNode(tag='tag:yaml.org,2002:null', value=''), ScalarNode(tag='tag:yaml.org,2002:str', value='bar'))])])]
+38. NODES2:
+39. [SequenceNode(tag='tag:yaml.org,2002:seq', value=[ScalarNode(tag='tag:yaml.org,2002:null', value=''), MappingNode(tag='tag:yaml.org,2002:map', value=[(ScalarNode(tag='tag:yaml.org,2002:str', value='foo'), ScalarNode(tag='tag:yaml.org,2002:null', value='')), (ScalarNode(tag='tag:yaml.org,2002:null', value=''), ScalarNode(tag='tag:yaml.org,2002:str', value='bar'))])])]
+40. PASSED
+41. tests/legacy_tests/test_yaml.py::test_composer::spec-10-05.data NODES1:
+42. [SequenceNode(tag='tag:yaml.org,2002:seq', value=[ScalarNode(tag='tag:yaml.org,2002:null', value=''), ScalarNode(tag='tag:yaml.org,2002:str', value='block node\n'), SequenceNode(tag='tag:yaml.org,2002:seq', value=[ScalarNode(tag='tag:yaml.org,2002:str', value='one'), ScalarNode(tag='tag:yaml.org,2002:str', value='two')]), MappingNode(tag='tag:yaml.org,2002:map', value=[(ScalarNode(tag='tag:yaml.org,2002:str', value='one'), ScalarNode(tag='tag:yaml.org,2002:str', value='two'))])])]
+43. NODES2:
+44. [SequenceNode(tag='tag:yaml.org,2002:seq', value=[ScalarNode(tag='tag:yaml.org,2002:null', value=''), ScalarNode(tag='tag:yaml.org,2002:str', value='block node\n'), SequenceNode(tag='tag:yaml.org,2002:seq', value=[ScalarNode(tag='tag:yaml.org,2002:str', value='one'), ScalarNode(tag='tag:yaml.org,2002:str', value='two')]), MappingNode(tag='tag:yaml.org,2002:map', value=[(ScalarNode(tag='tag:yaml.org,2002:str', value='one'), ScalarNode(tag='tag:yaml.org,2002:str', value='two'))])])]
+45. PASSED
+46. tests/legacy_tests/test_yaml.py::test_composer::spec-10-07.data NODES1:
+47. [MappingNode(tag='tag:yaml.org,2002:map', value=[(ScalarNode(tag='tag:yaml.org,2002:null', value=''), ScalarNode(tag='tag:yaml.org,2002:str', value='value')), (ScalarNode(tag='tag:yaml.org,2002:str', value='explicit key'), ScalarNode(tag='tag:yaml.org,2002:str', value='value')), (ScalarNode(tag='tag:yaml.org,2002:str', value='simple key'), ScalarNode(tag='tag:yaml.org,2002:str', value='value')), (SequenceNode(tag='tag:yaml.org,2002:seq', value=[ScalarNode(tag='tag:yaml.org,2002:str', value='collection'), ScalarNode(tag='tag:yaml.org,2002:str', value='simple'), ScalarNode(tag='tag:yaml.org,2002:str', value='key')]), ScalarNode(tag='tag:yaml.org,2002:str', value='value'))])]
+48. NODES2:
+49. [MappingNode(tag='tag:yaml.org,2002:map', value=[(ScalarNode(tag='tag:yaml.org,2002:null', value=''), ScalarNode(tag='tag:yaml.org,2002:str', value='value')), (ScalarNode(tag='tag:yaml.org,2002:str', value='explicit key'), ScalarNode(tag='tag:yaml.org,2002:str', value='value')), (ScalarNode(tag='tag:yaml.org,2002:str', value='simple key'), ScalarNode(tag='tag:yaml.org,2002:str', value='value')), (SequenceNode(tag='tag:yaml.org,2002:seq', value=[ScalarNode(tag='tag:yaml.org,2002:str', value='collection'), ScalarNode(tag='tag:yaml.org,2002:str', value='simple'), ScalarNode(tag='tag:yaml.org,2002:str', value='key')]), ScalarNode(tag='tag:yaml.org,2002:str', value='value'))])]
+50. PASSED
+51. tests/legacy_tests/test_yaml.py::test_composer::spec-10-09.data NODES1:
+52. [MappingNode(tag='tag:yaml.org,2002:map', value=[(ScalarNode(tag='tag:yaml.org,2002:str', value='key'), ScalarNode(tag='tag:yaml.org,2002:str', value='value')), (ScalarNode(tag='tag:yaml.org,2002:str', value='empty'), ScalarNode(tag='tag:yaml.org,2002:null', value=''))])]
+53. NODES2:
+54. [MappingNode(tag='tag:yaml.org,2002:map', value=[(ScalarNode(tag='tag:yaml.org,2002:str', value='key'), ScalarNode(tag='tag:yaml.org,2002:str', value='value')), (ScalarNode(tag='tag:yaml.org,2002:str', value='empty'), ScalarNode(tag='tag:yaml.org,2002:null', value=''))])]
+55. PASSED
+56. tests/legacy_tests/test_yaml.py::test_composer::spec-10-10.data NODES1:
+57. [MappingNode(tag='tag:yaml.org,2002:map', value=[(ScalarNode(tag='tag:yaml.org,2002:str', value='explicit key1'), ScalarNode(tag='tag:yaml.org,2002:str', value='explicit value')), (ScalarNode(tag='tag:yaml.org,2002:str', value='explicit key2'), ScalarNode(tag='tag:yaml.org,2002:null', value='')), (ScalarNode(tag='tag:yaml.org,2002:str', value='explicit key3'), ScalarNode(tag='tag:yaml.org,2002:null', value='')), (ScalarNode(tag='tag:yaml.org,2002:str', value='simple key1'), ScalarNode(tag='tag:yaml.org,2002:str', value='explicit value')), (ScalarNode(tag='tag:yaml.org,2002:str', value='simple key2'), ScalarNode(tag='tag:yaml.org,2002:null', value='')), (ScalarNode(tag='tag:yaml.org,2002:str', value='simple key3'), ScalarNode(tag='tag:yaml.org,2002:null', value=''))])]
+58. NODES2:
+59. [MappingNode(tag='tag:yaml.org,2002:map', value=[(ScalarNode(tag='tag:yaml.org,2002:str', value='explicit key1'), ScalarNode(tag='tag:yaml.org,2002:str', value='explicit value')), (ScalarNode(tag='tag:yaml.org,2002:str', value='explicit key2'), ScalarNode(tag='tag:yaml.org,2002:null', value='')), (ScalarNode(tag='tag:yaml.org,2002:str', value='explicit key3'), ScalarNode(tag='tag:yaml.org,2002:null', value='')), (ScalarNode(tag='tag:yaml.org,2002:str', value='simple key1'), ScalarNode(tag='tag:yaml.org,2002:str', value='explicit value')), (ScalarNode(tag='tag:yaml.org,2002:str', value='simple key2'), ScalarNode(tag='tag:yaml.org,2002:null', value='')), (ScalarNode(tag='tag:yaml.org,2002:str', value='simple key3'), ScalarNode(tag='tag:yaml.org,2002:null', value=''))])]
+60. PASSED
+61. tests/legacy_tests/test_yaml.py::test_composer::spec-10-11.data NODES1:
+62. [SequenceNode(tag='tag:yaml.org,2002:seq', value=[MappingNode(tag='tag:yaml.org,2002:map', value=[(ScalarNode(tag='tag:yaml.org,2002:str', value='explicit key1'), ScalarNode(tag='tag:yaml.org,2002:str', value='explicit value'))]), MappingNode(tag='tag:yaml.org,2002:map', value=[(ScalarNode(tag='tag:yaml.org,2002:str', value='explicit key2'), ScalarNode(tag='tag:yaml.org,2002:null', value=''))]), MappingNode(tag='tag:yaml.org,2002:map', value=[(ScalarNode(tag='tag:yaml.org,2002:str', value='explicit key3'), ScalarNode(tag='tag:yaml.org,2002:null', value=''))]), MappingNode(tag='tag:yaml.org,2002:map', value=[(ScalarNode(tag='tag:yaml.org,2002:str', value='simple key1'), ScalarNode(tag='tag:yaml.org,2002:str', value='explicit value'))]), MappingNode(tag='tag:yaml.org,2002:map', value=[(ScalarNode(tag='tag:yaml.org,2002:str', value='simple key2'), ScalarNode(tag='tag:yaml.org,2002:null', value=''))])])]
+63. NODES2:
+64. [SequenceNode(tag='tag:yaml.org,2002:seq', value=[MappingNode(tag='tag:yaml.org,2002:map', value=[(ScalarNode(tag='tag:yaml.org,2002:str', value='explicit key1'), ScalarNode(tag='tag:yaml.org,2002:str', value='explicit value'))]), MappingNode(tag='tag:yaml.org,2002:map', value=[(ScalarNode(tag='tag:yaml.org,2002:str', value='explicit key2'), ScalarNode(tag='tag:yaml.org,2002:null', value=''))]), MappingNode(tag='tag:yaml.org,2002:map', value=[(ScalarNode(tag='tag:yaml.org,2002:str', value='explicit key3'), ScalarNode(tag='tag:yaml.org,2002:null', value=''))]), MappingNode(tag='tag:yaml.org,2002:map', value=[(ScalarNode(tag='tag:yaml.org,2002:str', value='simple key1'), ScalarNode(tag='tag:yaml.org,2002:str', value='explicit value'))]), MappingNode(tag='tag:yaml.org,2002:map', value=[(ScalarNode(tag='tag:yaml.org,2002:str', value='simple key2'), ScalarNode(tag='tag:yaml.org,2002:null', value=''))])])]
+65. PASSED
+66. tests/legacy_tests/test_yaml.py::test_composer::spec-10-13.data NODES1:
+67. [MappingNode(tag='tag:yaml.org,2002:map', value=[(ScalarNode(tag='tag:yaml.org,2002:str', value='explicit key'), ScalarNode(tag='tag:yaml.org,2002:null', value='')), (ScalarNode(tag='tag:yaml.org,2002:str', value='block key\n'), SequenceNode(tag='tag:yaml.org,2002:seq', value=[ScalarNode(tag='tag:yaml.org,2002:str', value='one'), ScalarNode(tag='tag:yaml.org,2002:str', value='two')]))])]
+68. NODES2:
+69. [MappingNode(tag='tag:yaml.org,2002:map', value=[(ScalarNode(tag='tag:yaml.org,2002:str', value='explicit key'), ScalarNode(tag='tag:yaml.org,2002:null', value='')), (ScalarNode(tag='tag:yaml.org,2002:str', value='block key\n'), SequenceNode(tag='tag:yaml.org,2002:seq', value=[ScalarNode(tag='tag:yaml.org,2002:str', value='one'), ScalarNode(tag='tag:yaml.org,2002:str', value='two')]))])]
+70. PASSED
+71. tests/legacy_tests/test_yaml.py::test_composer::spec-10-14.data NODES1:
+72. [MappingNode(tag='tag:yaml.org,2002:map', value=[(ScalarNode(tag='tag:yaml.org,2002:str', value='plain key'), ScalarNode(tag='tag:yaml.org,2002:null', value='')), (ScalarNode(tag='tag:yaml.org,2002:str', value='quoted key'), SequenceNode(tag='tag:yaml.org,2002:seq', value=[ScalarNode(tag='tag:yaml.org,2002:str', value='one'), ScalarNode(tag='tag:yaml.org,2002:str', value='two')]))])]
+73. NODES2:
+74. [MappingNode(tag='tag:yaml.org,2002:map', value=[(ScalarNode(tag='tag:yaml.org,2002:str', value='plain key'), ScalarNode(tag='tag:yaml.org,2002:null', value='')), (ScalarNode(tag='tag:yaml.org,2002:str', value='quoted key'), SequenceNode(tag='tag:yaml.org,2002:seq', value=[ScalarNode(tag='tag:yaml.org,2002:str', value='one'), ScalarNode(tag='tag:yaml.org,2002:str', value='two')]))])]
+75. PASSED
+76. tests/legacy_tests/test_yaml.py::test_constructor_types::construct-null.data NATIVE1:
+77. [None,
+78.  {None: 'null key', 'canonical': None, 'empty': None, 'english': None},
+79.  {'sparse': [None, '2nd entry', None, '4th entry', None]}]
+80. NATIVE2:
+81. [None,
+82.  {None: 'null key', 'canonical': None, 'empty': None, 'english': None},
+83.  {'sparse': [None, '2nd entry', None, '4th entry', None]}]
+84. PASSED
+85. tests/legacy_tests/test_yaml.py::test_constructor_types::construct-python-object.data NATIVE1:
+86. [<test_constructor.AnObject object at 0x75f139db4d90>,
+87.  <test_constructor.AnInstance object at 0x75f139db4cd0>,
+88.  <test_constructor.AnObject object at 0x75f139db66d0>,
+89.  <test_constructor.AnInstance object at 0x75f139db6670>,
+90.  <test_constructor.AState object at 0x75f139db65e0>,
+91.  <test_constructor.ACustomState object at 0x75f139db6250>,
+92.  <test_constructor.NewArgs object at 0x75f139db62b0>,
+93.  <test_constructor.NewArgsWithState object at 0x75f139db6400>,
+94.  <test_constructor.NewArgs object at 0x75f139db67f0>,
+95.  <test_constructor.NewArgsWithState object at 0x75f139db6820>,
+96.  <test_constructor.Reduce object at 0x75f139db6940>,
+97.  <test_constructor.ReduceWithState object at 0x75f139db6970>,
+98.  <test_constructor.Slots object at 0x75f139db8680>,
+99.  3,
+100.  [None, None, None],
+101.  {0: None, 1: None, 2: None}]
+102. NATIVE2:
+103. [<test_constructor.AnObject object at 0x75f139da5700>,
+104.  <test_constructor.AnInstance object at 0x75f139da52e0>,
+105.  <test_constructor.AnObject object at 0x75f139da5460>,
+106.  <test_constructor.AnInstance object at 0x75f139da55e0>,
+107.  <test_constructor.AState object at 0x75f139da5e20>,
+108.  <test_constructor.ACustomState object at 0x75f139da56a0>,
+109.  <test_constructor.NewArgs object at 0x75f139da5670>,
+110.  <test_constructor.NewArgsWithState object at 0x75f139da5130>,
+111.  <test_constructor.NewArgs object at 0x75f139da5190>,
+112.  <test_constructor.NewArgsWithState object at 0x75f139da59d0>,
+113.  <test_constructor.Reduce object at 0x75f139da5b80>,
+114.  <test_constructor.ReduceWithState object at 0x75f139da5d30>,
+115.  <test_constructor.Slots object at 0x75f139da22c0>,
+116.  3,
+117.  [None, None, None],
+118.  {0: None, 1: None, 2: None}]
+119. PASSED
+120. tests/legacy_tests/test_yaml.py::test_constructor_types::construct-timestamp.data SERIALIZED NATIVE1:
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 12s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/copilot-tool-output-1776836300437-m5l7qm.txt.**
+
+/tmp/copilot-tool-output-1776836300437-m5l7qm.txt (lines 121-260)
+
+<details>
+<summary>140 lines</summary>
+
+```
+121. {canonical: 2001-12-15T02:59:43.1Z, date (00:00:00Z): 2002-12-14, no time zone (Z): 2001-12-15 2:59:43.10, space separated: 2001-12-14 21:59:43.10 -5, valid iso8601: 2001-12-14t21:59:43.10-05:00}
+122. SERIALIZED NATIVE2:
+123. {canonical: time.struct_time(tm_year=2001, tm_mon=12, tm_mday=15, tm_hour=2, tm_min=59, tm_sec=43, tm_wday=5, tm_yday=349, tm_isdst=0), date (00:00:00Z): 2002-12-14, no time zone (Z): time.struct_time(tm_year=2001, tm_mon=12, tm_mday=15, tm_hour=2, tm_min=59, tm_sec=43, tm_wday=5, tm_yday=349, tm_isdst=0), space separated: time.struct_time(tm_year=2001, tm_mon=12, tm_mday=15, tm_hour=2, tm_min=59, tm_sec=43, tm_wday=5, tm_yday=349, tm_isdst=0), valid iso8601: time.struct_time(tm_year=2001, tm_mon=12, tm_mday=15, tm_hour=2, tm_min=59, tm_sec=43, tm_wday=5, tm_yday=349, tm_isdst=0)}
+124. NATIVE1:
+125. {'canonical': '2001-12-15T02:59:43.1Z',
+126.  'date (00:00:00Z)': datetime.date(2002, 12, 14),
+127.  'no time zone (Z)': '2001-12-15 2:59:43.10',
+128.  'space separated': '2001-12-14 21:59:43.10 -5',
+129.  'valid iso8601': '2001-12-14t21:59:43.10-05:00'}
+130. NATIVE2:
+131. {'canonical': datetime.datetime(2001, 12, 15, 2, 59, 43, 100000),
+132.  'date (00:00:00Z)': datetime.date(2002, 12, 14),
+133.  'no time zone (Z)': datetime.datetime(2001, 12, 15, 2, 59, 43, 100000),
+134.  'space separated': datetime.datetime(2001, 12, 15, 2, 59, 43, 100000),
+135.  'valid iso8601': datetime.datetime(2001, 12, 15, 2, 59, 43, 100000)}
+136. FAILED
+137. 
+138. =================================== FAILURES ===================================
+139. _________________________________ test session _________________________________
+140. 
+141. cls = <class '_pytest.runner.CallInfo'>
+142. func = <function call_and_report.<locals>.<lambda> at 0x75f139ec4d30>
+143. when = 'call'
+144. reraise = (<class '_pytest.outcomes.Exit'>, <class 'KeyboardInterrupt'>)
+145. 
+146.     @classmethod
+147.     def from_call(
+148.         cls,
+149.         func: Callable[[], TResult],
+150.         when: Literal["collect", "setup", "call", "teardown"],
+151.         reraise: type[BaseException] | tuple[type[BaseException], ...] | None = None,
+152.     ) -> CallInfo[TResult]:
+153.         """Call func, wrapping the result in a CallInfo.
+154.     
+155.         :param func:
+156.             The function to call. Called without arguments.
+157.         :type func: Callable[[], _pytest.runner.TResult]
+158.         :param when:
+159.             The phase in which the function is called.
+160.         :param reraise:
+161.             Exception or exceptions that shall propagate if raised by the
+162.             function, instead of being wrapped in the CallInfo.
+163.         """
+164.         excinfo = None
+165.         start = timing.time()
+166.         precise_start = timing.perf_counter()
+167.         try:
+168. >           result: TResult | None = func()
+169. 
+170. /usr/local/lib/python3.8/site-packages/_pytest/runner.py:341: 
+171. _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+172. 
+173. >       lambda: runtest_hook(item=item, **kwds), when=when, reraise=reraise
+174.     )
+175. 
+176. /usr/local/lib/python3.8/site-packages/_pytest/runner.py:242: 
+177. _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+178. 
+179. self = <HookCaller 'pytest_runtest_call'>
+180. kwargs = {'item': <PyYAMLItem construct-timestamp.data>}, firstresult = False
+181. 
+182.     def __call__(self, **kwargs: object) -> Any:
+183.         """Call the hook.
+184.     
+185.         Only accepts keyword arguments, which should match the hook
+186.         specification.
+187.     
+188.         Returns the result(s) of calling all registered plugins, see
+189.         :ref:`calling`.
+190.         """
+191.         assert (
+192.             not self.is_historic()
+193.         ), "Cannot directly call a historic hook - use call_historic instead."
+194.         self._verify_all_args_are_provided(kwargs)
+195.         firstresult = self.spec.opts.get("firstresult", False) if self.spec else False
+196.         # Copy because plugins may register other plugins during iteration (#438).
+197. >       return self._hookexec(self.name, self._hookimpls.copy(), kwargs, firstresult)
+198. 
+199. /usr/local/lib/python3.8/site-packages/pluggy/_hooks.py:513: 
+200. _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+201. 
+202. self = <_pytest.config.PytestPluginManager object at 0x75f13b383280>
+203. hook_name = 'pytest_runtest_call'
+204. methods = [<HookImpl plugin_name='runner', plugin=<module '_pytest.runner' from '/usr/local/lib/python3.8/site-packages/_pytest/...', plugin=<module '_pytest.threadexception' from '/usr/local/lib/python3.8/site-packages/_pytest/threadexception.py'>>]
+205. kwargs = {'item': <PyYAMLItem construct-timestamp.data>}, firstresult = False
+206. 
+207.     def _hookexec(
+208.         self,
+209.         hook_name: str,
+210.         methods: Sequence[HookImpl],
+211.         kwargs: Mapping[str, object],
+212.         firstresult: bool,
+213.     ) -> object | list[object]:
+214.         # called from all hookcaller instances.
+215.         # enable_tracing will set its own wrapping function at self._inner_hookexec
+216. >       return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+217. 
+218. /usr/local/lib/python3.8/site-packages/pluggy/_manager.py:120: 
+219. _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+220. 
+221. hook_name = 'pytest_runtest_call'
+222. hook_impls = [<HookImpl plugin_name='runner', plugin=<module '_pytest.runner' from '/usr/local/lib/python3.8/site-packages/_pytest/...', plugin=<module '_pytest.threadexception' from '/usr/local/lib/python3.8/site-packages/_pytest/threadexception.py'>>]
+223. caller_kwargs = {'item': <PyYAMLItem construct-timestamp.data>}
+224. firstresult = False
+225. 
+226.     def _multicall(
+227.         hook_name: str,
+228.         hook_impls: Sequence[HookImpl],
+229.         caller_kwargs: Mapping[str, object],
+230.         firstresult: bool,
+231.     ) -> object | list[object]:
+232.         """Execute a call into multiple python functions/methods and return the
+233.         result(s).
+234.     
+235.         ``caller_kwargs`` comes from HookCaller.__call__().
+236.         """
+237.         __tracebackhide__ = True
+238.         results: list[object] = []
+239.         exception = None
+240.         only_new_style_wrappers = True
+241.         try:  # run impl and wrapper setup functions in a loop
+242.             teardowns: list[Teardown] = []
+243.             try:
+244.                 for hook_impl in reversed(hook_impls):
+245.                     try:
+246.                         args = [caller_kwargs[argname] for argname in hook_impl.argnames]
+247.                     except KeyError:
+248.                         for argname in hook_impl.argnames:
+249.                             if argname not in caller_kwargs:
+250.                                 raise HookCallError(
+251.                                     f"hook call must provide argument {argname!r}"
+252.                                 )
+253.     
+254.                     if hook_impl.hookwrapper:
+255.                         only_new_style_wrappers = False
+256.                         try:
+257.                             # If this cast is not valid, a type error is raised below,
+258.                             # which is the desired response.
+259.                             res = hook_impl.function(*args)
+260.                             wrapper_gen = cast(Generator[None, Result[object], None], res)
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 12s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/copilot-tool-output-1776836300437-m5l7qm.txt.**
+
+/tmp/copilot-tool-output-1776836300437-m5l7qm.txt (lines 261-420)
+
+<details>
+<summary>160 lines</summary>
+
+```
+261.                             next(wrapper_gen)  # first yield
+262.                             teardowns.append((wrapper_gen, hook_impl))
+263.                         except StopIteration:
+264.                             _raise_wrapfail(wrapper_gen, "did not yield")
+265.                     elif hook_impl.wrapper:
+266.                         try:
+267.                             # If this cast is not valid, a type error is raised below,
+268.                             # which is the desired response.
+269.                             res = hook_impl.function(*args)
+270.                             function_gen = cast(Generator[None, object, object], res)
+271.                             next(function_gen)  # first yield
+272.                             teardowns.append(function_gen)
+273.                         except StopIteration:
+274.                             _raise_wrapfail(function_gen, "did not yield")
+275.                     else:
+276.                         res = hook_impl.function(*args)
+277.                         if res is not None:
+278.                             results.append(res)
+279.                             if firstresult:  # halt further impl calls
+280.                                 break
+281.             except BaseException as exc:
+282.                 exception = exc
+283.         finally:
+284.             # Fast path - only new-style wrappers, no Result.
+285.             if only_new_style_wrappers:
+286.                 if firstresult:  # first result hooks return a single value
+287.                     result = results[0] if results else None
+288.                 else:
+289.                     result = results
+290.     
+291.                 # run all wrapper post-yield blocks
+292.                 for teardown in reversed(teardowns):
+293.                     try:
+294.                         if exception is not None:
+295.                             teardown.throw(exception)  # type: ignore[union-attr]
+296.                         else:
+297.                             teardown.send(result)  # type: ignore[union-attr]
+298.                         # Following is unreachable for a well behaved hook wrapper.
+299.                         # Try to force finalizers otherwise postponed till GC action.
+300.                         # Note: close() may raise if generator handles GeneratorExit.
+301.                         teardown.close()  # type: ignore[union-attr]
+302.                     except StopIteration as si:
+303.                         result = si.value
+304.                         exception = None
+305.                         continue
+306.                     except BaseException as e:
+307.                         exception = e
+308.                         continue
+309.                     _raise_wrapfail(teardown, "has second yield")  # type: ignore[arg-type]
+310.     
+311.                 if exception is not None:
+312. >                   raise exception.with_traceback(exception.__traceback__)
+313. 
+314. /usr/local/lib/python3.8/site-packages/pluggy/_callers.py:139: 
+315. _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+316. 
+317. hook_name = 'pytest_runtest_call'
+318. hook_impls = [<HookImpl plugin_name='runner', plugin=<module '_pytest.runner' from '/usr/local/lib/python3.8/site-packages/_pytest/...', plugin=<module '_pytest.threadexception' from '/usr/local/lib/python3.8/site-packages/_pytest/threadexception.py'>>]
+319. caller_kwargs = {'item': <PyYAMLItem construct-timestamp.data>}
+320. firstresult = False
+321. 
+322.     def _multicall(
+323.         hook_name: str,
+324.         hook_impls: Sequence[HookImpl],
+325.         caller_kwargs: Mapping[str, object],
+326.         firstresult: bool,
+327.     ) -> object | list[object]:
+328.         """Execute a call into multiple python functions/methods and return the
+329.         result(s).
+330.     
+331.         ``caller_kwargs`` comes from HookCaller.__call__().
+332.         """
+333.         __tracebackhide__ = True
+334.         results: list[object] = []
+335.         exception = None
+336.         only_new_style_wrappers = True
+337.         try:  # run impl and wrapper setup functions in a loop
+338.             teardowns: list[Teardown] = []
+339.             try:
+340.                 for hook_impl in reversed(hook_impls):
+341.                     try:
+342.                         args = [caller_kwargs[argname] for argname in hook_impl.argnames]
+343.                     except KeyError:
+344.                         for argname in hook_impl.argnames:
+345.                             if argname not in caller_kwargs:
+346.                                 raise HookCallError(
+347.                                     f"hook call must provide argument {argname!r}"
+348.                                 )
+349.     
+350.                     if hook_impl.hookwrapper:
+351.                         only_new_style_wrappers = False
+352.                         try:
+353.                             # If this cast is not valid, a type error is raised below,
+354.                             # which is the desired response.
+355.                             res = hook_impl.function(*args)
+356.                             wrapper_gen = cast(Generator[None, Result[object], None], res)
+357.                             next(wrapper_gen)  # first yield
+358.                             teardowns.append((wrapper_gen, hook_impl))
+359.                         except StopIteration:
+360.                             _raise_wrapfail(wrapper_gen, "did not yield")
+361.                     elif hook_impl.wrapper:
+362.                         try:
+363.                             # If this cast is not valid, a type error is raised below,
+364.                             # which is the desired response.
+365.                             res = hook_impl.function(*args)
+366.                             function_gen = cast(Generator[None, object, object], res)
+367.                             next(function_gen)  # first yield
+368.                             teardowns.append(function_gen)
+369.                         except StopIteration:
+370.                             _raise_wrapfail(function_gen, "did not yield")
+371.                     else:
+372.                         res = hook_impl.function(*args)
+373.                         if res is not None:
+374.                             results.append(res)
+375.                             if firstresult:  # halt further impl calls
+376.                                 break
+377.             except BaseException as exc:
+378.                 exception = exc
+379.         finally:
+380.             # Fast path - only new-style wrappers, no Result.
+381.             if only_new_style_wrappers:
+382.                 if firstresult:  # first result hooks return a single value
+383.                     result = results[0] if results else None
+384.                 else:
+385.                     result = results
+386.     
+387.                 # run all wrapper post-yield blocks
+388.                 for teardown in reversed(teardowns):
+389.                     try:
+390.                         if exception is not None:
+391. >                           teardown.throw(exception)  # type: ignore[union-attr]
+392. 
+393. /usr/local/lib/python3.8/site-packages/pluggy/_callers.py:122: 
+394. _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+395. 
+396.     @pytest.hookimpl(wrapper=True, tryfirst=True)
+397.     def pytest_runtest_call() -> Generator[None]:
+398. >       yield from thread_exception_runtest_hook()
+399. 
+400. /usr/local/lib/python3.8/site-packages/_pytest/threadexception.py:92: 
+401. _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+402. 
+403.     def thread_exception_runtest_hook() -> Generator[None]:
+404.         with catch_threading_exception() as cm:
+405.             try:
+406. >               yield
+407. 
+408. /usr/local/lib/python3.8/site-packages/_pytest/threadexception.py:68: 
+409. _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+410. 
+411. hook_name = 'pytest_runtest_call'
+412. hook_impls = [<HookImpl plugin_name='runner', plugin=<module '_pytest.runner' from '/usr/local/lib/python3.8/site-packages/_pytest/...', plugin=<module '_pytest.threadexception' from '/usr/local/lib/python3.8/site-packages/_pytest/threadexception.py'>>]
+413. caller_kwargs = {'item': <PyYAMLItem construct-timestamp.data>}
+414. firstresult = False
+415. 
+416.     def _multicall(
+417.         hook_name: str,
+418.         hook_impls: Sequence[HookImpl],
+419.         caller_kwargs: Mapping[str, object],
+420.         firstresult: bool,
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 28s</sub>
+
+### 💬 Copilot
+
+One targeted test is still failing for timestamps, and it’s from the same shared-regex extraction: the timestamp pattern still contains `re.X`-style spacing, but it’s now compiled without `re.X`, so those literals break implicit timestamp resolution.
+
+---
+
+<sub>⏱️ 1m 28s</sub>
+
+### ✅ `rg`
+
+**/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_gpt-5.4_p8p3ougp/repo**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "pattern": "timestamp|2001-12-15|construct-timestamp|valid iso8601|IMPLICIT_TIMESTAMP_RE",
+  "path": "/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_gpt-5.4_p8p3ougp/repo",
+  "glob": "*.py",
+  "output_mode": "content",
+  "-n": true,
+  "head_limit": 200
+}
+```
+
+</details>
+
+<details>
+<summary>11 lines</summary>
+
+```
+/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_gpt-5.4_p8p3ougp/repo/lib/yaml/constructor.py:310:    timestamp_regexp = re.compile(
+/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_gpt-5.4_p8p3ougp/repo/lib/yaml/constructor.py:322:    def construct_yaml_timestamp(self, node):
+/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_gpt-5.4_p8p3ougp/repo/lib/yaml/constructor.py:324:        match = self.timestamp_regexp.match(node.value)
+/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_gpt-5.4_p8p3ougp/repo/lib/yaml/constructor.py:452:        'tag:yaml.org,2002:timestamp',
+/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_gpt-5.4_p8p3ougp/repo/lib/yaml/constructor.py:453:        SafeConstructor.construct_yaml_timestamp)
+/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_gpt-5.4_p8p3ougp/repo/lib/yaml/representer.py:217:        return self.represent_scalar('tag:yaml.org,2002:timestamp', value)
+/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_gpt-5.4_p8p3ougp/repo/lib/yaml/representer.py:221:        return self.represent_scalar('tag:yaml.org,2002:timestamp', value)
+/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_gpt-5.4_p8p3ougp/repo/lib/yaml/resolver.py:12:    IMPLICIT_TIMESTAMP_RE, IMPLICIT_TIMESTAMP_FIRST,
+/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_gpt-5.4_p8p3ougp/repo/lib/yaml/resolver.py:206:        'tag:yaml.org,2002:timestamp',
+/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_gpt-5.4_p8p3ougp/repo/lib/yaml/resolver.py:207:        IMPLICIT_TIMESTAMP_RE,
+/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_gpt-5.4_p8p3ougp/repo/lib/yaml/_char_classes.py:148:IMPLICIT_TIMESTAMP_RE = re.compile(
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 28s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_gpt-5.4_p8p3ougp/repo/lib/yaml/constructor.py.**
+
+/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_gpt-5.4_p8p3ougp/repo/lib/yaml/constructor.py (lines 300-380)
+
+<details>
+<summary>81 lines</summary>
+
+```
+300.                     node.start_mark)
+301.         try:
+302.             if hasattr(base64, 'decodebytes'):
+303.                 return base64.decodebytes(value)
+304.             else:
+305.                 return base64.decodestring(value)
+306.         except binascii.Error as exc:
+307.             raise ConstructorError(None, None,
+308.                     "failed to decode base64 data: %s" % exc, node.start_mark)
+309. 
+310.     timestamp_regexp = re.compile(
+311.             r'''^(?P<year>[0-9][0-9][0-9][0-9])
+312.                 -(?P<month>[0-9][0-9]?)
+313.                 -(?P<day>[0-9][0-9]?)
+314.                 (?:(?:[Tt]|[ \t]+)
+315.                 (?P<hour>[0-9][0-9]?)
+316.                 :(?P<minute>[0-9][0-9])
+317.                 :(?P<second>[0-9][0-9])
+318.                 (?:\.(?P<fraction>[0-9]*))?
+319.                 (?:[ \t]*(?P<tz>Z|(?P<tz_sign>[-+])(?P<tz_hour>[0-9][0-9]?)
+320.                 (?::(?P<tz_minute>[0-9][0-9]))?))?)?$''', re.X)
+321. 
+322.     def construct_yaml_timestamp(self, node):
+323.         value = self.construct_scalar(node)
+324.         match = self.timestamp_regexp.match(node.value)
+325.         values = match.groupdict()
+326.         year = int(values['year'])
+327.         month = int(values['month'])
+328.         day = int(values['day'])
+329.         if not values['hour']:
+330.             return datetime.date(year, month, day)
+331.         hour = int(values['hour'])
+332.         minute = int(values['minute'])
+333.         second = int(values['second'])
+334.         fraction = 0
+335.         tzinfo = None
+336.         if values['fraction']:
+337.             fraction = values['fraction'][:6]
+338.             while len(fraction) < 6:
+339.                 fraction += '0'
+340.             fraction = int(fraction)
+341.         if values['tz_sign']:
+342.             tz_hour = int(values['tz_hour'])
+343.             tz_minute = int(values['tz_minute'] or 0)
+344.             delta = datetime.timedelta(hours=tz_hour, minutes=tz_minute)
+345.             if values['tz_sign'] == '-':
+346.                 delta = -delta
+347.             tzinfo = datetime.timezone(delta)
+348.         elif values['tz']:
+349.             tzinfo = datetime.timezone.utc
+350.         return datetime.datetime(year, month, day, hour, minute, second, fraction,
+351.                                  tzinfo=tzinfo)
+352. 
+353.     def construct_yaml_omap(self, node):
+354.         # Note: we do not check for duplicate keys, because it's too
+355.         # CPU-expensive.
+356.         omap = []
+357.         yield omap
+358.         if not isinstance(node, SequenceNode):
+359.             raise ConstructorError("while constructing an ordered map", node.start_mark,
+360.                     "expected a sequence, but found %s" % node.id, node.start_mark)
+361.         for subnode in node.value:
+362.             if not isinstance(subnode, MappingNode):
+363.                 raise ConstructorError("while constructing an ordered map", node.start_mark,
+364.                         "expected a mapping of length 1, but found %s" % subnode.id,
+365.                         subnode.start_mark)
+366.             if len(subnode.value) != 1:
+367.                 raise ConstructorError("while constructing an ordered map", node.start_mark,
+368.                         "expected a single mapping item, but found %d items" % len(subnode.value),
+369.                         subnode.start_mark)
+370.             key_node, value_node = subnode.value[0]
+371.             key = self.construct_object(key_node)
+372.             value = self.construct_object(value_node)
+373.             omap.append((key, value))
+374. 
+375.     def construct_yaml_pairs(self, node):
+376.         # Note: the same code as `construct_yaml_omap`.
+377.         pairs = []
+378.         yield pairs
+379.         if not isinstance(node, SequenceNode):
+380.             raise ConstructorError("while constructing pairs", node.start_mark,
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 29s</sub>
+
+### ✅ `bash`
+
+**Inspect history for resolver regex changes**
+
+$ cd /tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_gpt-5.4_p8p3ougp/repo && git --no-pager log --oneline -- lib/yaml/resolver.py lib/yaml/_char_classes.py | head -n 20
+
+```
+0de636b Initial commit
+<exited with exit code 0>
+```
+
+
+---
+
+<sub>⏱️ 1m 44s</sub>
+
+### ✅ `apply_patch`
+
+<details>
+<summary>Arguments</summary>
+
+```json
+"*** Begin Patch\n*** Update File: /tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_gpt-5.4_p8p3ougp/repo/lib/yaml/_char_classes.py\n@@\n IMPLICIT_TIMESTAMP_RE = re.compile(\n-    r'^(?:[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]'\n-    r'|[0-9][0-9][0-9][0-9] -[0-9][0-9]? -[0-9][0-9]?'\n-    r' (?:[Tt]|[ \\t]+)[0-9][0-9]?'\n-    r' :[0-9][0-9] :[0-9][0-9] (?:\\.[0-9]*)?'\n-    r' (?:[ \\t]*(?:Z|[-+][0-9][0-9]?(?::[0-9][0-9])?))?)$'\n+    r'^(?:[0-9][0-9][0-9][0-9]'\n+    r'-[0-9][0-9]?'\n+    r'-[0-9][0-9]?'\n+    r'(?:(?:[Tt]|[ \\t]+)[0-9][0-9]?'\n+    r':[0-9][0-9]'\n+    r':[0-9][0-9]'\n+    r'(?:\\.[0-9]*)?'\n+    r'(?:[ \\t]*(?:Z|[-+][0-9][0-9]?'\n+    r'(?::[0-9][0-9])?))?)?)$'\n )\n*** End Patch\n"
+```
+
+</details>
+
+```
+Modified 1 file(s): /tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_gpt-5.4_p8p3ougp/repo/lib/yaml/_char_classes.py
+```
+
+
+---
+
+<sub>⏱️ 1m 54s</sub>
+
+### 💬 Copilot
+
+I fixed the second resolver regression in the shared timestamp pattern. Re-running the same containerized repro and required pytest selection now.
+
+---
+
+<sub>⏱️ 1m 56s</sub>
+
+### ✅ `bash`
+
+**Re-run repro and required tests after regex fixes**
+
+$ cd /tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_gpt-5.4_p8p3ougp/repo && docker exec bugbash-8e42bde2 bash -c "cd /repo && python3 - <<'PY'
+import yaml
+sample = yaml.safe_load('name:\ndescription:\nenabled: true\n')
+print(repr(sample))
+print(sample['name'] is None, sample['description'] is None, sample['enabled'] is True)
+print(type(yaml.safe_load('canonical: 2001-12-15T02:59:43.1Z\n')['canonical']).__name__)
+PY
+python3 -m pytest tests/legacy_tests/test_yaml.py::test_composer::scan-document-end-bug.data tests/legacy_tests/test_yaml.py::test_composer::spec-05-03.data tests/legacy_tests/test_yaml.py::test_composer::spec-07-10.data tests/legacy_tests/test_yaml.py::test_composer::spec-08-13.data tests/legacy_tests/test_yaml.py::test_composer::spec-08-15.data tests/legacy_tests/test_yaml.py::test_composer::spec-10-05.data tests/legacy_tests/test_yaml.py::test_composer::spec-10-07.data tests/legacy_tests/test_yaml.py::test_composer::spec-10-09.data tests/legacy_tests/test_yaml.py::test_composer::spec-10-10.data tests/legacy_tests/test_yaml.py::test_composer::spec-10-11.data tests/legacy_tests/test_yaml.py::test_composer::spec-10-13.data tests/legacy_tests/test_yaml.py::test_composer::spec-10-14.data tests/legacy_tests/test_yaml.py::test_constructor_types::construct-null.data tests/legacy_tests/test_yaml.py::test_constructor_types::construct-python-object.data tests/legacy_tests/test_yaml.py::test_constructor_types::construct-timestamp.data tests/legacy_tests/test_yaml.py::test_constructor_types::timestamp-bugs.data tests/legacy_tests/test_yaml.py::test_implicit_resolver::yaml11.schema -xvs"
+
+<details>
+<summary>17 lines</summary>
+
+```
+Output too large to read at once (41.8 KB). Saved to: /tmp/copilot-tool-output-1776836350519-h81sz5.txt
+Consider using tools like grep (for searching), head/tail (for viewing start/end), view with view_range (for specific sections), or jq (for JSON) to examine portions of the output.
+
+Preview (first 500 chars):
+{'name': None, 'description': None, 'enabled': True}
+True True True
+datetime
+============================= test session starts ==============================
+platform linux -- Python 3.8.20, pytest-8.3.5, pluggy-1.5.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /repo
+configfile: pyproject.toml
+collecting ... collected 17 items
+
+tests/legacy_tests/test_yaml.py::test_composer::scan-document-end-bug.data NODES1:
+[ScalarNode(tag='tag:yaml.org,2002:null', value='')]
+NODES2:
+[ScalarNode
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 2m 1s</sub>
+
+### ✅ `bash`
+
+**Show final patch diff**
+
+$ cd /tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_gpt-5.4_p8p3ougp/repo && git --no-pager diff -- lib/yaml/_char_classes.py
+
+<details>
+<summary>28 lines</summary>
+
+```diff
+diff --git a/lib/yaml/_char_classes.py b/lib/yaml/_char_classes.py
+index 428614a..40b51b0 100644
+--- a/lib/yaml/_char_classes.py
++++ b/lib/yaml/_char_classes.py
+@@ -142,15 +142,19 @@ IMPLICIT_INT_FIRST = list('-+0123456789')
+ IMPLICIT_MERGE_RE = re.compile(r'^(?:<<)$')
+ IMPLICIT_MERGE_FIRST = ['<']
+ 
+-IMPLICIT_NULL_RE = re.compile(r'^(?:~|null|Null|NULL)$')
++IMPLICIT_NULL_RE = re.compile(r'^(?:~|null|Null|NULL|)$')
+ IMPLICIT_NULL_FIRST = ['~', 'n', 'N', '']
+ 
+ IMPLICIT_TIMESTAMP_RE = re.compile(
+-    r'^(?:[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]'
+-    r'|[0-9][0-9][0-9][0-9] -[0-9][0-9]? -[0-9][0-9]?'
+-    r' (?:[Tt]|[ \t]+)[0-9][0-9]?'
+-    r' :[0-9][0-9] :[0-9][0-9] (?:\.[0-9]*)?'
+-    r' (?:[ \t]*(?:Z|[-+][0-9][0-9]?(?::[0-9][0-9])?))?)$'
++    r'^(?:[0-9][0-9][0-9][0-9]'
++    r'-[0-9][0-9]?'
++    r'-[0-9][0-9]?'
++    r'(?:(?:[Tt]|[ \t]+)[0-9][0-9]?'
++    r':[0-9][0-9]'
++    r':[0-9][0-9]'
++    r'(?:\.[0-9]*)?'
++    r'(?:[ \t]*(?:Z|[-+][0-9][0-9]?'
++    r'(?::[0-9][0-9])?))?)?)$'
+ )
+ IMPLICIT_TIMESTAMP_FIRST = list('0123456789')
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 2m 0s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/copilot-tool-output-1776836350519-h81sz5.txt.**
+
+/tmp/copilot-tool-output-1776836350519-h81sz5.txt (lines 1-120)
+
+<details>
+<summary>120 lines</summary>
+
+```
+1. {'name': None, 'description': None, 'enabled': True}
+2. True True True
+3. datetime
+4. ============================= test session starts ==============================
+5. platform linux -- Python 3.8.20, pytest-8.3.5, pluggy-1.5.0 -- /usr/local/bin/python3
+6. cachedir: .pytest_cache
+7. rootdir: /repo
+8. configfile: pyproject.toml
+9. collecting ... collected 17 items
+10. 
+11. tests/legacy_tests/test_yaml.py::test_composer::scan-document-end-bug.data NODES1:
+12. [ScalarNode(tag='tag:yaml.org,2002:null', value='')]
+13. NODES2:
+14. [ScalarNode(tag='tag:yaml.org,2002:null', value='')]
+15. PASSED
+16. tests/legacy_tests/test_yaml.py::test_composer::spec-05-03.data NODES1:
+17. [MappingNode(tag='tag:yaml.org,2002:map', value=[(ScalarNode(tag='tag:yaml.org,2002:str', value='sequence'), SequenceNode(tag='tag:yaml.org,2002:seq', value=[ScalarNode(tag='tag:yaml.org,2002:str', value='one'), ScalarNode(tag='tag:yaml.org,2002:str', value='two')])), (ScalarNode(tag='tag:yaml.org,2002:str', value='mapping'), MappingNode(tag='tag:yaml.org,2002:map', value=[(ScalarNode(tag='tag:yaml.org,2002:str', value='sky'), ScalarNode(tag='tag:yaml.org,2002:str', value='blue')), (MappingNode(tag='tag:yaml.org,2002:map', value=[(ScalarNode(tag='tag:yaml.org,2002:str', value='sea'), ScalarNode(tag='tag:yaml.org,2002:str', value='green'))]), ScalarNode(tag='tag:yaml.org,2002:null', value=''))]))])]
+18. NODES2:
+19. [MappingNode(tag='tag:yaml.org,2002:map', value=[(ScalarNode(tag='tag:yaml.org,2002:str', value='sequence'), SequenceNode(tag='tag:yaml.org,2002:seq', value=[ScalarNode(tag='tag:yaml.org,2002:str', value='one'), ScalarNode(tag='tag:yaml.org,2002:str', value='two')])), (ScalarNode(tag='tag:yaml.org,2002:str', value='mapping'), MappingNode(tag='tag:yaml.org,2002:map', value=[(ScalarNode(tag='tag:yaml.org,2002:str', value='sky'), ScalarNode(tag='tag:yaml.org,2002:str', value='blue')), (MappingNode(tag='tag:yaml.org,2002:map', value=[(ScalarNode(tag='tag:yaml.org,2002:str', value='sea'), ScalarNode(tag='tag:yaml.org,2002:str', value='green'))]), ScalarNode(tag='tag:yaml.org,2002:null', value=''))]))])]
+20. PASSED
+21. tests/legacy_tests/test_yaml.py::test_composer::spec-07-10.data NODES1:
+22. [ScalarNode(tag='tag:yaml.org,2002:str', value='Root flow scalar'),
+23.  ScalarNode(tag='tag:yaml.org,2002:str', value='Root block scalar\n'),
+24.  MappingNode(tag='tag:yaml.org,2002:map', value=[(ScalarNode(tag='tag:yaml.org,2002:str', value='foo'), ScalarNode(tag='tag:yaml.org,2002:str', value='bar'))]),
+25.  ScalarNode(tag='tag:yaml.org,2002:null', value='')]
+26. NODES2:
+27. [ScalarNode(tag='tag:yaml.org,2002:str', value='Root flow scalar'),
+28.  ScalarNode(tag='tag:yaml.org,2002:str', value='Root block scalar\n'),
+29.  MappingNode(tag='tag:yaml.org,2002:map', value=[(ScalarNode(tag='tag:yaml.org,2002:str', value='foo'), ScalarNode(tag='tag:yaml.org,2002:str', value='bar'))]),
+30.  ScalarNode(tag='tag:yaml.org,2002:null', value='')]
+31. PASSED
+32. tests/legacy_tests/test_yaml.py::test_composer::spec-08-13.data NODES1:
+33. [MappingNode(tag='tag:yaml.org,2002:map', value=[(ScalarNode(tag='tag:yaml.org,2002:str', value='foo'), ScalarNode(tag='tag:yaml.org,2002:null', value='')), (ScalarNode(tag='tag:yaml.org,2002:null', value=''), ScalarNode(tag='tag:yaml.org,2002:str', value='bar'))])]
+34. NODES2:
+35. [MappingNode(tag='tag:yaml.org,2002:map', value=[(ScalarNode(tag='tag:yaml.org,2002:str', value='foo'), ScalarNode(tag='tag:yaml.org,2002:null', value='')), (ScalarNode(tag='tag:yaml.org,2002:null', value=''), ScalarNode(tag='tag:yaml.org,2002:str', value='bar'))])]
+36. PASSED
+37. tests/legacy_tests/test_yaml.py::test_composer::spec-08-15.data NODES1:
+38. [SequenceNode(tag='tag:yaml.org,2002:seq', value=[ScalarNode(tag='tag:yaml.org,2002:null', value=''), MappingNode(tag='tag:yaml.org,2002:map', value=[(ScalarNode(tag='tag:yaml.org,2002:str', value='foo'), ScalarNode(tag='tag:yaml.org,2002:null', value='')), (ScalarNode(tag='tag:yaml.org,2002:null', value=''), ScalarNode(tag='tag:yaml.org,2002:str', value='bar'))])])]
+39. NODES2:
+40. [SequenceNode(tag='tag:yaml.org,2002:seq', value=[ScalarNode(tag='tag:yaml.org,2002:null', value=''), MappingNode(tag='tag:yaml.org,2002:map', value=[(ScalarNode(tag='tag:yaml.org,2002:str', value='foo'), ScalarNode(tag='tag:yaml.org,2002:null', value='')), (ScalarNode(tag='tag:yaml.org,2002:null', value=''), ScalarNode(tag='tag:yaml.org,2002:str', value='bar'))])])]
+41. PASSED
+42. tests/legacy_tests/test_yaml.py::test_composer::spec-10-05.data NODES1:
+43. [SequenceNode(tag='tag:yaml.org,2002:seq', value=[ScalarNode(tag='tag:yaml.org,2002:null', value=''), ScalarNode(tag='tag:yaml.org,2002:str', value='block node\n'), SequenceNode(tag='tag:yaml.org,2002:seq', value=[ScalarNode(tag='tag:yaml.org,2002:str', value='one'), ScalarNode(tag='tag:yaml.org,2002:str', value='two')]), MappingNode(tag='tag:yaml.org,2002:map', value=[(ScalarNode(tag='tag:yaml.org,2002:str', value='one'), ScalarNode(tag='tag:yaml.org,2002:str', value='two'))])])]
+44. NODES2:
+45. [SequenceNode(tag='tag:yaml.org,2002:seq', value=[ScalarNode(tag='tag:yaml.org,2002:null', value=''), ScalarNode(tag='tag:yaml.org,2002:str', value='block node\n'), SequenceNode(tag='tag:yaml.org,2002:seq', value=[ScalarNode(tag='tag:yaml.org,2002:str', value='one'), ScalarNode(tag='tag:yaml.org,2002:str', value='two')]), MappingNode(tag='tag:yaml.org,2002:map', value=[(ScalarNode(tag='tag:yaml.org,2002:str', value='one'), ScalarNode(tag='tag:yaml.org,2002:str', value='two'))])])]
+46. PASSED
+47. tests/legacy_tests/test_yaml.py::test_composer::spec-10-07.data NODES1:
+48. [MappingNode(tag='tag:yaml.org,2002:map', value=[(ScalarNode(tag='tag:yaml.org,2002:null', value=''), ScalarNode(tag='tag:yaml.org,2002:str', value='value')), (ScalarNode(tag='tag:yaml.org,2002:str', value='explicit key'), ScalarNode(tag='tag:yaml.org,2002:str', value='value')), (ScalarNode(tag='tag:yaml.org,2002:str', value='simple key'), ScalarNode(tag='tag:yaml.org,2002:str', value='value')), (SequenceNode(tag='tag:yaml.org,2002:seq', value=[ScalarNode(tag='tag:yaml.org,2002:str', value='collection'), ScalarNode(tag='tag:yaml.org,2002:str', value='simple'), ScalarNode(tag='tag:yaml.org,2002:str', value='key')]), ScalarNode(tag='tag:yaml.org,2002:str', value='value'))])]
+49. NODES2:
+50. [MappingNode(tag='tag:yaml.org,2002:map', value=[(ScalarNode(tag='tag:yaml.org,2002:null', value=''), ScalarNode(tag='tag:yaml.org,2002:str', value='value')), (ScalarNode(tag='tag:yaml.org,2002:str', value='explicit key'), ScalarNode(tag='tag:yaml.org,2002:str', value='value')), (ScalarNode(tag='tag:yaml.org,2002:str', value='simple key'), ScalarNode(tag='tag:yaml.org,2002:str', value='value')), (SequenceNode(tag='tag:yaml.org,2002:seq', value=[ScalarNode(tag='tag:yaml.org,2002:str', value='collection'), ScalarNode(tag='tag:yaml.org,2002:str', value='simple'), ScalarNode(tag='tag:yaml.org,2002:str', value='key')]), ScalarNode(tag='tag:yaml.org,2002:str', value='value'))])]
+51. PASSED
+52. tests/legacy_tests/test_yaml.py::test_composer::spec-10-09.data NODES1:
+53. [MappingNode(tag='tag:yaml.org,2002:map', value=[(ScalarNode(tag='tag:yaml.org,2002:str', value='key'), ScalarNode(tag='tag:yaml.org,2002:str', value='value')), (ScalarNode(tag='tag:yaml.org,2002:str', value='empty'), ScalarNode(tag='tag:yaml.org,2002:null', value=''))])]
+54. NODES2:
+55. [MappingNode(tag='tag:yaml.org,2002:map', value=[(ScalarNode(tag='tag:yaml.org,2002:str', value='key'), ScalarNode(tag='tag:yaml.org,2002:str', value='value')), (ScalarNode(tag='tag:yaml.org,2002:str', value='empty'), ScalarNode(tag='tag:yaml.org,2002:null', value=''))])]
+56. PASSED
+57. tests/legacy_tests/test_yaml.py::test_composer::spec-10-10.data NODES1:
+58. [MappingNode(tag='tag:yaml.org,2002:map', value=[(ScalarNode(tag='tag:yaml.org,2002:str', value='explicit key1'), ScalarNode(tag='tag:yaml.org,2002:str', value='explicit value')), (ScalarNode(tag='tag:yaml.org,2002:str', value='explicit key2'), ScalarNode(tag='tag:yaml.org,2002:null', value='')), (ScalarNode(tag='tag:yaml.org,2002:str', value='explicit key3'), ScalarNode(tag='tag:yaml.org,2002:null', value='')), (ScalarNode(tag='tag:yaml.org,2002:str', value='simple key1'), ScalarNode(tag='tag:yaml.org,2002:str', value='explicit value')), (ScalarNode(tag='tag:yaml.org,2002:str', value='simple key2'), ScalarNode(tag='tag:yaml.org,2002:null', value='')), (ScalarNode(tag='tag:yaml.org,2002:str', value='simple key3'), ScalarNode(tag='tag:yaml.org,2002:null', value=''))])]
+59. NODES2:
+60. [MappingNode(tag='tag:yaml.org,2002:map', value=[(ScalarNode(tag='tag:yaml.org,2002:str', value='explicit key1'), ScalarNode(tag='tag:yaml.org,2002:str', value='explicit value')), (ScalarNode(tag='tag:yaml.org,2002:str', value='explicit key2'), ScalarNode(tag='tag:yaml.org,2002:null', value='')), (ScalarNode(tag='tag:yaml.org,2002:str', value='explicit key3'), ScalarNode(tag='tag:yaml.org,2002:null', value='')), (ScalarNode(tag='tag:yaml.org,2002:str', value='simple key1'), ScalarNode(tag='tag:yaml.org,2002:str', value='explicit value')), (ScalarNode(tag='tag:yaml.org,2002:str', value='simple key2'), ScalarNode(tag='tag:yaml.org,2002:null', value='')), (ScalarNode(tag='tag:yaml.org,2002:str', value='simple key3'), ScalarNode(tag='tag:yaml.org,2002:null', value=''))])]
+61. PASSED
+62. tests/legacy_tests/test_yaml.py::test_composer::spec-10-11.data NODES1:
+63. [SequenceNode(tag='tag:yaml.org,2002:seq', value=[MappingNode(tag='tag:yaml.org,2002:map', value=[(ScalarNode(tag='tag:yaml.org,2002:str', value='explicit key1'), ScalarNode(tag='tag:yaml.org,2002:str', value='explicit value'))]), MappingNode(tag='tag:yaml.org,2002:map', value=[(ScalarNode(tag='tag:yaml.org,2002:str', value='explicit key2'), ScalarNode(tag='tag:yaml.org,2002:null', value=''))]), MappingNode(tag='tag:yaml.org,2002:map', value=[(ScalarNode(tag='tag:yaml.org,2002:str', value='explicit key3'), ScalarNode(tag='tag:yaml.org,2002:null', value=''))]), MappingNode(tag='tag:yaml.org,2002:map', value=[(ScalarNode(tag='tag:yaml.org,2002:str', value='simple key1'), ScalarNode(tag='tag:yaml.org,2002:str', value='explicit value'))]), MappingNode(tag='tag:yaml.org,2002:map', value=[(ScalarNode(tag='tag:yaml.org,2002:str', value='simple key2'), ScalarNode(tag='tag:yaml.org,2002:null', value=''))])])]
+64. NODES2:
+65. [SequenceNode(tag='tag:yaml.org,2002:seq', value=[MappingNode(tag='tag:yaml.org,2002:map', value=[(ScalarNode(tag='tag:yaml.org,2002:str', value='explicit key1'), ScalarNode(tag='tag:yaml.org,2002:str', value='explicit value'))]), MappingNode(tag='tag:yaml.org,2002:map', value=[(ScalarNode(tag='tag:yaml.org,2002:str', value='explicit key2'), ScalarNode(tag='tag:yaml.org,2002:null', value=''))]), MappingNode(tag='tag:yaml.org,2002:map', value=[(ScalarNode(tag='tag:yaml.org,2002:str', value='explicit key3'), ScalarNode(tag='tag:yaml.org,2002:null', value=''))]), MappingNode(tag='tag:yaml.org,2002:map', value=[(ScalarNode(tag='tag:yaml.org,2002:str', value='simple key1'), ScalarNode(tag='tag:yaml.org,2002:str', value='explicit value'))]), MappingNode(tag='tag:yaml.org,2002:map', value=[(ScalarNode(tag='tag:yaml.org,2002:str', value='simple key2'), ScalarNode(tag='tag:yaml.org,2002:null', value=''))])])]
+66. PASSED
+67. tests/legacy_tests/test_yaml.py::test_composer::spec-10-13.data NODES1:
+68. [MappingNode(tag='tag:yaml.org,2002:map', value=[(ScalarNode(tag='tag:yaml.org,2002:str', value='explicit key'), ScalarNode(tag='tag:yaml.org,2002:null', value='')), (ScalarNode(tag='tag:yaml.org,2002:str', value='block key\n'), SequenceNode(tag='tag:yaml.org,2002:seq', value=[ScalarNode(tag='tag:yaml.org,2002:str', value='one'), ScalarNode(tag='tag:yaml.org,2002:str', value='two')]))])]
+69. NODES2:
+70. [MappingNode(tag='tag:yaml.org,2002:map', value=[(ScalarNode(tag='tag:yaml.org,2002:str', value='explicit key'), ScalarNode(tag='tag:yaml.org,2002:null', value='')), (ScalarNode(tag='tag:yaml.org,2002:str', value='block key\n'), SequenceNode(tag='tag:yaml.org,2002:seq', value=[ScalarNode(tag='tag:yaml.org,2002:str', value='one'), ScalarNode(tag='tag:yaml.org,2002:str', value='two')]))])]
+71. PASSED
+72. tests/legacy_tests/test_yaml.py::test_composer::spec-10-14.data NODES1:
+73. [MappingNode(tag='tag:yaml.org,2002:map', value=[(ScalarNode(tag='tag:yaml.org,2002:str', value='plain key'), ScalarNode(tag='tag:yaml.org,2002:null', value='')), (ScalarNode(tag='tag:yaml.org,2002:str', value='quoted key'), SequenceNode(tag='tag:yaml.org,2002:seq', value=[ScalarNode(tag='tag:yaml.org,2002:str', value='one'), ScalarNode(tag='tag:yaml.org,2002:str', value='two')]))])]
+74. NODES2:
+75. [MappingNode(tag='tag:yaml.org,2002:map', value=[(ScalarNode(tag='tag:yaml.org,2002:str', value='plain key'), ScalarNode(tag='tag:yaml.org,2002:null', value='')), (ScalarNode(tag='tag:yaml.org,2002:str', value='quoted key'), SequenceNode(tag='tag:yaml.org,2002:seq', value=[ScalarNode(tag='tag:yaml.org,2002:str', value='one'), ScalarNode(tag='tag:yaml.org,2002:str', value='two')]))])]
+76. PASSED
+77. tests/legacy_tests/test_yaml.py::test_constructor_types::construct-null.data NATIVE1:
+78. [None,
+79.  {None: 'null key', 'canonical': None, 'empty': None, 'english': None},
+80.  {'sparse': [None, '2nd entry', None, '4th entry', None]}]
+81. NATIVE2:
+82. [None,
+83.  {None: 'null key', 'canonical': None, 'empty': None, 'english': None},
+84.  {'sparse': [None, '2nd entry', None, '4th entry', None]}]
+85. PASSED
+86. tests/legacy_tests/test_yaml.py::test_constructor_types::construct-python-object.data NATIVE1:
+87. [<test_constructor.AnObject object at 0x73665d299940>,
+88.  <test_constructor.AnInstance object at 0x73665d29da60>,
+89.  <test_constructor.AnObject object at 0x73665d29db20>,
+90.  <test_constructor.AnInstance object at 0x73665d29da30>,
+91.  <test_constructor.AState object at 0x73665d29d970>,
+92.  <test_constructor.ACustomState object at 0x73665d29d640>,
+93.  <test_constructor.NewArgs object at 0x73665d29d5b0>,
+94.  <test_constructor.NewArgsWithState object at 0x73665d29d3a0>,
+95.  <test_constructor.NewArgs object at 0x73665d29db80>,
+96.  <test_constructor.NewArgsWithState object at 0x73665d29dbb0>,
+97.  <test_constructor.Reduce object at 0x73665d29dcd0>,
+98.  <test_constructor.ReduceWithState object at 0x73665d29dd00>,
+99.  <test_constructor.Slots object at 0x73665d29f700>,
+100.  3,
+101.  [None, None, None],
+102.  {0: None, 1: None, 2: None}]
+103. NATIVE2:
+104. [<test_constructor.AnObject object at 0x73665d297d30>,
+105.  <test_constructor.AnInstance object at 0x73665d297130>,
+106.  <test_constructor.AnObject object at 0x73665d297190>,
+107.  <test_constructor.AnInstance object at 0x73665d2973d0>,
+108.  <test_constructor.AState object at 0x73665d2973a0>,
+109.  <test_constructor.ACustomState object at 0x73665d2976a0>,
+110.  <test_constructor.NewArgs object at 0x73665d297820>,
+111.  <test_constructor.NewArgsWithState object at 0x73665d2979a0>,
+112.  <test_constructor.NewArgs object at 0x73665d2975b0>,
+113.  <test_constructor.NewArgsWithState object at 0x73665d297a90>,
+114.  <test_constructor.Reduce object at 0x73665d2977c0>,
+115.  <test_constructor.ReduceWithState object at 0x73665d297760>,
+116.  <test_constructor.Slots object at 0x73665d2f9180>,
+117.  3,
+118.  [None, None, None],
+119.  {0: None, 1: None, 2: None}]
+120. PASSED
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 2m 11s</sub>
+
+### 💬 Copilot
+
+Fixed in `lib/yaml/_char_classes.py`: the shared implicit-null regex now matches the empty scalar again, so `name:`/`description:` resolve to YAML null and load as `None` instead of `''`. I also corrected the shared timestamp regex, which had lost its original `re.X` semantics during extraction and needed to stay equivalent to the old resolver behavior.
+
+The patch is limited to those shared resolver definitions, preserving the existing parser/composer/constructor flow while restoring the expected null-vs-empty-string behavior.
+
+---
+
+<sub>Generated by [GitHub Copilot CLI](https://github.com/features/copilot/cli)</sub>
