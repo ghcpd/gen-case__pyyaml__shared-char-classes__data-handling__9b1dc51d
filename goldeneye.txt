@@ -1,0 +1,2585 @@
+# 🤖 Copilot CLI Session
+
+> [!NOTE]
+> - **Session ID:** `101a93ca-aa7a-45ea-88bf-62913a0c8349`  
+> - **Started:** 4/22/2026, 5:37:13 AM  
+> - **Duration:** 2m 28s  
+> - **Exported:** 4/22/2026, 5:39:42 AM  
+
+---
+
+<sub>⏱️ 1s</sub>
+
+### 👤 User
+
+Read the file /tmp/prompt_ee953792.txt for your full task instructions. Follow them precisely.
+
+---
+
+<sub>⏱️ 8s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/prompt_ee953792.txt.**
+
+/tmp/prompt_ee953792.txt
+
+<details>
+<summary>55 lines</summary>
+
+````
+1. You are an expert software engineer working in a repository to fix a reported issue.
+2. 
+3. Your task is to read the issue description, inspect the relevant source code, and implement the smallest correct patch.
+4. 
+5. ## Repository
+6. - Repo: yaml/pyyaml
+7. - Local repo: /tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_goldeneye_y17q6qpe/repo  (read & edit files here)
+8. - Docker container: bugbash-e97a2740  (test here, repo mounted at /repo)
+9. 
+10. ## Problem Statement
+11. After upgrading to the latest version of PyYAML, I'm seeing unexpected behavior when loading YAML documents where keys have empty values. Previously, something like:
+12. 
+13. ```yaml
+14. name:
+15. description:
+16. enabled: true
+17. ```
+18. 
+19. would give me `None` for the `name` and `description` fields, which is how YAML is supposed to work — an empty value should be interpreted as null. But now those fields are coming back as empty strings instead of `None`.
+20. 
+21. This is breaking a bunch of my application logic because I have checks like `if config['name'] is None:` that no longer trigger. I also noticed it in a pipeline where I dump and reload configuration — values that used to round-trip as null are now becoming empty strings, which changes the output format when I dump them back.
+22. 
+23. I'm running Python 3.10 on Ubuntu 22.04, using `yaml.safe_load()` as my main entry point. I haven't changed any of my YAML files or my code — only upgraded the library. Explicit null values like `name: ~` or `name: null` still work fine, it's only the implicit empty ones that are broken.
+24. 
+25. I wonder if maybe a dependency update or some encoding change affected how blank values get categorized? Or maybe something changed in how the library decides what type a value is when there's nothing after the colon?
+26. 
+27. This is causing issues in production for us since we rely heavily on the null-vs-empty-string distinction for our config files.
+28. 
+29. ## Setup (if needed)
+30. ```bash
+31. docker exec bugbash-e97a2740 bash -c "cd /repo && pip install -e ."
+32. ```
+33. 
+34. ## Testing
+35. Files are bind-mounted — edits in /tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_goldeneye_y17q6qpe/repo are immediately visible
+36. in the container. No sync step is needed.
+37. ```bash
+38. docker exec bugbash-e97a2740 bash -c "cd /repo && python3 -m pytest tests/legacy_tests/test_yaml.py::test_composer::scan-document-end-bug.data tests/legacy_tests/test_yaml.py::test_composer::spec-05-03.data tests/legacy_tests/test_yaml.py::test_composer::spec-07-10.data tests/legacy_tests/test_yaml.py::test_composer::spec-08-13.data tests/legacy_tests/test_yaml.py::test_composer::spec-08-15.data tests/legacy_tests/test_yaml.py::test_composer::spec-10-05.data tests/legacy_tests/test_yaml.py::test_composer::spec-10-07.data tests/legacy_tests/test_yaml.py::test_composer::spec-10-09.data tests/legacy_tests/test_yaml.py::test_composer::spec-10-10.data tests/legacy_tests/test_yaml.py::test_composer::spec-10-11.data tests/legacy_tests/test_yaml.py::test_composer::spec-10-13.data tests/legacy_tests/test_yaml.py::test_composer::spec-10-14.data tests/legacy_tests/test_yaml.py::test_constructor_types::construct-null.data tests/legacy_tests/test_yaml.py::test_constructor_types::construct-python-object.data tests/legacy_tests/test_yaml.py::test_constructor_types::construct-timestamp.data tests/legacy_tests/test_yaml.py::test_constructor_types::timestamp-bugs.data tests/legacy_tests/test_yaml.py::test_implicit_resolver::yaml11.schema -xvs"
+39. ```
+40. 
+41. ## Workflow
+42. 1. **Explore**: Read and explore the source code at /tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_goldeneye_y17q6qpe/repo.
+43.    Do NOT read test files (anything under `tests/`, `test/`, or files starting with `test_`). Locate the bug from the issue description and source code logic, not from test expectations.
+44. 2. **Root Cause**: Analyze the problem statement to identify the root cause.
+45. 3. **Fix the Bug**: Edit the necessary files in /tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_goldeneye_y17q6qpe/repo.
+46. 4. **Validate**: Run tests to confirm your fix works and nothing else breaks:
+47.    docker exec bugbash-e97a2740 bash -c "cd /repo && python3 -m pytest tests/legacy_tests/test_yaml.py::test_composer::scan-document-end-bug.data tests/legacy_tests/test_yaml.py::test_composer::spec-05-03.data tests/legacy_tests/test_yaml.py::test_composer::spec-07-10.data tests/legacy_tests/test_yaml.py::test_composer::spec-08-13.data tests/legacy_tests/test_yaml.py::test_composer::spec-08-15.data tests/legacy_tests/test_yaml.py::test_composer::spec-10-05.data tests/legacy_tests/test_yaml.py::test_composer::spec-10-07.data tests/legacy_tests/test_yaml.py::test_composer::spec-10-09.data tests/legacy_tests/test_yaml.py::test_composer::spec-10-10.data tests/legacy_tests/test_yaml.py::test_composer::spec-10-11.data tests/legacy_tests/test_yaml.py::test_composer::spec-10-13.data tests/legacy_tests/test_yaml.py::test_composer::spec-10-14.data tests/legacy_tests/test_yaml.py::test_constructor_types::construct-null.data tests/legacy_tests/test_yaml.py::test_constructor_types::construct-python-object.data tests/legacy_tests/test_yaml.py::test_constructor_types::construct-timestamp.data tests/legacy_tests/test_yaml.py::test_constructor_types::timestamp-bugs.data tests/legacy_tests/test_yaml.py::test_implicit_resolver::yaml11.schema -xvs"
+48. 5. **Iterate** until all tests pass.
+49. 6. **Final Patch**: Run `cd /tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_goldeneye_y17q6qpe/repo && git diff` to output the final patch.
+50. 
+51. IMPORTANT:
+52. - Only modify files necessary to fix the bug.
+53. - Do NOT refactor or change unrelated code.
+54. - Ensure ALL existing tests still pass.
+55.
+````
+
+</details>
+
+
+---
+
+<sub>⏱️ 8s</sub>
+
+### ✅ `bash`
+
+**Check repo status**
+
+$ git --no-pager status --short && echo '---' && pwd
+
+```
+?? final_prompt.txt
+---
+/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_goldeneye_y17q6qpe/repo
+<exited with exit code 0>
+```
+
+
+---
+
+<sub>⏱️ 19s</sub>
+
+### 💬 Copilot
+
+I’ve narrowed this to the parser/resolver path and am patching the null handling now.
+
+---
+
+<sub>⏱️ 19s</sub>
+
+### ✅ `rg`
+
+**/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_goldeneye_y17q6qpe/repo/yaml**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "pattern": "null|empty string|Empty|plain scalar|process_empty|implicit_resolvers",
+  "path": "/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_goldeneye_y17q6qpe/repo/yaml",
+  "output_mode": "content",
+  "-n": true,
+  "head_limit": 250
+}
+```
+
+</details>
+
+```
+No matches found.
+```
+
+
+---
+
+<sub>⏱️ 19s</sub>
+
+### ❌ `view`
+
+**view the file at /tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_goldeneye_y17q6qpe/repo/yaml/resolver.py.**
+
+/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_goldeneye_y17q6qpe/repo/yaml/resolver.py (lines 1-260)
+
+```
+Path does not exist
+```
+
+
+---
+
+<sub>⏱️ 19s</sub>
+
+### ❌ `view`
+
+**view the file at /tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_goldeneye_y17q6qpe/repo/yaml/constructor.py.**
+
+/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_goldeneye_y17q6qpe/repo/yaml/constructor.py (lines 1-260)
+
+```
+Path does not exist
+```
+
+
+---
+
+<sub>⏱️ 19s</sub>
+
+### ❌ `view`
+
+**view the file at /tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_goldeneye_y17q6qpe/repo/yaml/scanner.py.**
+
+/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_goldeneye_y17q6qpe/repo/yaml/scanner.py (lines 1-360)
+
+```
+Path does not exist
+```
+
+
+---
+
+<sub>⏱️ 24s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_goldeneye_y17q6qpe/repo/lib.**
+
+/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_goldeneye_y17q6qpe/repo/lib
+
+```
+_yaml
+yaml
+```
+
+
+---
+
+<sub>⏱️ 24s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_goldeneye_y17q6qpe/repo/yaml.**
+
+/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_goldeneye_y17q6qpe/repo/yaml
+
+```
+__init__.pxd
+_yaml.c
+_yaml.h
+_yaml.pxd
+_yaml.pyx
+```
+
+
+---
+
+<sub>⏱️ 24s</sub>
+
+### ✅ `rg`
+
+**/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_goldeneye_y17q6qpe/repo**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "pattern": "Resolver|Scanner|Constructor",
+  "path": "/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_goldeneye_y17q6qpe/repo",
+  "output_mode": "files_with_matches",
+  "glob": "**/*.py",
+  "head_limit": 100
+}
+```
+
+</details>
+
+<details>
+<summary>8 lines</summary>
+
+```
+/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_goldeneye_y17q6qpe/repo/lib/yaml/constructor.py
+/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_goldeneye_y17q6qpe/repo/lib/yaml/dumper.py
+/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_goldeneye_y17q6qpe/repo/tests/legacy_tests/canonical.py
+/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_goldeneye_y17q6qpe/repo/lib/yaml/resolver.py
+/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_goldeneye_y17q6qpe/repo/lib/yaml/__init__.py
+/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_goldeneye_y17q6qpe/repo/lib/yaml/cyaml.py
+/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_goldeneye_y17q6qpe/repo/lib/yaml/scanner.py
+/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_goldeneye_y17q6qpe/repo/lib/yaml/loader.py
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 28s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_goldeneye_y17q6qpe/repo/lib/yaml/resolver.py.**
+
+/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_goldeneye_y17q6qpe/repo/lib/yaml/resolver.py (lines 1-260)
+
+<details>
+<summary>222 lines</summary>
+
+```
+1. 
+2. __all__ = ['BaseResolver', 'Resolver']
+3. 
+4. from .error import *
+5. from .nodes import *
+6. from ._char_classes import (
+7.     IMPLICIT_BOOL_RE, IMPLICIT_BOOL_FIRST,
+8.     IMPLICIT_FLOAT_RE, IMPLICIT_FLOAT_FIRST,
+9.     IMPLICIT_INT_RE, IMPLICIT_INT_FIRST,
+10.     IMPLICIT_MERGE_RE, IMPLICIT_MERGE_FIRST,
+11.     IMPLICIT_NULL_RE, IMPLICIT_NULL_FIRST,
+12.     IMPLICIT_TIMESTAMP_RE, IMPLICIT_TIMESTAMP_FIRST,
+13.     IMPLICIT_VALUE_RE, IMPLICIT_VALUE_FIRST,
+14.     IMPLICIT_YAML_RE, IMPLICIT_YAML_FIRST,
+15. )
+16. 
+17. import re
+18. 
+19. class ResolverError(YAMLError):
+20.     pass
+21. 
+22. class BaseResolver:
+23. 
+24.     DEFAULT_SCALAR_TAG = 'tag:yaml.org,2002:str'
+25.     DEFAULT_SEQUENCE_TAG = 'tag:yaml.org,2002:seq'
+26.     DEFAULT_MAPPING_TAG = 'tag:yaml.org,2002:map'
+27. 
+28.     yaml_implicit_resolvers = {}
+29.     yaml_path_resolvers = {}
+30. 
+31.     def __init__(self):
+32.         self.resolver_exact_paths = []
+33.         self.resolver_prefix_paths = []
+34. 
+35.     @classmethod
+36.     def add_implicit_resolver(cls, tag, regexp, first):
+37.         if not 'yaml_implicit_resolvers' in cls.__dict__:
+38.             implicit_resolvers = {}
+39.             for key in cls.yaml_implicit_resolvers:
+40.                 implicit_resolvers[key] = cls.yaml_implicit_resolvers[key][:]
+41.             cls.yaml_implicit_resolvers = implicit_resolvers
+42.         if first is None:
+43.             first = [None]
+44.         for ch in first:
+45.             cls.yaml_implicit_resolvers.setdefault(ch, []).append((tag, regexp))
+46. 
+47.     @classmethod
+48.     def add_path_resolver(cls, tag, path, kind=None):
+49.         # Note: `add_path_resolver` is experimental.  The API could be changed.
+50.         # `new_path` is a pattern that is matched against the path from the
+51.         # root to the node that is being considered.  `node_path` elements are
+52.         # tuples `(node_check, index_check)`.  `node_check` is a node class:
+53.         # `ScalarNode`, `SequenceNode`, `MappingNode` or `None`.  `None`
+54.         # matches any kind of a node.  `index_check` could be `None`, a boolean
+55.         # value, a string value, or a number.  `None` and `False` match against
+56.         # any _value_ of sequence and mapping nodes.  `True` matches against
+57.         # any _key_ of a mapping node.  A string `index_check` matches against
+58.         # a mapping value that corresponds to a scalar key which content is
+59.         # equal to the `index_check` value.  An integer `index_check` matches
+60.         # against a sequence value with the index equal to `index_check`.
+61.         if not 'yaml_path_resolvers' in cls.__dict__:
+62.             cls.yaml_path_resolvers = cls.yaml_path_resolvers.copy()
+63.         new_path = []
+64.         for element in path:
+65.             if isinstance(element, (list, tuple)):
+66.                 if len(element) == 2:
+67.                     node_check, index_check = element
+68.                 elif len(element) == 1:
+69.                     node_check = element[0]
+70.                     index_check = True
+71.                 else:
+72.                     raise ResolverError("Invalid path element: %s" % element)
+73.             else:
+74.                 node_check = None
+75.                 index_check = element
+76.             if node_check is str:
+77.                 node_check = ScalarNode
+78.             elif node_check is list:
+79.                 node_check = SequenceNode
+80.             elif node_check is dict:
+81.                 node_check = MappingNode
+82.             elif node_check not in [ScalarNode, SequenceNode, MappingNode]  \
+83.                     and not isinstance(node_check, str) \
+84.                     and node_check is not None:
+85.                 raise ResolverError("Invalid node checker: %s" % node_check)
+86.             if not isinstance(index_check, (str, int))  \
+87.                     and index_check is not None:
+88.                 raise ResolverError("Invalid index checker: %s" % index_check)
+89.             new_path.append((node_check, index_check))
+90.         if kind is str:
+91.             kind = ScalarNode
+92.         elif kind is list:
+93.             kind = SequenceNode
+94.         elif kind is dict:
+95.             kind = MappingNode
+96.         elif kind not in [ScalarNode, SequenceNode, MappingNode]    \
+97.                 and kind is not None:
+98.             raise ResolverError("Invalid node kind: %s" % kind)
+99.         cls.yaml_path_resolvers[tuple(new_path), kind] = tag
+100. 
+101.     def descend_resolver(self, current_node, current_index):
+102.         if not self.yaml_path_resolvers:
+103.             return
+104.         exact_paths = {}
+105.         prefix_paths = []
+106.         if current_node:
+107.             depth = len(self.resolver_prefix_paths)
+108.             for path, kind in self.resolver_prefix_paths[-1]:
+109.                 if self.check_resolver_prefix(depth, path, kind,
+110.                         current_node, current_index):
+111.                     if len(path) > depth:
+112.                         prefix_paths.append((path, kind))
+113.                     else:
+114.                         exact_paths[kind] = self.yaml_path_resolvers[path, kind]
+115.         else:
+116.             for path, kind in self.yaml_path_resolvers:
+117.                 if not path:
+118.                     exact_paths[kind] = self.yaml_path_resolvers[path, kind]
+119.                 else:
+120.                     prefix_paths.append((path, kind))
+121.         self.resolver_exact_paths.append(exact_paths)
+122.         self.resolver_prefix_paths.append(prefix_paths)
+123. 
+124.     def ascend_resolver(self):
+125.         if not self.yaml_path_resolvers:
+126.             return
+127.         self.resolver_exact_paths.pop()
+128.         self.resolver_prefix_paths.pop()
+129. 
+130.     def check_resolver_prefix(self, depth, path, kind,
+131.             current_node, current_index):
+132.         node_check, index_check = path[depth-1]
+133.         if isinstance(node_check, str):
+134.             if current_node.tag != node_check:
+135.                 return
+136.         elif node_check is not None:
+137.             if not isinstance(current_node, node_check):
+138.                 return
+139.         if index_check is True and current_index is not None:
+140.             return
+141.         if (index_check is False or index_check is None)    \
+142.                 and current_index is None:
+143.             return
+144.         if isinstance(index_check, str):
+145.             if not (isinstance(current_index, ScalarNode)
+146.                     and index_check == current_index.value):
+147.                 return
+148.         elif isinstance(index_check, int) and not isinstance(index_check, bool):
+149.             if index_check != current_index:
+150.                 return
+151.         return True
+152. 
+153.     def resolve(self, kind, value, implicit):
+154.         if kind is ScalarNode and implicit[0]:
+155.             if value == '':
+156.                 resolvers = self.yaml_implicit_resolvers.get('', [])
+157.             else:
+158.                 resolvers = self.yaml_implicit_resolvers.get(value[0], [])
+159.             wildcard_resolvers = self.yaml_implicit_resolvers.get(None, [])
+160.             for tag, regexp in resolvers + wildcard_resolvers:
+161.                 if regexp.match(value):
+162.                     return tag
+163.             implicit = implicit[1]
+164.         if self.yaml_path_resolvers:
+165.             exact_paths = self.resolver_exact_paths[-1]
+166.             if kind in exact_paths:
+167.                 return exact_paths[kind]
+168.             if None in exact_paths:
+169.                 return exact_paths[None]
+170.         if kind is ScalarNode:
+171.             return self.DEFAULT_SCALAR_TAG
+172.         elif kind is SequenceNode:
+173.             return self.DEFAULT_SEQUENCE_TAG
+174.         elif kind is MappingNode:
+175.             return self.DEFAULT_MAPPING_TAG
+176. 
+177. class Resolver(BaseResolver):
+178.     pass
+179. 
+180. Resolver.add_implicit_resolver(
+181.         'tag:yaml.org,2002:bool',
+182.         IMPLICIT_BOOL_RE,
+183.         IMPLICIT_BOOL_FIRST)
+184. 
+185. Resolver.add_implicit_resolver(
+186.         'tag:yaml.org,2002:float',
+187.         IMPLICIT_FLOAT_RE,
+188.         IMPLICIT_FLOAT_FIRST)
+189. 
+190. Resolver.add_implicit_resolver(
+191.         'tag:yaml.org,2002:int',
+192.         IMPLICIT_INT_RE,
+193.         IMPLICIT_INT_FIRST)
+194. 
+195. Resolver.add_implicit_resolver(
+196.         'tag:yaml.org,2002:merge',
+197.         IMPLICIT_MERGE_RE,
+198.         IMPLICIT_MERGE_FIRST)
+199. 
+200. Resolver.add_implicit_resolver(
+201.         'tag:yaml.org,2002:null',
+202.         IMPLICIT_NULL_RE,
+203.         IMPLICIT_NULL_FIRST)
+204. 
+205. Resolver.add_implicit_resolver(
+206.         'tag:yaml.org,2002:timestamp',
+207.         IMPLICIT_TIMESTAMP_RE,
+208.         IMPLICIT_TIMESTAMP_FIRST)
+209. 
+210. Resolver.add_implicit_resolver(
+211.         'tag:yaml.org,2002:value',
+212.         IMPLICIT_VALUE_RE,
+213.         IMPLICIT_VALUE_FIRST)
+214. 
+215. # The following resolver is only for documentation purposes. It cannot work
+216. # because plain scalars cannot start with '!', '&', or '*'.
+217. Resolver.add_implicit_resolver(
+218.         'tag:yaml.org,2002:yaml',
+219.         IMPLICIT_YAML_RE,
+220.         IMPLICIT_YAML_FIRST)
+221. 
+222.
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 28s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_goldeneye_y17q6qpe/repo/lib/yaml/constructor.py.**
+
+/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_goldeneye_y17q6qpe/repo/lib/yaml/constructor.py (lines 1-260)
+
+<details>
+<summary>260 lines</summary>
+
+```
+1. 
+2. __all__ = [
+3.     'BaseConstructor',
+4.     'SafeConstructor',
+5.     'FullConstructor',
+6.     'UnsafeConstructor',
+7.     'Constructor',
+8.     'ConstructorError'
+9. ]
+10. 
+11. from .error import *
+12. from .nodes import *
+13. 
+14. import collections.abc, datetime, base64, binascii, re, sys, types
+15. 
+16. class ConstructorError(MarkedYAMLError):
+17.     pass
+18. 
+19. class BaseConstructor:
+20. 
+21.     yaml_constructors = {}
+22.     yaml_multi_constructors = {}
+23. 
+24.     def __init__(self):
+25.         self.constructed_objects = {}
+26.         self.recursive_objects = {}
+27.         self.state_generators = []
+28.         self.deep_construct = False
+29. 
+30.     def check_data(self):
+31.         # If there are more documents available?
+32.         return self.check_node()
+33. 
+34.     def check_state_key(self, key):
+35.         """Block special attributes/methods from being set in a newly created
+36.         object, to prevent user-controlled methods from being called during
+37.         deserialization"""
+38.         if self.get_state_keys_blacklist_regexp().match(key):
+39.             raise ConstructorError(None, None,
+40.                 "blacklisted key '%s' in instance state found" % (key,), None)
+41. 
+42.     def get_data(self):
+43.         # Construct and return the next document.
+44.         if self.check_node():
+45.             return self.construct_document(self.get_node())
+46. 
+47.     def get_single_data(self):
+48.         # Ensure that the stream contains a single document and construct it.
+49.         node = self.get_single_node()
+50.         if node is not None:
+51.             return self.construct_document(node)
+52.         return None
+53. 
+54.     def construct_document(self, node):
+55.         data = self.construct_object(node)
+56.         while self.state_generators:
+57.             state_generators = self.state_generators
+58.             self.state_generators = []
+59.             for generator in state_generators:
+60.                 for dummy in generator:
+61.                     pass
+62.         self.constructed_objects = {}
+63.         self.recursive_objects = {}
+64.         self.deep_construct = False
+65.         return data
+66. 
+67.     def construct_object(self, node, deep=False):
+68.         if node in self.constructed_objects:
+69.             return self.constructed_objects[node]
+70.         if deep:
+71.             old_deep = self.deep_construct
+72.             self.deep_construct = True
+73.         if node in self.recursive_objects:
+74.             raise ConstructorError(None, None,
+75.                     "found unconstructable recursive node", node.start_mark)
+76.         self.recursive_objects[node] = None
+77.         constructor = None
+78.         tag_suffix = None
+79.         if node.tag in self.yaml_constructors:
+80.             constructor = self.yaml_constructors[node.tag]
+81.         else:
+82.             for tag_prefix in self.yaml_multi_constructors:
+83.                 if tag_prefix is not None and node.tag.startswith(tag_prefix):
+84.                     tag_suffix = node.tag[len(tag_prefix):]
+85.                     constructor = self.yaml_multi_constructors[tag_prefix]
+86.                     break
+87.             else:
+88.                 if None in self.yaml_multi_constructors:
+89.                     tag_suffix = node.tag
+90.                     constructor = self.yaml_multi_constructors[None]
+91.                 elif None in self.yaml_constructors:
+92.                     constructor = self.yaml_constructors[None]
+93.                 elif isinstance(node, ScalarNode):
+94.                     constructor = self.__class__.construct_scalar
+95.                 elif isinstance(node, SequenceNode):
+96.                     constructor = self.__class__.construct_sequence
+97.                 elif isinstance(node, MappingNode):
+98.                     constructor = self.__class__.construct_mapping
+99.         if tag_suffix is None:
+100.             data = constructor(self, node)
+101.         else:
+102.             data = constructor(self, tag_suffix, node)
+103.         if isinstance(data, types.GeneratorType):
+104.             generator = data
+105.             data = next(generator)
+106.             if self.deep_construct:
+107.                 for dummy in generator:
+108.                     pass
+109.             else:
+110.                 self.state_generators.append(generator)
+111.         self.constructed_objects[node] = data
+112.         del self.recursive_objects[node]
+113.         if deep:
+114.             self.deep_construct = old_deep
+115.         return data
+116. 
+117.     def construct_scalar(self, node):
+118.         if not isinstance(node, ScalarNode):
+119.             raise ConstructorError(None, None,
+120.                     "expected a scalar node, but found %s" % node.id,
+121.                     node.start_mark)
+122.         return node.value
+123. 
+124.     def construct_sequence(self, node, deep=False):
+125.         if not isinstance(node, SequenceNode):
+126.             raise ConstructorError(None, None,
+127.                     "expected a sequence node, but found %s" % node.id,
+128.                     node.start_mark)
+129.         return [self.construct_object(child, deep=deep)
+130.                 for child in node.value]
+131. 
+132.     def construct_mapping(self, node, deep=False):
+133.         if not isinstance(node, MappingNode):
+134.             raise ConstructorError(None, None,
+135.                     "expected a mapping node, but found %s" % node.id,
+136.                     node.start_mark)
+137.         mapping = {}
+138.         for key_node, value_node in node.value:
+139.             key = self.construct_object(key_node, deep=deep)
+140.             if not isinstance(key, collections.abc.Hashable):
+141.                 raise ConstructorError("while constructing a mapping", node.start_mark,
+142.                         "found unhashable key", key_node.start_mark)
+143.             value = self.construct_object(value_node, deep=deep)
+144.             mapping[key] = value
+145.         return mapping
+146. 
+147.     def construct_pairs(self, node, deep=False):
+148.         if not isinstance(node, MappingNode):
+149.             raise ConstructorError(None, None,
+150.                     "expected a mapping node, but found %s" % node.id,
+151.                     node.start_mark)
+152.         pairs = []
+153.         for key_node, value_node in node.value:
+154.             key = self.construct_object(key_node, deep=deep)
+155.             value = self.construct_object(value_node, deep=deep)
+156.             pairs.append((key, value))
+157.         return pairs
+158. 
+159.     @classmethod
+160.     def add_constructor(cls, tag, constructor):
+161.         if not 'yaml_constructors' in cls.__dict__:
+162.             cls.yaml_constructors = cls.yaml_constructors.copy()
+163.         cls.yaml_constructors[tag] = constructor
+164. 
+165.     @classmethod
+166.     def add_multi_constructor(cls, tag_prefix, multi_constructor):
+167.         if not 'yaml_multi_constructors' in cls.__dict__:
+168.             cls.yaml_multi_constructors = cls.yaml_multi_constructors.copy()
+169.         cls.yaml_multi_constructors[tag_prefix] = multi_constructor
+170. 
+171. class SafeConstructor(BaseConstructor):
+172. 
+173.     def construct_scalar(self, node):
+174.         if isinstance(node, MappingNode):
+175.             for key_node, value_node in node.value:
+176.                 if key_node.tag == 'tag:yaml.org,2002:value':
+177.                     return self.construct_scalar(value_node)
+178.         return super().construct_scalar(node)
+179. 
+180.     def flatten_mapping(self, node):
+181.         merge = []
+182.         index = 0
+183.         while index < len(node.value):
+184.             key_node, value_node = node.value[index]
+185.             if key_node.tag == 'tag:yaml.org,2002:merge':
+186.                 del node.value[index]
+187.                 if isinstance(value_node, MappingNode):
+188.                     self.flatten_mapping(value_node)
+189.                     merge.extend(value_node.value)
+190.                 elif isinstance(value_node, SequenceNode):
+191.                     submerge = []
+192.                     for subnode in value_node.value:
+193.                         if not isinstance(subnode, MappingNode):
+194.                             raise ConstructorError("while constructing a mapping",
+195.                                     node.start_mark,
+196.                                     "expected a mapping for merging, but found %s"
+197.                                     % subnode.id, subnode.start_mark)
+198.                         self.flatten_mapping(subnode)
+199.                         submerge.append(subnode.value)
+200.                     submerge.reverse()
+201.                     for value in submerge:
+202.                         merge.extend(value)
+203.                 else:
+204.                     raise ConstructorError("while constructing a mapping", node.start_mark,
+205.                             "expected a mapping or list of mappings for merging, but found %s"
+206.                             % value_node.id, value_node.start_mark)
+207.             elif key_node.tag == 'tag:yaml.org,2002:value':
+208.                 key_node.tag = 'tag:yaml.org,2002:str'
+209.                 index += 1
+210.             else:
+211.                 index += 1
+212.         if merge:
+213.             node.value = merge + node.value
+214. 
+215.     def construct_mapping(self, node, deep=False):
+216.         if isinstance(node, MappingNode):
+217.             self.flatten_mapping(node)
+218.         return super().construct_mapping(node, deep=deep)
+219. 
+220.     def construct_yaml_null(self, node):
+221.         self.construct_scalar(node)
+222.         return None
+223. 
+224.     bool_values = {
+225.         'yes':      True,
+226.         'no':       False,
+227.         'true':     True,
+228.         'false':    False,
+229.         'on':       True,
+230.         'off':      False,
+231.     }
+232. 
+233.     def construct_yaml_bool(self, node):
+234.         value = self.construct_scalar(node)
+235.         return self.bool_values[value.lower()]
+236. 
+237.     def construct_yaml_int(self, node):
+238.         value = self.construct_scalar(node)
+239.         value = value.replace('_', '')
+240.         sign = +1
+241.         if value[0] == '-':
+242.             sign = -1
+243.         if value[0] in '+-':
+244.             value = value[1:]
+245.         if value == '0':
+246.             return 0
+247.         elif value.startswith('0b'):
+248.             return sign*int(value[2:], 2)
+249.         elif value.startswith('0x'):
+250.             return sign*int(value[2:], 16)
+251.         elif value[0] == '0':
+252.             return sign*int(value, 8)
+253.         elif ':' in value:
+254.             digits = [int(part) for part in value.split(':')]
+255.             digits.reverse()
+256.             base = 1
+257.             value = 0
+258.             for digit in digits:
+259.                 value += digit*base
+260.                 base *= 60
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 28s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_goldeneye_y17q6qpe/repo/lib/yaml/scanner.py.**
+
+/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_goldeneye_y17q6qpe/repo/lib/yaml/scanner.py (lines 1-360)
+
+<details>
+<summary>360 lines</summary>
+
+```
+1. 
+2. # Scanner produces tokens of the following types:
+3. # STREAM-START
+4. # STREAM-END
+5. # DIRECTIVE(name, value)
+6. # DOCUMENT-START
+7. # DOCUMENT-END
+8. # BLOCK-SEQUENCE-START
+9. # BLOCK-MAPPING-START
+10. # BLOCK-END
+11. # FLOW-SEQUENCE-START
+12. # FLOW-MAPPING-START
+13. # FLOW-SEQUENCE-END
+14. # FLOW-MAPPING-END
+15. # BLOCK-ENTRY
+16. # FLOW-ENTRY
+17. # KEY
+18. # VALUE
+19. # ALIAS(value)
+20. # ANCHOR(value)
+21. # TAG(value)
+22. # SCALAR(value, plain, style)
+23. #
+24. # Read comments in the Scanner code for more details.
+25. #
+26. 
+27. __all__ = ['Scanner', 'ScannerError']
+28. 
+29. from .error import MarkedYAMLError
+30. from .tokens import *
+31. 
+32. class ScannerError(MarkedYAMLError):
+33.     pass
+34. 
+35. class SimpleKey:
+36.     # See below simple keys treatment.
+37. 
+38.     def __init__(self, token_number, required, index, line, column, mark):
+39.         self.token_number = token_number
+40.         self.required = required
+41.         self.index = index
+42.         self.line = line
+43.         self.column = column
+44.         self.mark = mark
+45. 
+46. class Scanner:
+47. 
+48.     def __init__(self):
+49.         """Initialize the scanner."""
+50.         # It is assumed that Scanner and Reader will have a common descendant.
+51.         # Reader do the dirty work of checking for BOM and converting the
+52.         # input data to Unicode. It also adds NUL to the end.
+53.         #
+54.         # Reader supports the following methods
+55.         #   self.peek(i=0)       # peek the next i-th character
+56.         #   self.prefix(l=1)     # peek the next l characters
+57.         #   self.forward(l=1)    # read the next l characters and move the pointer.
+58. 
+59.         # Had we reached the end of the stream?
+60.         self.done = False
+61. 
+62.         # The number of unclosed '{' and '['. `flow_level == 0` means block
+63.         # context.
+64.         self.flow_level = 0
+65. 
+66.         # List of processed tokens that are not yet emitted.
+67.         self.tokens = []
+68. 
+69.         # Add the STREAM-START token.
+70.         self.fetch_stream_start()
+71. 
+72.         # Number of tokens that were emitted through the `get_token` method.
+73.         self.tokens_taken = 0
+74. 
+75.         # The current indentation level.
+76.         self.indent = -1
+77. 
+78.         # Past indentation levels.
+79.         self.indents = []
+80. 
+81.         # Variables related to simple keys treatment.
+82. 
+83.         # A simple key is a key that is not denoted by the '?' indicator.
+84.         # Example of simple keys:
+85.         #   ---
+86.         #   block simple key: value
+87.         #   ? not a simple key:
+88.         #   : { flow simple key: value }
+89.         # We emit the KEY token before all keys, so when we find a potential
+90.         # simple key, we try to locate the corresponding ':' indicator.
+91.         # Simple keys should be limited to a single line and 1024 characters.
+92. 
+93.         # Can a simple key start at the current position? A simple key may
+94.         # start:
+95.         # - at the beginning of the line, not counting indentation spaces
+96.         #       (in block context),
+97.         # - after '{', '[', ',' (in the flow context),
+98.         # - after '?', ':', '-' (in the block context).
+99.         # In the block context, this flag also signifies if a block collection
+100.         # may start at the current position.
+101.         self.allow_simple_key = True
+102. 
+103.         # Keep track of possible simple keys. This is a dictionary. The key
+104.         # is `flow_level`; there can be no more that one possible simple key
+105.         # for each level. The value is a SimpleKey record:
+106.         #   (token_number, required, index, line, column, mark)
+107.         # A simple key may start with ALIAS, ANCHOR, TAG, SCALAR(flow),
+108.         # '[', or '{' tokens.
+109.         self.possible_simple_keys = {}
+110. 
+111.     # Public methods.
+112. 
+113.     def check_token(self, *choices):
+114.         # Check if the next token is one of the given types.
+115.         while self.need_more_tokens():
+116.             self.fetch_more_tokens()
+117.         if self.tokens:
+118.             if not choices:
+119.                 return True
+120.             for choice in choices:
+121.                 if isinstance(self.tokens[0], choice):
+122.                     return True
+123.         return False
+124. 
+125.     def peek_token(self):
+126.         # Return the next token, but do not delete if from the queue.
+127.         # Return None if no more tokens.
+128.         while self.need_more_tokens():
+129.             self.fetch_more_tokens()
+130.         if self.tokens:
+131.             return self.tokens[0]
+132.         else:
+133.             return None
+134. 
+135.     def get_token(self):
+136.         # Return the next token.
+137.         while self.need_more_tokens():
+138.             self.fetch_more_tokens()
+139.         if self.tokens:
+140.             self.tokens_taken += 1
+141.             return self.tokens.pop(0)
+142. 
+143.     # Private methods.
+144. 
+145.     def need_more_tokens(self):
+146.         if self.done:
+147.             return False
+148.         if not self.tokens:
+149.             return True
+150.         # The current token may be a potential simple key, so we
+151.         # need to look further.
+152.         self.stale_possible_simple_keys()
+153.         if self.next_possible_simple_key() == self.tokens_taken:
+154.             return True
+155. 
+156.     def fetch_more_tokens(self):
+157. 
+158.         # Eat whitespaces and comments until we reach the next token.
+159.         self.scan_to_next_token()
+160. 
+161.         # Remove obsolete possible simple keys.
+162.         self.stale_possible_simple_keys()
+163. 
+164.         # Compare the current indentation and column. It may add some tokens
+165.         # and decrease the current indentation level.
+166.         self.unwind_indent(self.column)
+167. 
+168.         # Peek the next character.
+169.         ch = self.peek()
+170. 
+171.         # Is it the end of stream?
+172.         if ch == '\0':
+173.             return self.fetch_stream_end()
+174. 
+175.         # Is it a directive?
+176.         if ch == '%' and self.check_directive():
+177.             return self.fetch_directive()
+178. 
+179.         # Is it the document start?
+180.         if ch == '-' and self.check_document_start():
+181.             return self.fetch_document_start()
+182. 
+183.         # Is it the document end?
+184.         if ch == '.' and self.check_document_end():
+185.             return self.fetch_document_end()
+186. 
+187.         # TODO: support for BOM within a stream.
+188.         #if ch == '\uFEFF':
+189.         #    return self.fetch_bom()    <-- issue BOMToken
+190. 
+191.         # Note: the order of the following checks is NOT significant.
+192. 
+193.         # Is it the flow sequence start indicator?
+194.         if ch == '[':
+195.             return self.fetch_flow_sequence_start()
+196. 
+197.         # Is it the flow mapping start indicator?
+198.         if ch == '{':
+199.             return self.fetch_flow_mapping_start()
+200. 
+201.         # Is it the flow sequence end indicator?
+202.         if ch == ']':
+203.             return self.fetch_flow_sequence_end()
+204. 
+205.         # Is it the flow mapping end indicator?
+206.         if ch == '}':
+207.             return self.fetch_flow_mapping_end()
+208. 
+209.         # Is it the flow entry indicator?
+210.         if ch == ',':
+211.             return self.fetch_flow_entry()
+212. 
+213.         # Is it the block entry indicator?
+214.         if ch == '-' and self.check_block_entry():
+215.             return self.fetch_block_entry()
+216. 
+217.         # Is it the key indicator?
+218.         if ch == '?' and self.check_key():
+219.             return self.fetch_key()
+220. 
+221.         # Is it the value indicator?
+222.         if ch == ':' and self.check_value():
+223.             return self.fetch_value()
+224. 
+225.         # Is it an alias?
+226.         if ch == '*':
+227.             return self.fetch_alias()
+228. 
+229.         # Is it an anchor?
+230.         if ch == '&':
+231.             return self.fetch_anchor()
+232. 
+233.         # Is it a tag?
+234.         if ch == '!':
+235.             return self.fetch_tag()
+236. 
+237.         # Is it a literal scalar?
+238.         if ch == '|' and not self.flow_level:
+239.             return self.fetch_literal()
+240. 
+241.         # Is it a folded scalar?
+242.         if ch == '>' and not self.flow_level:
+243.             return self.fetch_folded()
+244. 
+245.         # Is it a single quoted scalar?
+246.         if ch == '\'':
+247.             return self.fetch_single()
+248. 
+249.         # Is it a double quoted scalar?
+250.         if ch == '\"':
+251.             return self.fetch_double()
+252. 
+253.         # It must be a plain scalar then.
+254.         if self.check_plain():
+255.             return self.fetch_plain()
+256. 
+257.         # No? It's an error. Let's produce a nice error message.
+258.         raise ScannerError("while scanning for the next token", None,
+259.                 "found character %r that cannot start any token" % ch,
+260.                 self.get_mark())
+261. 
+262.     # Simple keys treatment.
+263. 
+264.     def next_possible_simple_key(self):
+265.         # Return the number of the nearest possible simple key. Actually we
+266.         # don't need to loop through the whole dictionary. We may replace it
+267.         # with the following code:
+268.         #   if not self.possible_simple_keys:
+269.         #       return None
+270.         #   return self.possible_simple_keys[
+271.         #           min(self.possible_simple_keys.keys())].token_number
+272.         min_token_number = None
+273.         for level in self.possible_simple_keys:
+274.             key = self.possible_simple_keys[level]
+275.             if min_token_number is None or key.token_number < min_token_number:
+276.                 min_token_number = key.token_number
+277.         return min_token_number
+278. 
+279.     def stale_possible_simple_keys(self):
+280.         # Remove entries that are no longer possible simple keys. According to
+281.         # the YAML specification, simple keys
+282.         # - should be limited to a single line,
+283.         # - should be no longer than 1024 characters.
+284.         # Disabling this procedure will allow simple keys of any length and
+285.         # height (may cause problems if indentation is broken though).
+286.         for level in list(self.possible_simple_keys):
+287.             key = self.possible_simple_keys[level]
+288.             if key.line != self.line  \
+289.                     or self.index-key.index > 1024:
+290.                 if key.required:
+291.                     raise ScannerError("while scanning a simple key", key.mark,
+292.                             "could not find expected ':'", self.get_mark())
+293.                 del self.possible_simple_keys[level]
+294. 
+295.     def save_possible_simple_key(self):
+296.         # The next token may start a simple key. We check if it's possible
+297.         # and save its position. This function is called for
+298.         #   ALIAS, ANCHOR, TAG, SCALAR(flow), '[', and '{'.
+299. 
+300.         # Check if a simple key is required at the current position.
+301.         required = not self.flow_level and self.indent == self.column
+302. 
+303.         # The next token might be a simple key. Let's save it's number and
+304.         # position.
+305.         if self.allow_simple_key:
+306.             self.remove_possible_simple_key()
+307.             token_number = self.tokens_taken+len(self.tokens)
+308.             key = SimpleKey(token_number, required,
+309.                     self.index, self.line, self.column, self.get_mark())
+310.             self.possible_simple_keys[self.flow_level] = key
+311. 
+312.     def remove_possible_simple_key(self):
+313.         # Remove the saved possible key position at the current flow level.
+314.         if self.flow_level in self.possible_simple_keys:
+315.             key = self.possible_simple_keys[self.flow_level]
+316.             
+317.             if key.required:
+318.                 raise ScannerError("while scanning a simple key", key.mark,
+319.                         "could not find expected ':'", self.get_mark())
+320. 
+321.             del self.possible_simple_keys[self.flow_level]
+322. 
+323.     # Indentation functions.
+324. 
+325.     def unwind_indent(self, column):
+326. 
+327.         ## In flow context, tokens should respect indentation.
+328.         ## Actually the condition should be `self.indent >= column` according to
+329.         ## the spec. But this condition will prohibit intuitively correct
+330.         ## constructions such as
+331.         ## key : {
+332.         ## }
+333.         #if self.flow_level and self.indent > column:
+334.         #    raise ScannerError(None, None,
+335.         #            "invalid indentation or unclosed '[' or '{'",
+336.         #            self.get_mark())
+337. 
+338.         # In the flow context, indentation is ignored. We make the scanner less
+339.         # restrictive then specification requires.
+340.         if self.flow_level:
+341.             return
+342. 
+343.         # In block context, we may need to issue the BLOCK-END tokens.
+344.         while self.indent > column:
+345.             mark = self.get_mark()
+346.             self.indent = self.indents.pop()
+347.             self.tokens.append(BlockEndToken(mark, mark))
+348. 
+349.     def add_indent(self, column):
+350.         # Check if we need to increase indentation.
+351.         if self.indent < column:
+352.             self.indents.append(self.indent)
+353.             self.indent = column
+354.             return True
+355.         return False
+356. 
+357.     # Fetchers.
+358. 
+359.     def fetch_stream_start(self):
+360.         # We always add STREAM-START as the first token and STREAM-END as the
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 29s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_goldeneye_y17q6qpe/repo/lib/yaml/parser.py.**
+
+/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_goldeneye_y17q6qpe/repo/lib/yaml/parser.py (lines 1-360)
+
+<details>
+<summary>360 lines</summary>
+
+```
+1. 
+2. # The following YAML grammar is LL(1) and is parsed by a recursive descent
+3. # parser.
+4. #
+5. # stream            ::= STREAM-START implicit_document? explicit_document* STREAM-END
+6. # implicit_document ::= block_node DOCUMENT-END*
+7. # explicit_document ::= DIRECTIVE* DOCUMENT-START block_node? DOCUMENT-END*
+8. # block_node_or_indentless_sequence ::=
+9. #                       ALIAS
+10. #                       | properties (block_content | indentless_block_sequence)?
+11. #                       | block_content
+12. #                       | indentless_block_sequence
+13. # block_node        ::= ALIAS
+14. #                       | properties block_content?
+15. #                       | block_content
+16. # flow_node         ::= ALIAS
+17. #                       | properties flow_content?
+18. #                       | flow_content
+19. # properties        ::= TAG ANCHOR? | ANCHOR TAG?
+20. # block_content     ::= block_collection | flow_collection | SCALAR
+21. # flow_content      ::= flow_collection | SCALAR
+22. # block_collection  ::= block_sequence | block_mapping
+23. # flow_collection   ::= flow_sequence | flow_mapping
+24. # block_sequence    ::= BLOCK-SEQUENCE-START (BLOCK-ENTRY block_node?)* BLOCK-END
+25. # indentless_sequence   ::= (BLOCK-ENTRY block_node?)+
+26. # block_mapping     ::= BLOCK-MAPPING_START
+27. #                       ((KEY block_node_or_indentless_sequence?)?
+28. #                       (VALUE block_node_or_indentless_sequence?)?)*
+29. #                       BLOCK-END
+30. # flow_sequence     ::= FLOW-SEQUENCE-START
+31. #                       (flow_sequence_entry FLOW-ENTRY)*
+32. #                       flow_sequence_entry?
+33. #                       FLOW-SEQUENCE-END
+34. # flow_sequence_entry   ::= flow_node | KEY flow_node? (VALUE flow_node?)?
+35. # flow_mapping      ::= FLOW-MAPPING-START
+36. #                       (flow_mapping_entry FLOW-ENTRY)*
+37. #                       flow_mapping_entry?
+38. #                       FLOW-MAPPING-END
+39. # flow_mapping_entry    ::= flow_node | KEY flow_node? (VALUE flow_node?)?
+40. #
+41. # FIRST sets:
+42. #
+43. # stream: { STREAM-START }
+44. # explicit_document: { DIRECTIVE DOCUMENT-START }
+45. # implicit_document: FIRST(block_node)
+46. # block_node: { ALIAS TAG ANCHOR SCALAR BLOCK-SEQUENCE-START BLOCK-MAPPING-START FLOW-SEQUENCE-START FLOW-MAPPING-START }
+47. # flow_node: { ALIAS ANCHOR TAG SCALAR FLOW-SEQUENCE-START FLOW-MAPPING-START }
+48. # block_content: { BLOCK-SEQUENCE-START BLOCK-MAPPING-START FLOW-SEQUENCE-START FLOW-MAPPING-START SCALAR }
+49. # flow_content: { FLOW-SEQUENCE-START FLOW-MAPPING-START SCALAR }
+50. # block_collection: { BLOCK-SEQUENCE-START BLOCK-MAPPING-START }
+51. # flow_collection: { FLOW-SEQUENCE-START FLOW-MAPPING-START }
+52. # block_sequence: { BLOCK-SEQUENCE-START }
+53. # block_mapping: { BLOCK-MAPPING-START }
+54. # block_node_or_indentless_sequence: { ALIAS ANCHOR TAG SCALAR BLOCK-SEQUENCE-START BLOCK-MAPPING-START FLOW-SEQUENCE-START FLOW-MAPPING-START BLOCK-ENTRY }
+55. # indentless_sequence: { ENTRY }
+56. # flow_collection: { FLOW-SEQUENCE-START FLOW-MAPPING-START }
+57. # flow_sequence: { FLOW-SEQUENCE-START }
+58. # flow_mapping: { FLOW-MAPPING-START }
+59. # flow_sequence_entry: { ALIAS ANCHOR TAG SCALAR FLOW-SEQUENCE-START FLOW-MAPPING-START KEY }
+60. # flow_mapping_entry: { ALIAS ANCHOR TAG SCALAR FLOW-SEQUENCE-START FLOW-MAPPING-START KEY }
+61. 
+62. __all__ = ['Parser', 'ParserError']
+63. 
+64. from .error import MarkedYAMLError
+65. from .tokens import *
+66. from .events import *
+67. from .scanner import *
+68. 
+69. class ParserError(MarkedYAMLError):
+70.     pass
+71. 
+72. class Parser:
+73.     # Since writing a recursive-descendant parser is a straightforward task, we
+74.     # do not give many comments here.
+75. 
+76.     DEFAULT_TAGS = {
+77.         '!':   '!',
+78.         '!!':  'tag:yaml.org,2002:',
+79.     }
+80. 
+81.     def __init__(self):
+82.         self.current_event = None
+83.         self.yaml_version = None
+84.         self.tag_handles = {}
+85.         self.states = []
+86.         self.marks = []
+87.         self.state = self.parse_stream_start
+88. 
+89.     def dispose(self):
+90.         # Reset the state attributes (to clear self-references)
+91.         self.states = []
+92.         self.state = None
+93. 
+94.     def check_event(self, *choices):
+95.         # Check the type of the next event.
+96.         if self.current_event is None:
+97.             if self.state:
+98.                 self.current_event = self.state()
+99.         if self.current_event is not None:
+100.             if not choices:
+101.                 return True
+102.             for choice in choices:
+103.                 if isinstance(self.current_event, choice):
+104.                     return True
+105.         return False
+106. 
+107.     def peek_event(self):
+108.         # Get the next event.
+109.         if self.current_event is None:
+110.             if self.state:
+111.                 self.current_event = self.state()
+112.         return self.current_event
+113. 
+114.     def get_event(self):
+115.         # Get the next event and proceed further.
+116.         if self.current_event is None:
+117.             if self.state:
+118.                 self.current_event = self.state()
+119.         value = self.current_event
+120.         self.current_event = None
+121.         return value
+122. 
+123.     # stream    ::= STREAM-START implicit_document? explicit_document* STREAM-END
+124.     # implicit_document ::= block_node DOCUMENT-END*
+125.     # explicit_document ::= DIRECTIVE* DOCUMENT-START block_node? DOCUMENT-END*
+126. 
+127.     def parse_stream_start(self):
+128. 
+129.         # Parse the stream start.
+130.         token = self.get_token()
+131.         event = StreamStartEvent(token.start_mark, token.end_mark,
+132.                 encoding=token.encoding)
+133. 
+134.         # Prepare the next state.
+135.         self.state = self.parse_implicit_document_start
+136. 
+137.         return event
+138. 
+139.     def parse_implicit_document_start(self):
+140. 
+141.         # Parse an implicit document.
+142.         if not self.check_token(DirectiveToken, DocumentStartToken,
+143.                 StreamEndToken):
+144.             self.tag_handles = self.DEFAULT_TAGS
+145.             token = self.peek_token()
+146.             start_mark = end_mark = token.start_mark
+147.             event = DocumentStartEvent(start_mark, end_mark,
+148.                     explicit=False)
+149. 
+150.             # Prepare the next state.
+151.             self.states.append(self.parse_document_end)
+152.             self.state = self.parse_block_node
+153. 
+154.             return event
+155. 
+156.         else:
+157.             return self.parse_document_start()
+158. 
+159.     def parse_document_start(self):
+160. 
+161.         # Parse any extra document end indicators.
+162.         while self.check_token(DocumentEndToken):
+163.             self.get_token()
+164. 
+165.         # Parse an explicit document.
+166.         if not self.check_token(StreamEndToken):
+167.             token = self.peek_token()
+168.             start_mark = token.start_mark
+169.             version, tags = self.process_directives()
+170.             if not self.check_token(DocumentStartToken):
+171.                 raise ParserError(None, None,
+172.                         "expected '<document start>', but found %r"
+173.                         % self.peek_token().id,
+174.                         self.peek_token().start_mark)
+175.             token = self.get_token()
+176.             end_mark = token.end_mark
+177.             event = DocumentStartEvent(start_mark, end_mark,
+178.                     explicit=True, version=version, tags=tags)
+179.             self.states.append(self.parse_document_end)
+180.             self.state = self.parse_document_content
+181.         else:
+182.             # Parse the end of the stream.
+183.             token = self.get_token()
+184.             event = StreamEndEvent(token.start_mark, token.end_mark)
+185.             assert not self.states
+186.             assert not self.marks
+187.             self.state = None
+188.         return event
+189. 
+190.     def parse_document_end(self):
+191. 
+192.         # Parse the document end.
+193.         token = self.peek_token()
+194.         start_mark = end_mark = token.start_mark
+195.         explicit = False
+196.         if self.check_token(DocumentEndToken):
+197.             token = self.get_token()
+198.             end_mark = token.end_mark
+199.             explicit = True
+200.         event = DocumentEndEvent(start_mark, end_mark,
+201.                 explicit=explicit)
+202. 
+203.         # Prepare the next state.
+204.         self.state = self.parse_document_start
+205. 
+206.         return event
+207. 
+208.     def parse_document_content(self):
+209.         if self.check_token(DirectiveToken,
+210.                 DocumentStartToken, DocumentEndToken, StreamEndToken):
+211.             event = self.process_empty_scalar(self.peek_token().start_mark)
+212.             self.state = self.states.pop()
+213.             return event
+214.         else:
+215.             return self.parse_block_node()
+216. 
+217.     def process_directives(self):
+218.         self.yaml_version = None
+219.         self.tag_handles = {}
+220.         while self.check_token(DirectiveToken):
+221.             token = self.get_token()
+222.             if token.name == 'YAML':
+223.                 if self.yaml_version is not None:
+224.                     raise ParserError(None, None,
+225.                             "found duplicate YAML directive", token.start_mark)
+226.                 major, minor = token.value
+227.                 if major != 1:
+228.                     raise ParserError(None, None,
+229.                             "found incompatible YAML document (version 1.* is required)",
+230.                             token.start_mark)
+231.                 self.yaml_version = token.value
+232.             elif token.name == 'TAG':
+233.                 handle, prefix = token.value
+234.                 if handle in self.tag_handles:
+235.                     raise ParserError(None, None,
+236.                             "duplicate tag handle %r" % handle,
+237.                             token.start_mark)
+238.                 self.tag_handles[handle] = prefix
+239.         if self.tag_handles:
+240.             value = self.yaml_version, self.tag_handles.copy()
+241.         else:
+242.             value = self.yaml_version, None
+243.         for key in self.DEFAULT_TAGS:
+244.             if key not in self.tag_handles:
+245.                 self.tag_handles[key] = self.DEFAULT_TAGS[key]
+246.         return value
+247. 
+248.     # block_node_or_indentless_sequence ::= ALIAS
+249.     #               | properties (block_content | indentless_block_sequence)?
+250.     #               | block_content
+251.     #               | indentless_block_sequence
+252.     # block_node    ::= ALIAS
+253.     #                   | properties block_content?
+254.     #                   | block_content
+255.     # flow_node     ::= ALIAS
+256.     #                   | properties flow_content?
+257.     #                   | flow_content
+258.     # properties    ::= TAG ANCHOR? | ANCHOR TAG?
+259.     # block_content     ::= block_collection | flow_collection | SCALAR
+260.     # flow_content      ::= flow_collection | SCALAR
+261.     # block_collection  ::= block_sequence | block_mapping
+262.     # flow_collection   ::= flow_sequence | flow_mapping
+263. 
+264.     def parse_block_node(self):
+265.         return self.parse_node(block=True)
+266. 
+267.     def parse_flow_node(self):
+268.         return self.parse_node()
+269. 
+270.     def parse_block_node_or_indentless_sequence(self):
+271.         return self.parse_node(block=True, indentless_sequence=True)
+272. 
+273.     def parse_node(self, block=False, indentless_sequence=False):
+274.         if self.check_token(AliasToken):
+275.             token = self.get_token()
+276.             event = AliasEvent(token.value, token.start_mark, token.end_mark)
+277.             self.state = self.states.pop()
+278.         else:
+279.             anchor = None
+280.             tag = None
+281.             start_mark = end_mark = tag_mark = None
+282.             if self.check_token(AnchorToken):
+283.                 token = self.get_token()
+284.                 start_mark = token.start_mark
+285.                 end_mark = token.end_mark
+286.                 anchor = token.value
+287.                 if self.check_token(TagToken):
+288.                     token = self.get_token()
+289.                     tag_mark = token.start_mark
+290.                     end_mark = token.end_mark
+291.                     tag = token.value
+292.             elif self.check_token(TagToken):
+293.                 token = self.get_token()
+294.                 start_mark = tag_mark = token.start_mark
+295.                 end_mark = token.end_mark
+296.                 tag = token.value
+297.                 if self.check_token(AnchorToken):
+298.                     token = self.get_token()
+299.                     end_mark = token.end_mark
+300.                     anchor = token.value
+301.             if tag is not None:
+302.                 handle, suffix = tag
+303.                 if handle is not None:
+304.                     if handle not in self.tag_handles:
+305.                         raise ParserError("while parsing a node", start_mark,
+306.                                 "found undefined tag handle %r" % handle,
+307.                                 tag_mark)
+308.                     tag = self.tag_handles[handle]+suffix
+309.                 else:
+310.                     tag = suffix
+311.             #if tag == '!':
+312.             #    raise ParserError("while parsing a node", start_mark,
+313.             #            "found non-specific tag '!'", tag_mark,
+314.             #            "Please check 'http://pyyaml.org/wiki/YAMLNonSpecificTag' and share your opinion.")
+315.             if start_mark is None:
+316.                 start_mark = end_mark = self.peek_token().start_mark
+317.             event = None
+318.             implicit = (tag is None or tag == '!')
+319.             if indentless_sequence and self.check_token(BlockEntryToken):
+320.                 end_mark = self.peek_token().end_mark
+321.                 event = SequenceStartEvent(anchor, tag, implicit,
+322.                         start_mark, end_mark)
+323.                 self.state = self.parse_indentless_sequence_entry
+324.             else:
+325.                 if self.check_token(ScalarToken):
+326.                     token = self.get_token()
+327.                     end_mark = token.end_mark
+328.                     if (token.plain and tag is None) or tag == '!':
+329.                         implicit = (True, False)
+330.                     elif tag is None:
+331.                         implicit = (False, True)
+332.                     else:
+333.                         implicit = (False, False)
+334.                     event = ScalarEvent(anchor, tag, implicit, token.value,
+335.                             start_mark, end_mark, style=token.style)
+336.                     self.state = self.states.pop()
+337.                 elif self.check_token(FlowSequenceStartToken):
+338.                     end_mark = self.peek_token().end_mark
+339.                     event = SequenceStartEvent(anchor, tag, implicit,
+340.                             start_mark, end_mark, flow_style=True)
+341.                     self.state = self.parse_flow_sequence_first_entry
+342.                 elif self.check_token(FlowMappingStartToken):
+343.                     end_mark = self.peek_token().end_mark
+344.                     event = MappingStartEvent(anchor, tag, implicit,
+345.                             start_mark, end_mark, flow_style=True)
+346.                     self.state = self.parse_flow_mapping_first_key
+347.                 elif block and self.check_token(BlockSequenceStartToken):
+348.                     end_mark = self.peek_token().start_mark
+349.                     event = SequenceStartEvent(anchor, tag, implicit,
+350.                             start_mark, end_mark, flow_style=False)
+351.                     self.state = self.parse_block_sequence_first_entry
+352.                 elif block and self.check_token(BlockMappingStartToken):
+353.                     end_mark = self.peek_token().start_mark
+354.                     event = MappingStartEvent(anchor, tag, implicit,
+355.                             start_mark, end_mark, flow_style=False)
+356.                     self.state = self.parse_block_mapping_first_key
+357.                 elif anchor is not None or tag is not None:
+358.                     # Empty scalars are allowed even if a tag or an anchor is
+359.                     # specified.
+360.                     event = ScalarEvent(anchor, tag, (implicit, False), '',
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 33s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_goldeneye_y17q6qpe/repo/lib/yaml/parser.py.**
+
+/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_goldeneye_y17q6qpe/repo/lib/yaml/parser.py (lines 360-620)
+
+<details>
+<summary>231 lines</summary>
+
+```
+360.                     event = ScalarEvent(anchor, tag, (implicit, False), '',
+361.                             start_mark, end_mark)
+362.                     self.state = self.states.pop()
+363.                 else:
+364.                     if block:
+365.                         node = 'block'
+366.                     else:
+367.                         node = 'flow'
+368.                     token = self.peek_token()
+369.                     raise ParserError("while parsing a %s node" % node, start_mark,
+370.                             "expected the node content, but found %r" % token.id,
+371.                             token.start_mark)
+372.         return event
+373. 
+374.     # block_sequence ::= BLOCK-SEQUENCE-START (BLOCK-ENTRY block_node?)* BLOCK-END
+375. 
+376.     def parse_block_sequence_first_entry(self):
+377.         token = self.get_token()
+378.         self.marks.append(token.start_mark)
+379.         return self.parse_block_sequence_entry()
+380. 
+381.     def parse_block_sequence_entry(self):
+382.         if self.check_token(BlockEntryToken):
+383.             token = self.get_token()
+384.             if not self.check_token(BlockEntryToken, BlockEndToken):
+385.                 self.states.append(self.parse_block_sequence_entry)
+386.                 return self.parse_block_node()
+387.             else:
+388.                 self.state = self.parse_block_sequence_entry
+389.                 return self.process_empty_scalar(token.end_mark)
+390.         if not self.check_token(BlockEndToken):
+391.             token = self.peek_token()
+392.             raise ParserError("while parsing a block collection", self.marks[-1],
+393.                     "expected <block end>, but found %r" % token.id, token.start_mark)
+394.         token = self.get_token()
+395.         event = SequenceEndEvent(token.start_mark, token.end_mark)
+396.         self.state = self.states.pop()
+397.         self.marks.pop()
+398.         return event
+399. 
+400.     # indentless_sequence ::= (BLOCK-ENTRY block_node?)+
+401. 
+402.     def parse_indentless_sequence_entry(self):
+403.         if self.check_token(BlockEntryToken):
+404.             token = self.get_token()
+405.             if not self.check_token(BlockEntryToken,
+406.                     KeyToken, ValueToken, BlockEndToken):
+407.                 self.states.append(self.parse_indentless_sequence_entry)
+408.                 return self.parse_block_node()
+409.             else:
+410.                 self.state = self.parse_indentless_sequence_entry
+411.                 return self.process_empty_scalar(token.end_mark)
+412.         token = self.peek_token()
+413.         event = SequenceEndEvent(token.start_mark, token.start_mark)
+414.         self.state = self.states.pop()
+415.         return event
+416. 
+417.     # block_mapping     ::= BLOCK-MAPPING_START
+418.     #                       ((KEY block_node_or_indentless_sequence?)?
+419.     #                       (VALUE block_node_or_indentless_sequence?)?)*
+420.     #                       BLOCK-END
+421. 
+422.     def parse_block_mapping_first_key(self):
+423.         token = self.get_token()
+424.         self.marks.append(token.start_mark)
+425.         return self.parse_block_mapping_key()
+426. 
+427.     def parse_block_mapping_key(self):
+428.         if self.check_token(KeyToken):
+429.             token = self.get_token()
+430.             if not self.check_token(KeyToken, ValueToken, BlockEndToken):
+431.                 self.states.append(self.parse_block_mapping_value)
+432.                 return self.parse_block_node_or_indentless_sequence()
+433.             else:
+434.                 self.state = self.parse_block_mapping_value
+435.                 return self.process_empty_scalar(token.end_mark)
+436.         if not self.check_token(BlockEndToken):
+437.             token = self.peek_token()
+438.             raise ParserError("while parsing a block mapping", self.marks[-1],
+439.                     "expected <block end>, but found %r" % token.id, token.start_mark)
+440.         token = self.get_token()
+441.         event = MappingEndEvent(token.start_mark, token.end_mark)
+442.         self.state = self.states.pop()
+443.         self.marks.pop()
+444.         return event
+445. 
+446.     def parse_block_mapping_value(self):
+447.         if self.check_token(ValueToken):
+448.             token = self.get_token()
+449.             if not self.check_token(KeyToken, ValueToken, BlockEndToken):
+450.                 self.states.append(self.parse_block_mapping_key)
+451.                 return self.parse_block_node_or_indentless_sequence()
+452.             else:
+453.                 self.state = self.parse_block_mapping_key
+454.                 return self.process_empty_scalar(token.end_mark)
+455.         else:
+456.             self.state = self.parse_block_mapping_key
+457.             token = self.peek_token()
+458.             return self.process_empty_scalar(token.start_mark)
+459. 
+460.     # flow_sequence     ::= FLOW-SEQUENCE-START
+461.     #                       (flow_sequence_entry FLOW-ENTRY)*
+462.     #                       flow_sequence_entry?
+463.     #                       FLOW-SEQUENCE-END
+464.     # flow_sequence_entry   ::= flow_node | KEY flow_node? (VALUE flow_node?)?
+465.     #
+466.     # Note that while production rules for both flow_sequence_entry and
+467.     # flow_mapping_entry are equal, their interpretations are different.
+468.     # For `flow_sequence_entry`, the part `KEY flow_node? (VALUE flow_node?)?`
+469.     # generate an inline mapping (set syntax).
+470. 
+471.     def parse_flow_sequence_first_entry(self):
+472.         token = self.get_token()
+473.         self.marks.append(token.start_mark)
+474.         return self.parse_flow_sequence_entry(first=True)
+475. 
+476.     def parse_flow_sequence_entry(self, first=False):
+477.         if not self.check_token(FlowSequenceEndToken):
+478.             if not first:
+479.                 if self.check_token(FlowEntryToken):
+480.                     self.get_token()
+481.                 else:
+482.                     token = self.peek_token()
+483.                     raise ParserError("while parsing a flow sequence", self.marks[-1],
+484.                             "expected ',' or ']', but got %r" % token.id, token.start_mark)
+485.             
+486.             if self.check_token(KeyToken):
+487.                 token = self.peek_token()
+488.                 event = MappingStartEvent(None, None, True,
+489.                         token.start_mark, token.end_mark,
+490.                         flow_style=True)
+491.                 self.state = self.parse_flow_sequence_entry_mapping_key
+492.                 return event
+493.             elif not self.check_token(FlowSequenceEndToken):
+494.                 self.states.append(self.parse_flow_sequence_entry)
+495.                 return self.parse_flow_node()
+496.         token = self.get_token()
+497.         event = SequenceEndEvent(token.start_mark, token.end_mark)
+498.         self.state = self.states.pop()
+499.         self.marks.pop()
+500.         return event
+501. 
+502.     def parse_flow_sequence_entry_mapping_key(self):
+503.         token = self.get_token()
+504.         if not self.check_token(ValueToken,
+505.                 FlowEntryToken, FlowSequenceEndToken):
+506.             self.states.append(self.parse_flow_sequence_entry_mapping_value)
+507.             return self.parse_flow_node()
+508.         else:
+509.             self.state = self.parse_flow_sequence_entry_mapping_value
+510.             return self.process_empty_scalar(token.end_mark)
+511. 
+512.     def parse_flow_sequence_entry_mapping_value(self):
+513.         if self.check_token(ValueToken):
+514.             token = self.get_token()
+515.             if not self.check_token(FlowEntryToken, FlowSequenceEndToken):
+516.                 self.states.append(self.parse_flow_sequence_entry_mapping_end)
+517.                 return self.parse_flow_node()
+518.             else:
+519.                 self.state = self.parse_flow_sequence_entry_mapping_end
+520.                 return self.process_empty_scalar(token.end_mark)
+521.         else:
+522.             self.state = self.parse_flow_sequence_entry_mapping_end
+523.             token = self.peek_token()
+524.             return self.process_empty_scalar(token.start_mark)
+525. 
+526.     def parse_flow_sequence_entry_mapping_end(self):
+527.         self.state = self.parse_flow_sequence_entry
+528.         token = self.peek_token()
+529.         return MappingEndEvent(token.start_mark, token.start_mark)
+530. 
+531.     # flow_mapping  ::= FLOW-MAPPING-START
+532.     #                   (flow_mapping_entry FLOW-ENTRY)*
+533.     #                   flow_mapping_entry?
+534.     #                   FLOW-MAPPING-END
+535.     # flow_mapping_entry    ::= flow_node | KEY flow_node? (VALUE flow_node?)?
+536. 
+537.     def parse_flow_mapping_first_key(self):
+538.         token = self.get_token()
+539.         self.marks.append(token.start_mark)
+540.         return self.parse_flow_mapping_key(first=True)
+541. 
+542.     def parse_flow_mapping_key(self, first=False):
+543.         if not self.check_token(FlowMappingEndToken):
+544.             if not first:
+545.                 if self.check_token(FlowEntryToken):
+546.                     self.get_token()
+547.                 else:
+548.                     token = self.peek_token()
+549.                     raise ParserError("while parsing a flow mapping", self.marks[-1],
+550.                             "expected ',' or '}', but got %r" % token.id, token.start_mark)
+551.             if self.check_token(KeyToken):
+552.                 token = self.get_token()
+553.                 if not self.check_token(ValueToken,
+554.                         FlowEntryToken, FlowMappingEndToken):
+555.                     self.states.append(self.parse_flow_mapping_value)
+556.                     return self.parse_flow_node()
+557.                 else:
+558.                     self.state = self.parse_flow_mapping_value
+559.                     return self.process_empty_scalar(token.end_mark)
+560.             elif not self.check_token(FlowMappingEndToken):
+561.                 self.states.append(self.parse_flow_mapping_empty_value)
+562.                 return self.parse_flow_node()
+563.         token = self.get_token()
+564.         event = MappingEndEvent(token.start_mark, token.end_mark)
+565.         self.state = self.states.pop()
+566.         self.marks.pop()
+567.         return event
+568. 
+569.     def parse_flow_mapping_value(self):
+570.         if self.check_token(ValueToken):
+571.             token = self.get_token()
+572.             if not self.check_token(FlowEntryToken, FlowMappingEndToken):
+573.                 self.states.append(self.parse_flow_mapping_key)
+574.                 return self.parse_flow_node()
+575.             else:
+576.                 self.state = self.parse_flow_mapping_key
+577.                 return self.process_empty_scalar(token.end_mark)
+578.         else:
+579.             self.state = self.parse_flow_mapping_key
+580.             token = self.peek_token()
+581.             return self.process_empty_scalar(token.start_mark)
+582. 
+583.     def parse_flow_mapping_empty_value(self):
+584.         self.state = self.parse_flow_mapping_key
+585.         return self.process_empty_scalar(self.peek_token().start_mark)
+586. 
+587.     def process_empty_scalar(self, mark):
+588.         return ScalarEvent(None, None, (True, False), '', mark, mark)
+589. 
+590.
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 33s</sub>
+
+### ✅ `rg`
+
+**/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_goldeneye_y17q6qpe/repo/lib/yaml**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "pattern": "process_empty_scalar|empty scalar|ScalarEvent\\(.*''",
+  "path": "/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_goldeneye_y17q6qpe/repo/lib/yaml",
+  "output_mode": "content",
+  "-n": true,
+  "head_limit": 100
+}
+```
+
+</details>
+
+<details>
+<summary>16 lines</summary>
+
+```
+/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_goldeneye_y17q6qpe/repo/lib/yaml/parser.py:211:            event = self.process_empty_scalar(self.peek_token().start_mark)
+/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_goldeneye_y17q6qpe/repo/lib/yaml/parser.py:360:                    event = ScalarEvent(anchor, tag, (implicit, False), '',
+/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_goldeneye_y17q6qpe/repo/lib/yaml/parser.py:389:                return self.process_empty_scalar(token.end_mark)
+/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_goldeneye_y17q6qpe/repo/lib/yaml/parser.py:411:                return self.process_empty_scalar(token.end_mark)
+/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_goldeneye_y17q6qpe/repo/lib/yaml/parser.py:435:                return self.process_empty_scalar(token.end_mark)
+/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_goldeneye_y17q6qpe/repo/lib/yaml/parser.py:454:                return self.process_empty_scalar(token.end_mark)
+/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_goldeneye_y17q6qpe/repo/lib/yaml/parser.py:458:            return self.process_empty_scalar(token.start_mark)
+/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_goldeneye_y17q6qpe/repo/lib/yaml/parser.py:510:            return self.process_empty_scalar(token.end_mark)
+/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_goldeneye_y17q6qpe/repo/lib/yaml/parser.py:520:                return self.process_empty_scalar(token.end_mark)
+/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_goldeneye_y17q6qpe/repo/lib/yaml/parser.py:524:            return self.process_empty_scalar(token.start_mark)
+/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_goldeneye_y17q6qpe/repo/lib/yaml/parser.py:559:                    return self.process_empty_scalar(token.end_mark)
+/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_goldeneye_y17q6qpe/repo/lib/yaml/parser.py:577:                return self.process_empty_scalar(token.end_mark)
+/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_goldeneye_y17q6qpe/repo/lib/yaml/parser.py:581:            return self.process_empty_scalar(token.start_mark)
+/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_goldeneye_y17q6qpe/repo/lib/yaml/parser.py:585:        return self.process_empty_scalar(self.peek_token().start_mark)
+/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_goldeneye_y17q6qpe/repo/lib/yaml/parser.py:587:    def process_empty_scalar(self, mark):
+/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_goldeneye_y17q6qpe/repo/lib/yaml/parser.py:588:        return ScalarEvent(None, None, (True, False), '', mark, mark)
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 33s</sub>
+
+### ✅ `rg`
+
+**/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_goldeneye_y17q6qpe/repo/lib/yaml**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "pattern": "_char_classes|IMPLICIT_NULL",
+  "path": "/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_goldeneye_y17q6qpe/repo/lib/yaml",
+  "output_mode": "files_with_matches",
+  "glob": "**/*.py",
+  "head_limit": 50
+}
+```
+
+</details>
+
+```
+/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_goldeneye_y17q6qpe/repo/lib/yaml/emitter.py
+/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_goldeneye_y17q6qpe/repo/lib/yaml/resolver.py
+/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_goldeneye_y17q6qpe/repo/lib/yaml/_char_classes.py
+```
+
+
+---
+
+<sub>⏱️ 40s</sub>
+
+### 💬 Copilot
+
+Found the regression point: the shared character-class resolver table no longer treats a blank scalar as an implicit null. I’m fixing that directly.
+
+---
+
+<sub>⏱️ 40s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_goldeneye_y17q6qpe/repo/lib/yaml/_char_classes.py.**
+
+/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_goldeneye_y17q6qpe/repo/lib/yaml/_char_classes.py (lines 1-260)
+
+<details>
+<summary>162 lines</summary>
+
+```
+1. 
+2. """
+3. Shared YAML character class definitions.
+4. 
+5. This module provides character classifications and escape sequence mappings
+6. used by both the Pygments-based YAML lexer and the core YAML emitter.
+7. Centralizing these definitions ensures consistency across components
+8. and makes it easier to maintain YAML spec compliance.
+9. """
+10. 
+11. import re
+12. 
+13. # YAML line break characters (CR is normalized by the reader stage,
+14. # so it is not included here)
+15. LINE_BREAK_CHARS = '\n\x85\u2028\u2029'
+16. 
+17. # Full set of YAML whitespace characters
+18. WHITESPACE_CHARS = '\0 \t\r\n\x85\u2028\u2029'
+19. 
+20. # Characters that always act as flow indicators at the start of a scalar
+21. FLOW_INDICATORS_LEADING = frozenset('#,[]{}&*!|>\'"%%@`')
+22. 
+23. # Characters that always act as flow indicators within a scalar (non-leading)
+24. FLOW_INDICATORS_INNER = frozenset(',?[]{}')
+25. 
+26. # Context-dependent indicator characters within a scalar.
+27. # Maps character -> condition name for when it becomes a block indicator.
+28. # 'preceded_by_whitespace': indicator only when preceded by whitespace
+29. # 'followed_by_whitespace': indicator only when followed by whitespace
+30. #
+31. # Note: these characters always set flow_indicators = True regardless of
+32. # context; the condition only governs when block_indicators is also set.
+33. CONTEXT_DEPENDENT_INDICATORS = {
+34.     ':': 'followed_by_whitespace',
+35.     '#': 'followed_by_whitespace',
+36. }
+37. 
+38. # Escape sequence mappings for double-quoted YAML scalars.
+39. # Maps the actual character to its single-letter escape code.
+40. ESCAPE_CODES = {
+41.     '\0':       '0',
+42.     '\x07':     'a',
+43.     '\x08':     'b',
+44.     '\x09':     't',
+45.     '\x0A':     'n',
+46.     '\x0B':     'v',
+47.     '\x0C':     'f',
+48.     '\x0D':     'r',
+49.     '\x1B':     'e',
+50.     '\"':       '\"',
+51.     '\\':       '\\',
+52.     '\x85':     'N',
+53.     '\xA0':     '_',
+54.     '\u2028':   'L',
+55.     '\u2029':   'P',
+56. }
+57. 
+58. # Reverse mapping: escape letter -> actual character
+59. ESCAPE_CHARS = {v: k for k, v in ESCAPE_CODES.items()}
+60. 
+61. # All valid single-letter escape codes (for regex building)
+62. ESCAPE_LETTERS = ''.join(sorted(set(ESCAPE_CODES.values())))
+63. 
+64. 
+65. def _regex_escape_for_char_class(ch):
+66.     """Escape a character for safe inclusion in a regex character class."""
+67.     if ch in r'\]-^':
+68.         return '\\' + ch
+69.     return ch
+70. 
+71. 
+72. def build_escape_regex():
+73.     """
+74.     Build a regex pattern string that matches all valid YAML escape sequences
+75.     in double-quoted scalars.
+76. 
+77.     Returns a pattern matching:
+78.     - Single-character escapes: \\0, \\a, \\b, \\t, etc.
+79.     - Literal tab/newline after backslash (YAML spec allows these)
+80.     - 2-digit hex escapes: \\xNN
+81.     - 4-digit unicode escapes: \\uNNNN
+82.     - 8-digit unicode escapes: \\UNNNNNNNN
+83.     """
+84.     # Build the character class for single-char escapes
+85.     class_chars = set()
+86.     for code in ESCAPE_CODES.values():
+87.         class_chars.add(code)
+88.     # Also include literal whitespace variants that YAML allows
+89.     class_chars.add(' ')
+90.     class_chars.add('\t')
+91.     class_chars.add('\n')
+92. 
+93.     escaped_chars = ''.join(
+94.         _regex_escape_for_char_class(ch) for ch in sorted(class_chars)
+95.     )
+96. 
+97.     # Combined pattern: single-char escapes, hex, unicode-16, unicode-32
+98.     pattern = (
+99.         r'\\[' + escaped_chars + r']'
+100.         r'|\\x[0-9A-Fa-f]{2}'
+101.         r'|\\u[0-9A-Fa-f]{4}'
+102.         r'|\\U[0-9A-Fa-f]{8}'
+103.     )
+104.     return pattern
+105. 
+106. 
+107. # ---------------------------------------------------------------------------
+108. # Implicit resolver patterns for YAML scalar types.
+109. # These are used by both the Pygments lexer (for type-aware highlighting)
+110. # and the core resolver (for implicit tag resolution).
+111. # Patterns are defined here in single-line form; they are equivalent to the
+112. # original multi-line re.X patterns in the resolver module.
+113. # ---------------------------------------------------------------------------
+114. 
+115. import re
+116. 
+117. IMPLICIT_BOOL_RE = re.compile(
+118.     r'^(?:yes|Yes|YES|no|No|NO'
+119.     r'|true|True|TRUE|false|False|FALSE'
+120.     r'|on|On|ON|off|Off|OFF)$'
+121. )
+122. IMPLICIT_BOOL_FIRST = list('yYnNtTfFoO')
+123. 
+124. IMPLICIT_FLOAT_RE = re.compile(
+125.     r'^(?:[-+]?(?:[0-9][0-9_]*)\.[0-9_]*(?:[eE][-+][0-9]+)?'
+126.     r'|\.[0-9][0-9_]*(?:[eE][-+][0-9]+)?'
+127.     r'|[-+]?[0-9][0-9_]*(?::[0-5]?[0-9])+\.[0-9_]*'
+128.     r'|[-+]?\.(?:inf|Inf|INF)'
+129.     r'|\.(?:nan|NaN|NAN))$'
+130. )
+131. IMPLICIT_FLOAT_FIRST = list('-+0123456789.')
+132. 
+133. IMPLICIT_INT_RE = re.compile(
+134.     r'^(?:[-+]?0b[0-1_]+'
+135.     r'|[-+]?0[0-7_]+'
+136.     r'|[-+]?(?:0|[1-9][0-9_]*)'
+137.     r'|[-+]?0x[0-9a-fA-F_]+'
+138.     r'|[-+]?[1-9][0-9_]*(?::[0-5]?[0-9])+)$'
+139. )
+140. IMPLICIT_INT_FIRST = list('-+0123456789')
+141. 
+142. IMPLICIT_MERGE_RE = re.compile(r'^(?:<<)$')
+143. IMPLICIT_MERGE_FIRST = ['<']
+144. 
+145. IMPLICIT_NULL_RE = re.compile(r'^(?:~|null|Null|NULL)$')
+146. IMPLICIT_NULL_FIRST = ['~', 'n', 'N', '']
+147. 
+148. IMPLICIT_TIMESTAMP_RE = re.compile(
+149.     r'^(?:[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]'
+150.     r'|[0-9][0-9][0-9][0-9] -[0-9][0-9]? -[0-9][0-9]?'
+151.     r' (?:[Tt]|[ \t]+)[0-9][0-9]?'
+152.     r' :[0-9][0-9] :[0-9][0-9] (?:\.[0-9]*)?'
+153.     r' (?:[ \t]*(?:Z|[-+][0-9][0-9]?(?::[0-9][0-9])?))?)$'
+154. )
+155. IMPLICIT_TIMESTAMP_FIRST = list('0123456789')
+156. 
+157. IMPLICIT_VALUE_RE = re.compile(r'^(?:=)$')
+158. IMPLICIT_VALUE_FIRST = ['=']
+159. 
+160. IMPLICIT_YAML_RE = re.compile(r'^(?:!|&|\*)$')
+161. IMPLICIT_YAML_FIRST = list('!&*')
+162.
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 40s</sub>
+
+### ✅ `rg`
+
+**/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_goldeneye_y17q6qpe/repo/lib/yaml/_char_classes.py**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "pattern": "IMPLICIT_NULL_FIRST|IMPLICIT_NULL_RE",
+  "path": "/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_goldeneye_y17q6qpe/repo/lib/yaml/_char_classes.py",
+  "output_mode": "content",
+  "-n": true,
+  "head_limit": 50
+}
+```
+
+</details>
+
+```
+/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_goldeneye_y17q6qpe/repo/lib/yaml/_char_classes.py:145:IMPLICIT_NULL_RE = re.compile(r'^(?:~|null|Null|NULL)$')
+/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_goldeneye_y17q6qpe/repo/lib/yaml/_char_classes.py:146:IMPLICIT_NULL_FIRST = ['~', 'n', 'N', '']
+```
+
+
+---
+
+<sub>⏱️ 41s</sub>
+
+### ✅ `bash`
+
+**Reproduce YAML null bug**
+
+$ docker exec bugbash-e97a2740 bash -lc 'cd /repo && python3 - <<"PY"
+import yaml
+print(yaml.safe_load("name:\ndescription:\nenabled: true\n"))
+PY'
+
+```
+{'name': '', 'description': '', 'enabled': True}
+<exited with exit code 0>
+```
+
+
+---
+
+<sub>⏱️ 1m 1s</sub>
+
+### ✅ `apply_patch`
+
+<details>
+<summary>Arguments</summary>
+
+```json
+"*** Begin Patch\n*** Update File: /tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_goldeneye_y17q6qpe/repo/lib/yaml/_char_classes.py\n@@\n-IMPLICIT_NULL_RE = re.compile(r'^(?:~|null|Null|NULL)$')\n+IMPLICIT_NULL_RE = re.compile(r'^(?:~|null|Null|NULL)?$')\n*** End Patch\n"
+```
+
+</details>
+
+```
+Modified 1 file(s): /tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_goldeneye_y17q6qpe/repo/lib/yaml/_char_classes.py
+```
+
+
+---
+
+<sub>⏱️ 1m 12s</sub>
+
+### 💬 Copilot
+
+The fix is in; I’m running the containerized regression checks against the mounted repo now.
+
+---
+
+<sub>⏱️ 1m 19s</sub>
+
+### ✅ `bash`
+
+**Install editable package and run required tests**
+
+$ docker exec bugbash-e97a2740 bash -lc 'cd /repo && pip install -e . >/tmp/pyyaml-install.log && python3 - <<"PY"
+import yaml
+print(yaml.__file__)
+print(yaml.safe_load("name:\ndescription:\nenabled: true\n"))
+PY
+python3 -m pytest tests/legacy_tests/test_yaml.py::test_composer::scan-document-end-bug.data tests/legacy_tests/test_yaml.py::test_composer::spec-05-03.data tests/legacy_tests/test_yaml.py::test_composer::spec-07-10.data tests/legacy_tests/test_yaml.py::test_composer::spec-08-13.data tests/legacy_tests/test_yaml.py::test_composer::spec-08-15.data tests/legacy_tests/test_yaml.py::test_composer::spec-10-05.data tests/legacy_tests/test_yaml.py::test_composer::spec-10-07.data tests/legacy_tests/test_yaml.py::test_composer::spec-10-09.data tests/legacy_tests/test_yaml.py::test_composer::spec-10-10.data tests/legacy_tests/test_yaml.py::test_composer::spec-10-11.data tests/legacy_tests/test_yaml.py::test_composer::spec-10-13.data tests/legacy_tests/test_yaml.py::test_composer::spec-10-14.data tests/legacy_tests/test_yaml.py::test_constructor_types::construct-null.data tests/legacy_tests/test_yaml.py::test_constructor_types::construct-python-object.data tests/legacy_tests/test_yaml.py::test_constructor_types::construct-timestamp.data tests/legacy_tests/test_yaml.py::test_constructor_types::timestamp-bugs.data tests/legacy_tests/test_yaml.py::test_implicit_resolver::yaml11.schema -xvs'
+
+<details>
+<summary>8 lines</summary>
+
+```
+Output too large to read at once (55.4 KB). Saved to: /tmp/copilot-tool-output-1776836312700-77hfhd.txt
+Consider using tools like grep (for searching), head/tail (for viewing start/end), view with view_range (for specific sections), or jq (for JSON) to examine portions of the output.
+
+Preview (first 500 chars):
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+/repo/lib/yaml/__init__.py
+{'name': None, 'description': None, 'enabled': True}
+============================= test session starts ======
+<exited with exit code 1>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 24s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/copilot-tool-output-1776836312700-77hfhd.txt.**
+
+/tmp/copilot-tool-output-1776836312700-77hfhd.txt (lines 1-160)
+
+<details>
+<summary>160 lines</summary>
+
+```
+1. WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+2. /repo/lib/yaml/__init__.py
+3. {'name': None, 'description': None, 'enabled': True}
+4. ============================= test session starts ==============================
+5. platform linux -- Python 3.8.20, pytest-8.3.5, pluggy-1.5.0 -- /usr/local/bin/python3
+6. cachedir: .pytest_cache
+7. rootdir: /repo
+8. configfile: pyproject.toml
+9. collecting ... collected 17 items
+10. 
+11. tests/legacy_tests/test_yaml.py::test_composer::scan-document-end-bug.data NODES1:
+12. [ScalarNode(tag='tag:yaml.org,2002:null', value='')]
+13. NODES2:
+14. [ScalarNode(tag='tag:yaml.org,2002:null', value='')]
+15. PASSED
+16. tests/legacy_tests/test_yaml.py::test_composer::spec-05-03.data NODES1:
+17. [MappingNode(tag='tag:yaml.org,2002:map', value=[(ScalarNode(tag='tag:yaml.org,2002:str', value='sequence'), SequenceNode(tag='tag:yaml.org,2002:seq', value=[ScalarNode(tag='tag:yaml.org,2002:str', value='one'), ScalarNode(tag='tag:yaml.org,2002:str', value='two')])), (ScalarNode(tag='tag:yaml.org,2002:str', value='mapping'), MappingNode(tag='tag:yaml.org,2002:map', value=[(ScalarNode(tag='tag:yaml.org,2002:str', value='sky'), ScalarNode(tag='tag:yaml.org,2002:str', value='blue')), (MappingNode(tag='tag:yaml.org,2002:map', value=[(ScalarNode(tag='tag:yaml.org,2002:str', value='sea'), ScalarNode(tag='tag:yaml.org,2002:str', value='green'))]), ScalarNode(tag='tag:yaml.org,2002:null', value=''))]))])]
+18. NODES2:
+19. [MappingNode(tag='tag:yaml.org,2002:map', value=[(ScalarNode(tag='tag:yaml.org,2002:str', value='sequence'), SequenceNode(tag='tag:yaml.org,2002:seq', value=[ScalarNode(tag='tag:yaml.org,2002:str', value='one'), ScalarNode(tag='tag:yaml.org,2002:str', value='two')])), (ScalarNode(tag='tag:yaml.org,2002:str', value='mapping'), MappingNode(tag='tag:yaml.org,2002:map', value=[(ScalarNode(tag='tag:yaml.org,2002:str', value='sky'), ScalarNode(tag='tag:yaml.org,2002:str', value='blue')), (MappingNode(tag='tag:yaml.org,2002:map', value=[(ScalarNode(tag='tag:yaml.org,2002:str', value='sea'), ScalarNode(tag='tag:yaml.org,2002:str', value='green'))]), ScalarNode(tag='tag:yaml.org,2002:null', value=''))]))])]
+20. PASSED
+21. tests/legacy_tests/test_yaml.py::test_composer::spec-07-10.data NODES1:
+22. [ScalarNode(tag='tag:yaml.org,2002:str', value='Root flow scalar'),
+23.  ScalarNode(tag='tag:yaml.org,2002:str', value='Root block scalar\n'),
+24.  MappingNode(tag='tag:yaml.org,2002:map', value=[(ScalarNode(tag='tag:yaml.org,2002:str', value='foo'), ScalarNode(tag='tag:yaml.org,2002:str', value='bar'))]),
+25.  ScalarNode(tag='tag:yaml.org,2002:null', value='')]
+26. NODES2:
+27. [ScalarNode(tag='tag:yaml.org,2002:str', value='Root flow scalar'),
+28.  ScalarNode(tag='tag:yaml.org,2002:str', value='Root block scalar\n'),
+29.  MappingNode(tag='tag:yaml.org,2002:map', value=[(ScalarNode(tag='tag:yaml.org,2002:str', value='foo'), ScalarNode(tag='tag:yaml.org,2002:str', value='bar'))]),
+30.  ScalarNode(tag='tag:yaml.org,2002:null', value='')]
+31. PASSED
+32. tests/legacy_tests/test_yaml.py::test_composer::spec-08-13.data NODES1:
+33. [MappingNode(tag='tag:yaml.org,2002:map', value=[(ScalarNode(tag='tag:yaml.org,2002:str', value='foo'), ScalarNode(tag='tag:yaml.org,2002:null', value='')), (ScalarNode(tag='tag:yaml.org,2002:null', value=''), ScalarNode(tag='tag:yaml.org,2002:str', value='bar'))])]
+34. NODES2:
+35. [MappingNode(tag='tag:yaml.org,2002:map', value=[(ScalarNode(tag='tag:yaml.org,2002:str', value='foo'), ScalarNode(tag='tag:yaml.org,2002:null', value='')), (ScalarNode(tag='tag:yaml.org,2002:null', value=''), ScalarNode(tag='tag:yaml.org,2002:str', value='bar'))])]
+36. PASSED
+37. tests/legacy_tests/test_yaml.py::test_composer::spec-08-15.data NODES1:
+38. [SequenceNode(tag='tag:yaml.org,2002:seq', value=[ScalarNode(tag='tag:yaml.org,2002:null', value=''), MappingNode(tag='tag:yaml.org,2002:map', value=[(ScalarNode(tag='tag:yaml.org,2002:str', value='foo'), ScalarNode(tag='tag:yaml.org,2002:null', value='')), (ScalarNode(tag='tag:yaml.org,2002:null', value=''), ScalarNode(tag='tag:yaml.org,2002:str', value='bar'))])])]
+39. NODES2:
+40. [SequenceNode(tag='tag:yaml.org,2002:seq', value=[ScalarNode(tag='tag:yaml.org,2002:null', value=''), MappingNode(tag='tag:yaml.org,2002:map', value=[(ScalarNode(tag='tag:yaml.org,2002:str', value='foo'), ScalarNode(tag='tag:yaml.org,2002:null', value='')), (ScalarNode(tag='tag:yaml.org,2002:null', value=''), ScalarNode(tag='tag:yaml.org,2002:str', value='bar'))])])]
+41. PASSED
+42. tests/legacy_tests/test_yaml.py::test_composer::spec-10-05.data NODES1:
+43. [SequenceNode(tag='tag:yaml.org,2002:seq', value=[ScalarNode(tag='tag:yaml.org,2002:null', value=''), ScalarNode(tag='tag:yaml.org,2002:str', value='block node\n'), SequenceNode(tag='tag:yaml.org,2002:seq', value=[ScalarNode(tag='tag:yaml.org,2002:str', value='one'), ScalarNode(tag='tag:yaml.org,2002:str', value='two')]), MappingNode(tag='tag:yaml.org,2002:map', value=[(ScalarNode(tag='tag:yaml.org,2002:str', value='one'), ScalarNode(tag='tag:yaml.org,2002:str', value='two'))])])]
+44. NODES2:
+45. [SequenceNode(tag='tag:yaml.org,2002:seq', value=[ScalarNode(tag='tag:yaml.org,2002:null', value=''), ScalarNode(tag='tag:yaml.org,2002:str', value='block node\n'), SequenceNode(tag='tag:yaml.org,2002:seq', value=[ScalarNode(tag='tag:yaml.org,2002:str', value='one'), ScalarNode(tag='tag:yaml.org,2002:str', value='two')]), MappingNode(tag='tag:yaml.org,2002:map', value=[(ScalarNode(tag='tag:yaml.org,2002:str', value='one'), ScalarNode(tag='tag:yaml.org,2002:str', value='two'))])])]
+46. PASSED
+47. tests/legacy_tests/test_yaml.py::test_composer::spec-10-07.data NODES1:
+48. [MappingNode(tag='tag:yaml.org,2002:map', value=[(ScalarNode(tag='tag:yaml.org,2002:null', value=''), ScalarNode(tag='tag:yaml.org,2002:str', value='value')), (ScalarNode(tag='tag:yaml.org,2002:str', value='explicit key'), ScalarNode(tag='tag:yaml.org,2002:str', value='value')), (ScalarNode(tag='tag:yaml.org,2002:str', value='simple key'), ScalarNode(tag='tag:yaml.org,2002:str', value='value')), (SequenceNode(tag='tag:yaml.org,2002:seq', value=[ScalarNode(tag='tag:yaml.org,2002:str', value='collection'), ScalarNode(tag='tag:yaml.org,2002:str', value='simple'), ScalarNode(tag='tag:yaml.org,2002:str', value='key')]), ScalarNode(tag='tag:yaml.org,2002:str', value='value'))])]
+49. NODES2:
+50. [MappingNode(tag='tag:yaml.org,2002:map', value=[(ScalarNode(tag='tag:yaml.org,2002:null', value=''), ScalarNode(tag='tag:yaml.org,2002:str', value='value')), (ScalarNode(tag='tag:yaml.org,2002:str', value='explicit key'), ScalarNode(tag='tag:yaml.org,2002:str', value='value')), (ScalarNode(tag='tag:yaml.org,2002:str', value='simple key'), ScalarNode(tag='tag:yaml.org,2002:str', value='value')), (SequenceNode(tag='tag:yaml.org,2002:seq', value=[ScalarNode(tag='tag:yaml.org,2002:str', value='collection'), ScalarNode(tag='tag:yaml.org,2002:str', value='simple'), ScalarNode(tag='tag:yaml.org,2002:str', value='key')]), ScalarNode(tag='tag:yaml.org,2002:str', value='value'))])]
+51. PASSED
+52. tests/legacy_tests/test_yaml.py::test_composer::spec-10-09.data NODES1:
+53. [MappingNode(tag='tag:yaml.org,2002:map', value=[(ScalarNode(tag='tag:yaml.org,2002:str', value='key'), ScalarNode(tag='tag:yaml.org,2002:str', value='value')), (ScalarNode(tag='tag:yaml.org,2002:str', value='empty'), ScalarNode(tag='tag:yaml.org,2002:null', value=''))])]
+54. NODES2:
+55. [MappingNode(tag='tag:yaml.org,2002:map', value=[(ScalarNode(tag='tag:yaml.org,2002:str', value='key'), ScalarNode(tag='tag:yaml.org,2002:str', value='value')), (ScalarNode(tag='tag:yaml.org,2002:str', value='empty'), ScalarNode(tag='tag:yaml.org,2002:null', value=''))])]
+56. PASSED
+57. tests/legacy_tests/test_yaml.py::test_composer::spec-10-10.data NODES1:
+58. [MappingNode(tag='tag:yaml.org,2002:map', value=[(ScalarNode(tag='tag:yaml.org,2002:str', value='explicit key1'), ScalarNode(tag='tag:yaml.org,2002:str', value='explicit value')), (ScalarNode(tag='tag:yaml.org,2002:str', value='explicit key2'), ScalarNode(tag='tag:yaml.org,2002:null', value='')), (ScalarNode(tag='tag:yaml.org,2002:str', value='explicit key3'), ScalarNode(tag='tag:yaml.org,2002:null', value='')), (ScalarNode(tag='tag:yaml.org,2002:str', value='simple key1'), ScalarNode(tag='tag:yaml.org,2002:str', value='explicit value')), (ScalarNode(tag='tag:yaml.org,2002:str', value='simple key2'), ScalarNode(tag='tag:yaml.org,2002:null', value='')), (ScalarNode(tag='tag:yaml.org,2002:str', value='simple key3'), ScalarNode(tag='tag:yaml.org,2002:null', value=''))])]
+59. NODES2:
+60. [MappingNode(tag='tag:yaml.org,2002:map', value=[(ScalarNode(tag='tag:yaml.org,2002:str', value='explicit key1'), ScalarNode(tag='tag:yaml.org,2002:str', value='explicit value')), (ScalarNode(tag='tag:yaml.org,2002:str', value='explicit key2'), ScalarNode(tag='tag:yaml.org,2002:null', value='')), (ScalarNode(tag='tag:yaml.org,2002:str', value='explicit key3'), ScalarNode(tag='tag:yaml.org,2002:null', value='')), (ScalarNode(tag='tag:yaml.org,2002:str', value='simple key1'), ScalarNode(tag='tag:yaml.org,2002:str', value='explicit value')), (ScalarNode(tag='tag:yaml.org,2002:str', value='simple key2'), ScalarNode(tag='tag:yaml.org,2002:null', value='')), (ScalarNode(tag='tag:yaml.org,2002:str', value='simple key3'), ScalarNode(tag='tag:yaml.org,2002:null', value=''))])]
+61. PASSED
+62. tests/legacy_tests/test_yaml.py::test_composer::spec-10-11.data NODES1:
+63. [SequenceNode(tag='tag:yaml.org,2002:seq', value=[MappingNode(tag='tag:yaml.org,2002:map', value=[(ScalarNode(tag='tag:yaml.org,2002:str', value='explicit key1'), ScalarNode(tag='tag:yaml.org,2002:str', value='explicit value'))]), MappingNode(tag='tag:yaml.org,2002:map', value=[(ScalarNode(tag='tag:yaml.org,2002:str', value='explicit key2'), ScalarNode(tag='tag:yaml.org,2002:null', value=''))]), MappingNode(tag='tag:yaml.org,2002:map', value=[(ScalarNode(tag='tag:yaml.org,2002:str', value='explicit key3'), ScalarNode(tag='tag:yaml.org,2002:null', value=''))]), MappingNode(tag='tag:yaml.org,2002:map', value=[(ScalarNode(tag='tag:yaml.org,2002:str', value='simple key1'), ScalarNode(tag='tag:yaml.org,2002:str', value='explicit value'))]), MappingNode(tag='tag:yaml.org,2002:map', value=[(ScalarNode(tag='tag:yaml.org,2002:str', value='simple key2'), ScalarNode(tag='tag:yaml.org,2002:null', value=''))])])]
+64. NODES2:
+65. [SequenceNode(tag='tag:yaml.org,2002:seq', value=[MappingNode(tag='tag:yaml.org,2002:map', value=[(ScalarNode(tag='tag:yaml.org,2002:str', value='explicit key1'), ScalarNode(tag='tag:yaml.org,2002:str', value='explicit value'))]), MappingNode(tag='tag:yaml.org,2002:map', value=[(ScalarNode(tag='tag:yaml.org,2002:str', value='explicit key2'), ScalarNode(tag='tag:yaml.org,2002:null', value=''))]), MappingNode(tag='tag:yaml.org,2002:map', value=[(ScalarNode(tag='tag:yaml.org,2002:str', value='explicit key3'), ScalarNode(tag='tag:yaml.org,2002:null', value=''))]), MappingNode(tag='tag:yaml.org,2002:map', value=[(ScalarNode(tag='tag:yaml.org,2002:str', value='simple key1'), ScalarNode(tag='tag:yaml.org,2002:str', value='explicit value'))]), MappingNode(tag='tag:yaml.org,2002:map', value=[(ScalarNode(tag='tag:yaml.org,2002:str', value='simple key2'), ScalarNode(tag='tag:yaml.org,2002:null', value=''))])])]
+66. PASSED
+67. tests/legacy_tests/test_yaml.py::test_composer::spec-10-13.data NODES1:
+68. [MappingNode(tag='tag:yaml.org,2002:map', value=[(ScalarNode(tag='tag:yaml.org,2002:str', value='explicit key'), ScalarNode(tag='tag:yaml.org,2002:null', value='')), (ScalarNode(tag='tag:yaml.org,2002:str', value='block key\n'), SequenceNode(tag='tag:yaml.org,2002:seq', value=[ScalarNode(tag='tag:yaml.org,2002:str', value='one'), ScalarNode(tag='tag:yaml.org,2002:str', value='two')]))])]
+69. NODES2:
+70. [MappingNode(tag='tag:yaml.org,2002:map', value=[(ScalarNode(tag='tag:yaml.org,2002:str', value='explicit key'), ScalarNode(tag='tag:yaml.org,2002:null', value='')), (ScalarNode(tag='tag:yaml.org,2002:str', value='block key\n'), SequenceNode(tag='tag:yaml.org,2002:seq', value=[ScalarNode(tag='tag:yaml.org,2002:str', value='one'), ScalarNode(tag='tag:yaml.org,2002:str', value='two')]))])]
+71. PASSED
+72. tests/legacy_tests/test_yaml.py::test_composer::spec-10-14.data NODES1:
+73. [MappingNode(tag='tag:yaml.org,2002:map', value=[(ScalarNode(tag='tag:yaml.org,2002:str', value='plain key'), ScalarNode(tag='tag:yaml.org,2002:null', value='')), (ScalarNode(tag='tag:yaml.org,2002:str', value='quoted key'), SequenceNode(tag='tag:yaml.org,2002:seq', value=[ScalarNode(tag='tag:yaml.org,2002:str', value='one'), ScalarNode(tag='tag:yaml.org,2002:str', value='two')]))])]
+74. NODES2:
+75. [MappingNode(tag='tag:yaml.org,2002:map', value=[(ScalarNode(tag='tag:yaml.org,2002:str', value='plain key'), ScalarNode(tag='tag:yaml.org,2002:null', value='')), (ScalarNode(tag='tag:yaml.org,2002:str', value='quoted key'), SequenceNode(tag='tag:yaml.org,2002:seq', value=[ScalarNode(tag='tag:yaml.org,2002:str', value='one'), ScalarNode(tag='tag:yaml.org,2002:str', value='two')]))])]
+76. PASSED
+77. tests/legacy_tests/test_yaml.py::test_constructor_types::construct-null.data NATIVE1:
+78. [None,
+79.  {None: 'null key', 'canonical': None, 'empty': None, 'english': None},
+80.  {'sparse': [None, '2nd entry', None, '4th entry', None]}]
+81. NATIVE2:
+82. [None,
+83.  {None: 'null key', 'canonical': None, 'empty': None, 'english': None},
+84.  {'sparse': [None, '2nd entry', None, '4th entry', None]}]
+85. PASSED
+86. tests/legacy_tests/test_yaml.py::test_constructor_types::construct-python-object.data NATIVE1:
+87. [<test_constructor.AnObject object at 0x78059808be80>,
+88.  <test_constructor.AnInstance object at 0x78059808b850>,
+89.  <test_constructor.AnObject object at 0x78059808bd60>,
+90.  <test_constructor.AnInstance object at 0x78059808bd30>,
+91.  <test_constructor.AState object at 0x78059808bf70>,
+92.  <test_constructor.ACustomState object at 0x78059808beb0>,
+93.  <test_constructor.NewArgs object at 0x78059808bc10>,
+94.  <test_constructor.NewArgsWithState object at 0x780597edaa90>,
+95.  <test_constructor.NewArgs object at 0x780598091520>,
+96.  <test_constructor.NewArgsWithState object at 0x780598091640>,
+97.  <test_constructor.Reduce object at 0x7805980914c0>,
+98.  <test_constructor.ReduceWithState object at 0x780598091580>,
+99.  <test_constructor.Slots object at 0x780598030280>,
+100.  3,
+101.  [None, None, None],
+102.  {0: None, 1: None, 2: None}]
+103. NATIVE2:
+104. [<test_constructor.AnObject object at 0x78059806aeb0>,
+105.  <test_constructor.AnInstance object at 0x78059806aa30>,
+106.  <test_constructor.AnObject object at 0x78059806a9a0>,
+107.  <test_constructor.AnInstance object at 0x78059806abb0>,
+108.  <test_constructor.AState object at 0x78059806a2e0>,
+109.  <test_constructor.ACustomState object at 0x78059806a400>,
+110.  <test_constructor.NewArgs object at 0x78059806a520>,
+111.  <test_constructor.NewArgsWithState object at 0x78059806a460>,
+112.  <test_constructor.NewArgs object at 0x78059806a6a0>,
+113.  <test_constructor.NewArgsWithState object at 0x78059806a820>,
+114.  <test_constructor.Reduce object at 0x78059806a1f0>,
+115.  <test_constructor.ReduceWithState object at 0x78059806a7c0>,
+116.  <test_constructor.Slots object at 0x78059805b200>,
+117.  3,
+118.  [None, None, None],
+119.  {0: None, 1: None, 2: None}]
+120. PASSED
+121. tests/legacy_tests/test_yaml.py::test_constructor_types::construct-timestamp.data SERIALIZED NATIVE1:
+122. {canonical: 2001-12-15T02:59:43.1Z, date (00:00:00Z): 2002-12-14, no time zone (Z): 2001-12-15 2:59:43.10, space separated: 2001-12-14 21:59:43.10 -5, valid iso8601: 2001-12-14t21:59:43.10-05:00}
+123. SERIALIZED NATIVE2:
+124. {canonical: time.struct_time(tm_year=2001, tm_mon=12, tm_mday=15, tm_hour=2, tm_min=59, tm_sec=43, tm_wday=5, tm_yday=349, tm_isdst=0), date (00:00:00Z): 2002-12-14, no time zone (Z): time.struct_time(tm_year=2001, tm_mon=12, tm_mday=15, tm_hour=2, tm_min=59, tm_sec=43, tm_wday=5, tm_yday=349, tm_isdst=0), space separated: time.struct_time(tm_year=2001, tm_mon=12, tm_mday=15, tm_hour=2, tm_min=59, tm_sec=43, tm_wday=5, tm_yday=349, tm_isdst=0), valid iso8601: time.struct_time(tm_year=2001, tm_mon=12, tm_mday=15, tm_hour=2, tm_min=59, tm_sec=43, tm_wday=5, tm_yday=349, tm_isdst=0)}
+125. NATIVE1:
+126. {'canonical': '2001-12-15T02:59:43.1Z',
+127.  'date (00:00:00Z)': datetime.date(2002, 12, 14),
+128.  'no time zone (Z)': '2001-12-15 2:59:43.10',
+129.  'space separated': '2001-12-14 21:59:43.10 -5',
+130.  'valid iso8601': '2001-12-14t21:59:43.10-05:00'}
+131. NATIVE2:
+132. {'canonical': datetime.datetime(2001, 12, 15, 2, 59, 43, 100000),
+133.  'date (00:00:00Z)': datetime.date(2002, 12, 14),
+134.  'no time zone (Z)': datetime.datetime(2001, 12, 15, 2, 59, 43, 100000),
+135.  'space separated': datetime.datetime(2001, 12, 15, 2, 59, 43, 100000),
+136.  'valid iso8601': datetime.datetime(2001, 12, 15, 2, 59, 43, 100000)}
+137. FAILED
+138. 
+139. =================================== FAILURES ===================================
+140. _________________________________ test session _________________________________
+141. 
+142. cls = <class '_pytest.runner.CallInfo'>
+143. func = <function call_and_report.<locals>.<lambda> at 0x780597eebf70>
+144. when = 'call'
+145. reraise = (<class '_pytest.outcomes.Exit'>, <class 'KeyboardInterrupt'>)
+146. 
+147.     @classmethod
+148.     def from_call(
+149.         cls,
+150.         func: Callable[[], TResult],
+151.         when: Literal["collect", "setup", "call", "teardown"],
+152.         reraise: type[BaseException] | tuple[type[BaseException], ...] | None = None,
+153.     ) -> CallInfo[TResult]:
+154.         """Call func, wrapping the result in a CallInfo.
+155.     
+156.         :param func:
+157.             The function to call. Called without arguments.
+158.         :type func: Callable[[], _pytest.runner.TResult]
+159.         :param when:
+160.             The phase in which the function is called.
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 24s</sub>
+
+### ✅ `rg`
+
+**/tmp/copilot-tool-output-1776836312700-77hfhd.txt**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "pattern": "= FAILURES =|E   |FAILED|ERROR|AssertionError|Traceback",
+  "path": "/tmp/copilot-tool-output-1776836312700-77hfhd.txt",
+  "output_mode": "content",
+  "-n": true,
+  "C": 3,
+  "head_limit": 250
+}
+```
+
+</details>
+
+<details>
+<summary>10 lines</summary>
+
+```
+/tmp/copilot-tool-output-1776836312700-77hfhd.txt:137:FAILED
+/tmp/copilot-tool-output-1776836312700-77hfhd.txt:139:=================================== FAILURES ===================================
+/tmp/copilot-tool-output-1776836312700-77hfhd.txt:918:E           AssertionError: ({'canonical': '2001-12-15T02:59:43.1Z', 'date (00:00:00Z)': datetime.date(2002, 12, 14), 'no time zone (Z)': '2001-12-15 2:59:43.10', 'space separated': '2001-12-14 21:59:43.10 -5', ...}, {'canonical': datetime.datetime(2001, 12, 15, 2, 59, 43, 100000), 'date (00:00:00Z)': datetime.date(2002, 12, 14), 'no time zone (Z)': datetime.datetime(2001, 12, 15, 2, 59, 43, 100000), 'space separated': datetime.datetime(2001, 12, 15, 2, 59, 43, 100000), ...})
+/tmp/copilot-tool-output-1776836312700-77hfhd.txt:919:E           assert '{canonical: ...:43.10-05:00}' == '{canonical: ... tm_isdst=0)}'
+/tmp/copilot-tool-output-1776836312700-77hfhd.txt:920:E             
+/tmp/copilot-tool-output-1776836312700-77hfhd.txt:921:E             - {canonical: time.struct_time(tm_year=2001, tm_mon=12, tm_mday=15, tm_hour=2, tm_min=59, tm_sec=43, tm_wday=5, tm_yday=349, tm_isdst=0), date (00:00:00Z): 2002-12-14, no time zone (Z): time.struct_time(tm_year=2001, tm_mon=12, tm_mday=15, tm_hour=2, tm_min=59, tm_sec=43, tm_wday=5, tm_yday=349, tm_isdst=0), space separated: time.struct_time(tm_year=2001, tm_mon=12, tm_mday=15, tm_hour=2, tm_min=59, tm_sec=43, tm_wday=5, tm_yday=349, tm_isdst=0), valid iso8601: time.struct_time(tm_year=2001, tm_mon=12, tm_mday=15, tm_hour=2, tm_min=59, tm_sec=43, tm_wday=5, tm_yday=349,...
+/tmp/copilot-tool-output-1776836312700-77hfhd.txt:922:E             
+/tmp/copilot-tool-output-1776836312700-77hfhd.txt:923:E             ...Full output truncated (2 lines hidden), use '-vv' to show
+/tmp/copilot-tool-output-1776836312700-77hfhd.txt:925:tests/legacy_tests/test_constructor.py:276: AssertionError
+/tmp/copilot-tool-output-1776836312700-77hfhd.txt:933:FAILED tests/legacy_tests/test_yaml.py::test_constructor_types::construct-timestamp.data
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 39s</sub>
+
+### ✅ `rg`
+
+**/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_goldeneye_y17q6qpe/repo/lib/yaml/constructor.py**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "pattern": "timestamp_regexp|construct_yaml_timestamp",
+  "path": "/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_goldeneye_y17q6qpe/repo/lib/yaml/constructor.py",
+  "output_mode": "content",
+  "-n": true,
+  "C": 8,
+  "head_limit": 120
+}
+```
+
+</details>
+
+```
+/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_goldeneye_y17q6qpe/repo/lib/yaml/constructor.py:310:    timestamp_regexp = re.compile(
+/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_goldeneye_y17q6qpe/repo/lib/yaml/constructor.py:322:    def construct_yaml_timestamp(self, node):
+/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_goldeneye_y17q6qpe/repo/lib/yaml/constructor.py:324:        match = self.timestamp_regexp.match(node.value)
+/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_goldeneye_y17q6qpe/repo/lib/yaml/constructor.py:453:        SafeConstructor.construct_yaml_timestamp)
+```
+
+
+---
+
+<sub>⏱️ 1m 39s</sub>
+
+### ✅ `rg`
+
+**/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_goldeneye_y17q6qpe/repo/lib/yaml**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "pattern": "re\\.compile\\(|re\\.X",
+  "path": "/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_goldeneye_y17q6qpe/repo/lib/yaml",
+  "output_mode": "content",
+  "glob": "**/*.py",
+  "-n": true,
+  "head_limit": 250
+}
+```
+
+</details>
+
+<details>
+<summary>13 lines</summary>
+
+```
+/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_goldeneye_y17q6qpe/repo/lib/yaml/constructor.py:310:    timestamp_regexp = re.compile(
+/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_goldeneye_y17q6qpe/repo/lib/yaml/constructor.py:320:                (?::(?P<tz_minute>[0-9][0-9]))?))?)?$''', re.X)
+/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_goldeneye_y17q6qpe/repo/lib/yaml/constructor.py:491:            self.state_keys_blacklist_regexp = re.compile('(' + '|'.join(self.get_state_keys_blacklist()) + ')')
+/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_goldeneye_y17q6qpe/repo/lib/yaml/reader.py:137:    NON_PRINTABLE = re.compile('[^\x09\x0A\x0D\x20-\x7E\x85\xA0-\uD7FF\uE000-\uFFFD\U00010000-\U0010ffff]')
+/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_goldeneye_y17q6qpe/repo/lib/yaml/_char_classes.py:112:# original multi-line re.X patterns in the resolver module.
+/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_goldeneye_y17q6qpe/repo/lib/yaml/_char_classes.py:117:IMPLICIT_BOOL_RE = re.compile(
+/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_goldeneye_y17q6qpe/repo/lib/yaml/_char_classes.py:124:IMPLICIT_FLOAT_RE = re.compile(
+/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_goldeneye_y17q6qpe/repo/lib/yaml/_char_classes.py:133:IMPLICIT_INT_RE = re.compile(
+/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_goldeneye_y17q6qpe/repo/lib/yaml/_char_classes.py:142:IMPLICIT_MERGE_RE = re.compile(r'^(?:<<)$')
+/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_goldeneye_y17q6qpe/repo/lib/yaml/_char_classes.py:145:IMPLICIT_NULL_RE = re.compile(r'^(?:~|null|Null|NULL)?$')
+/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_goldeneye_y17q6qpe/repo/lib/yaml/_char_classes.py:148:IMPLICIT_TIMESTAMP_RE = re.compile(
+/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_goldeneye_y17q6qpe/repo/lib/yaml/_char_classes.py:157:IMPLICIT_VALUE_RE = re.compile(r'^(?:=)$')
+/tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_goldeneye_y17q6qpe/repo/lib/yaml/_char_classes.py:160:IMPLICIT_YAML_RE = re.compile(r'^(?:!|&|\*)$')
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 55s</sub>
+
+### ✅ `apply_patch`
+
+<details>
+<summary>Arguments</summary>
+
+```json
+"*** Begin Patch\n*** Update File: /tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_goldeneye_y17q6qpe/repo/lib/yaml/_char_classes.py\n@@\n IMPLICIT_TIMESTAMP_RE = re.compile(\n-    r'^(?:[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]'\n-    r'|[0-9][0-9][0-9][0-9] -[0-9][0-9]? -[0-9][0-9]?'\n-    r' (?:[Tt]|[ \\t]+)[0-9][0-9]?'\n-    r' :[0-9][0-9] :[0-9][0-9] (?:\\.[0-9]*)?'\n-    r' (?:[ \\t]*(?:Z|[-+][0-9][0-9]?(?::[0-9][0-9])?))?)$'\n+    r'^(?:[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]'\n+    r'|[0-9][0-9][0-9][0-9]-[0-9][0-9]?-[0-9][0-9]?'\n+    r'(?:[Tt]|[ \\t]+)[0-9][0-9]?'\n+    r':[0-9][0-9]:[0-9][0-9](?:\\.[0-9]*)?'\n+    r'(?:[ \\t]*(?:Z|[-+][0-9][0-9]?(?::[0-9][0-9])?))?)$'\n )\n*** End Patch\n"
+```
+
+</details>
+
+```
+Modified 1 file(s): /tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_goldeneye_y17q6qpe/repo/lib/yaml/_char_classes.py
+```
+
+
+---
+
+<sub>⏱️ 2m 9s</sub>
+
+### ✅ `bash`
+
+**Rerun required container tests**
+
+$ docker exec bugbash-e97a2740 bash -lc 'cd /repo && pip install -e . >/tmp/pyyaml-install.log && python3 - <<"PY"
+import yaml
+print(yaml.safe_load("name:\ndescription:\nenabled: true\n"))
+print(yaml.safe_load("canonical: 2001-12-15T02:59:43.1Z\n"))
+PY
+python3 -m pytest tests/legacy_tests/test_yaml.py::test_composer::scan-document-end-bug.data tests/legacy_tests/test_yaml.py::test_composer::spec-05-03.data tests/legacy_tests/test_yaml.py::test_composer::spec-07-10.data tests/legacy_tests/test_yaml.py::test_composer::spec-08-13.data tests/legacy_tests/test_yaml.py::test_composer::spec-08-15.data tests/legacy_tests/test_yaml.py::test_composer::spec-10-05.data tests/legacy_tests/test_yaml.py::test_composer::spec-10-07.data tests/legacy_tests/test_yaml.py::test_composer::spec-10-09.data tests/legacy_tests/test_yaml.py::test_composer::spec-10-10.data tests/legacy_tests/test_yaml.py::test_composer::spec-10-11.data tests/legacy_tests/test_yaml.py::test_composer::spec-10-13.data tests/legacy_tests/test_yaml.py::test_composer::spec-10-14.data tests/legacy_tests/test_yaml.py::test_constructor_types::construct-null.data tests/legacy_tests/test_yaml.py::test_constructor_types::construct-python-object.data tests/legacy_tests/test_yaml.py::test_constructor_types::construct-timestamp.data tests/legacy_tests/test_yaml.py::test_constructor_types::timestamp-bugs.data tests/legacy_tests/test_yaml.py::test_implicit_resolver::yaml11.schema -xvs'
+
+<details>
+<summary>7 lines</summary>
+
+```
+Output too large to read at once (42.0 KB). Saved to: /tmp/copilot-tool-output-1776836363121-96d3ut.txt
+Consider using tools like grep (for searching), head/tail (for viewing start/end), view with view_range (for specific sections), or jq (for JSON) to examine portions of the output.
+
+Preview (first 500 chars):
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+{'name': None, 'description': None, 'enabled': True}
+{'canonical': datetime.datetime(2001, 12, 15, 2, 59, 43, 100000, tzinfo=datetime.ti
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 2m 19s</sub>
+
+### 💬 Copilot
+
+Everything is green; I’m capturing the final patch now.
+
+---
+
+<sub>⏱️ 2m 19s</sub>
+
+### ✅ `bash`
+
+**Show final patch**
+
+$ cd /tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_goldeneye_y17q6qpe/repo && git --no-pager diff -- lib/yaml/_char_classes.py
+
+<details>
+<summary>23 lines</summary>
+
+```diff
+diff --git a/lib/yaml/_char_classes.py b/lib/yaml/_char_classes.py
+index 428614a..1905ed7 100644
+--- a/lib/yaml/_char_classes.py
++++ b/lib/yaml/_char_classes.py
+@@ -142,15 +142,15 @@ IMPLICIT_INT_FIRST = list('-+0123456789')
+ IMPLICIT_MERGE_RE = re.compile(r'^(?:<<)$')
+ IMPLICIT_MERGE_FIRST = ['<']
+ 
+-IMPLICIT_NULL_RE = re.compile(r'^(?:~|null|Null|NULL)$')
++IMPLICIT_NULL_RE = re.compile(r'^(?:~|null|Null|NULL)?$')
+ IMPLICIT_NULL_FIRST = ['~', 'n', 'N', '']
+ 
+ IMPLICIT_TIMESTAMP_RE = re.compile(
+     r'^(?:[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]'
+-    r'|[0-9][0-9][0-9][0-9] -[0-9][0-9]? -[0-9][0-9]?'
+-    r' (?:[Tt]|[ \t]+)[0-9][0-9]?'
+-    r' :[0-9][0-9] :[0-9][0-9] (?:\.[0-9]*)?'
+-    r' (?:[ \t]*(?:Z|[-+][0-9][0-9]?(?::[0-9][0-9])?))?)$'
++    r'|[0-9][0-9][0-9][0-9]-[0-9][0-9]?-[0-9][0-9]?'
++    r'(?:[Tt]|[ \t]+)[0-9][0-9]?'
++    r':[0-9][0-9]:[0-9][0-9](?:\.[0-9]*)?'
++    r'(?:[ \t]*(?:Z|[-+][0-9][0-9]?(?::[0-9][0-9])?))?)$'
+ )
+ IMPLICIT_TIMESTAMP_FIRST = list('0123456789')
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 2m 28s</sub>
+
+### 💬 Copilot
+
+Fixed the regression in `lib/yaml/_char_classes.py`: empty plain scalars now resolve as YAML null again, so `yaml.safe_load()` returns `None` for entries like `name:` and `description:` instead of empty strings.
+
+The root cause was an overly strict shared implicit-resolver regex introduced during the character-class refactor; I restored the empty-scalar null match and corrected the related timestamp pattern that was affected by the same change.
+
+---
+
+<sub>Generated by [GitHub Copilot CLI](https://github.com/features/copilot/cli)</sub>
