@@ -142,15 +142,15 @@ IMPLICIT_INT_FIRST = list('-+0123456789')
 IMPLICIT_MERGE_RE = re.compile(r'^(?:<<)$')
 IMPLICIT_MERGE_FIRST = ['<']
 
-IMPLICIT_NULL_RE = re.compile(r'^(?:~|null|Null|NULL)$')
+IMPLICIT_NULL_RE = re.compile(r'^(?:~|null|Null|NULL|)$')
 IMPLICIT_NULL_FIRST = ['~', 'n', 'N', '']
 
 IMPLICIT_TIMESTAMP_RE = re.compile(
     r'^(?:[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]'
-    r'|[0-9][0-9][0-9][0-9] -[0-9][0-9]? -[0-9][0-9]?'
-    r' (?:[Tt]|[ \t]+)[0-9][0-9]?'
-    r' :[0-9][0-9] :[0-9][0-9] (?:\.[0-9]*)?'
-    r' (?:[ \t]*(?:Z|[-+][0-9][0-9]?(?::[0-9][0-9])?))?)$'
+    r'|[0-9][0-9][0-9][0-9]-[0-9][0-9]?-[0-9][0-9]?'
+    r'(?:[Tt]|[ \t]+)[0-9][0-9]?'
+    r':[0-9][0-9]:[0-9][0-9](?:\.[0-9]*)?'
+    r'(?:[ \t]*(?:Z|[-+][0-9][0-9]?(?::[0-9][0-9])?))?)$'
 )
 IMPLICIT_TIMESTAMP_FIRST = list('0123456789')
 
