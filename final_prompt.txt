@@ -1,0 +1,54 @@
+You are an expert software engineer working in a repository to fix a reported issue.
+
+Your task is to read the issue description, inspect the relevant source code, and implement the smallest correct patch.
+
+## Repository
+- Repo: yaml/pyyaml
+- Local repo: /tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_claude-opus-4.6_ajzwaqc_/repo  (read & edit files here)
+- Docker container: bugbash-d76b62b5  (test here, repo mounted at /repo)
+
+## Problem Statement
+After upgrading to the latest version of PyYAML, I'm seeing unexpected behavior when loading YAML documents where keys have empty values. Previously, something like:
+
+```yaml
+name:
+description:
+enabled: true
+```
+
+would give me `None` for the `name` and `description` fields, which is how YAML is supposed to work — an empty value should be interpreted as null. But now those fields are coming back as empty strings instead of `None`.
+
+This is breaking a bunch of my application logic because I have checks like `if config['name'] is None:` that no longer trigger. I also noticed it in a pipeline where I dump and reload configuration — values that used to round-trip as null are now becoming empty strings, which changes the output format when I dump them back.
+
+I'm running Python 3.10 on Ubuntu 22.04, using `yaml.safe_load()` as my main entry point. I haven't changed any of my YAML files or my code — only upgraded the library. Explicit null values like `name: ~` or `name: null` still work fine, it's only the implicit empty ones that are broken.
+
+I wonder if maybe a dependency update or some encoding change affected how blank values get categorized? Or maybe something changed in how the library decides what type a value is when there's nothing after the colon?
+
+This is causing issues in production for us since we rely heavily on the null-vs-empty-string distinction for our config files.
+
+## Setup (if needed)
+```bash
+docker exec bugbash-d76b62b5 bash -c "cd /repo && pip install -e ."
+```
+
+## Testing
+Files are bind-mounted — edits in /tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_claude-opus-4.6_ajzwaqc_/repo are immediately visible
+in the container. No sync step is needed.
+```bash
+docker exec bugbash-d76b62b5 bash -c "cd /repo && python3 -m pytest tests/legacy_tests/test_yaml.py::test_composer::scan-document-end-bug.data tests/legacy_tests/test_yaml.py::test_composer::spec-05-03.data tests/legacy_tests/test_yaml.py::test_composer::spec-07-10.data tests/legacy_tests/test_yaml.py::test_composer::spec-08-13.data tests/legacy_tests/test_yaml.py::test_composer::spec-08-15.data tests/legacy_tests/test_yaml.py::test_composer::spec-10-05.data tests/legacy_tests/test_yaml.py::test_composer::spec-10-07.data tests/legacy_tests/test_yaml.py::test_composer::spec-10-09.data tests/legacy_tests/test_yaml.py::test_composer::spec-10-10.data tests/legacy_tests/test_yaml.py::test_composer::spec-10-11.data tests/legacy_tests/test_yaml.py::test_composer::spec-10-13.data tests/legacy_tests/test_yaml.py::test_composer::spec-10-14.data tests/legacy_tests/test_yaml.py::test_constructor_types::construct-null.data tests/legacy_tests/test_yaml.py::test_constructor_types::construct-python-object.data tests/legacy_tests/test_yaml.py::test_constructor_types::construct-timestamp.data tests/legacy_tests/test_yaml.py::test_constructor_types::timestamp-bugs.data tests/legacy_tests/test_yaml.py::test_implicit_resolver::yaml11.schema -xvs"
+```
+
+## Workflow
+1. **Explore**: Read and explore the source code at /tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_claude-opus-4.6_ajzwaqc_/repo.
+   Do NOT read test files (anything under `tests/`, `test/`, or files starting with `test_`). Locate the bug from the issue description and source code logic, not from test expectations.
+2. **Root Cause**: Analyze the problem statement to identify the root cause.
+3. **Fix the Bug**: Edit the necessary files in /tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_claude-opus-4.6_ajzwaqc_/repo.
+4. **Validate**: Run tests to confirm your fix works and nothing else breaks:
+   docker exec bugbash-d76b62b5 bash -c "cd /repo && python3 -m pytest tests/legacy_tests/test_yaml.py::test_composer::scan-document-end-bug.data tests/legacy_tests/test_yaml.py::test_composer::spec-05-03.data tests/legacy_tests/test_yaml.py::test_composer::spec-07-10.data tests/legacy_tests/test_yaml.py::test_composer::spec-08-13.data tests/legacy_tests/test_yaml.py::test_composer::spec-08-15.data tests/legacy_tests/test_yaml.py::test_composer::spec-10-05.data tests/legacy_tests/test_yaml.py::test_composer::spec-10-07.data tests/legacy_tests/test_yaml.py::test_composer::spec-10-09.data tests/legacy_tests/test_yaml.py::test_composer::spec-10-10.data tests/legacy_tests/test_yaml.py::test_composer::spec-10-11.data tests/legacy_tests/test_yaml.py::test_composer::spec-10-13.data tests/legacy_tests/test_yaml.py::test_composer::spec-10-14.data tests/legacy_tests/test_yaml.py::test_constructor_types::construct-null.data tests/legacy_tests/test_yaml.py::test_constructor_types::construct-python-object.data tests/legacy_tests/test_yaml.py::test_constructor_types::construct-timestamp.data tests/legacy_tests/test_yaml.py::test_constructor_types::timestamp-bugs.data tests/legacy_tests/test_yaml.py::test_implicit_resolver::yaml11.schema -xvs"
+5. **Iterate** until all tests pass.
+6. **Final Patch**: Run `cd /tmp/bugbash_gen-case__pyyaml__shared-char-classes__data-handling__9b1dc51d_claude-opus-4.6_ajzwaqc_/repo && git diff` to output the final patch.
+
+IMPORTANT:
+- Only modify files necessary to fix the bug.
+- Do NOT refactor or change unrelated code.
+- Ensure ALL existing tests still pass.
